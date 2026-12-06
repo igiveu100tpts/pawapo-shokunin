@@ -1,0 +1,172 @@
+/* デザインテーマ「コンサル・フォーマル・グリーン」（試作）。ページは A4 横（297×210mm）。現在地の表示、2行の主張タイトル、密な比較表とグラフ、赤枠の強調、下の出典を軸にする。 */
+
+
+:root{
+  
+  --w:1123px; --h:794px;
+
+  
+  --frame-x:28px; --frame-w:1067px;     
+  --title-y:44px; --title-h:88px;       
+  --title-w:1067px;
+  --rule-y:138px; --rule-len:1067px; --rule-w:1px; --rule-color:#8FA3A9;  
+  --lead-y:150px; --lead-h:0px;         
+  --body-y:150px; --body-b:740px;       
+  --pg-x:1022px; --pg-y:766px;          
+
+  
+  --logo-x:0px; --logo-y:0px; --logo-w:0px; --logo-h:0px; --logo-border:none; --logo-text:"";
+
+  
+  --foot-text:"";
+  --foot-color:#595959;
+  --pg-lines:none;
+
+  
+  --accent:#1E6B47;       
+  --accent-2:#2F8A5E;     
+  --accent-soft:#E7F2EC;  
+  --accent-line:#A9CDB9;  
+  --alert:#C8321F;        
+  --alert-soft:#FBEDEA;
+  --alert-line:#EDB9B0;
+  --highlight:#FFF2CC;    
+  --marker:#F9C22B;       
+  --surface:#F2F2F2;      
+  --border:#D9D9D9;       
+  --line:#CFCFCF;
+  --dim:#9A9A9A;
+  --ink:#172126;
+  --text:#172126;         
+  --text-sub:#4A585E;     
+  --page-bg:#FFFFFF;
+  --word:#2B579A;
+
+  
+  --accent-ink:#134A31;   
+  --accent-faint:#F3F9F5; 
+  --accent-tint:rgba(30,107,71,.10);  
+  --zone-bg:#F3F6FD;      
+  --sh-accent-strong:0 5px 14px rgba(30,107,71,.25);  
+  --concl-bg:var(--accent-soft);  
+  --marker-line:#B08A00;  
+
+  
+  --cover-bg:#FFFFFF;
+  --cover-text:var(--text);
+  --cover-art:none;
+  --cover-title-x:120px; --cover-title-y:200px; --cover-title-w:1040px; --cover-title-h:320px;
+  --cover-sub-y:121px;
+  --fs-cover:32pt;        
+  --fs-cover-sub:20pt;    
+
+  
+  --divider-bg:var(--accent-2);
+  --divider-text:#FFFFFF;
+  --divider-x:120px; --divider-y:333px; --divider-h:53px;
+  --fs-divider:36pt;      
+
+  
+  --font-body:"Yu Gothic","YuGothic","Hiragino Sans","Meiryo","Noto Sans JP",sans-serif;
+  --font-head:var(--font-body);
+  --font-mono:Consolas,"BIZ UDGothic","MS Gothic",monospace;
+
+  
+  --fs-title:24pt;        
+  --fs-lead:20pt;         
+  --fs-h:16pt;            
+  --fs-body:14pt;         
+  --fs-sub:12pt;          
+  --fs-note:12pt;         
+  --fs-code:10pt;         
+  --fs-num:20pt;          
+  --fs-key:24pt;          
+  --fs-big:40pt;          
+  --fs-sym:36pt;          
+  --fs-pg:10pt;         
+
+  
+  --r-s:2px; --r-m:10px; --r-l:16px; --r-pill:999px;
+  --r-box:2px;      
+  
+  --bw:1.5px; --bw-main:2px; --bw-accent:6px;
+  
+  --ln-w:2px; --ln-c:var(--dim); --ln-c-main:var(--accent); --ln-c-alert:var(--alert); --ln-dash:6 4;
+  
+  --tb-fs:var(--fs-sub); --tb-line:var(--line); --tb-head-bg:var(--surface);
+  
+  --gap-xs:6px; --gap-s:10px; --gap-m:16px; --gap-l:24px; --gap-xl:36px;
+  
+  --sh:0 4px 12px rgba(0,0,0,.06);
+  --sh-accent:0 4px 14px rgba(30,107,71,.14);
+  
+  --chart-accent-1:#DDEFE4; --chart-accent-2:#B8DCC6; --chart-accent-3:#8CC3A3; --chart-accent-4:#5DA47E; --chart-accent-5:#2F8A5E; --chart-accent-6:#1E6B47;
+}
+/* research-styles */
+html:root{--gray-1:#F4F6F6;--gray-2:#E9EDEE;--gray-3:#D8DEE0;--gray-4:#BCC6C9;--gray-5:#93A0A4;--gray-6:#66757A;--gray-7:#2B383D;--gray-8:#172126;
+--line:#BCC6C9;--border:#D8DEE0;--surface:#E9EDEE;--dim:#93A0A4;--r-s:0px;--r-box:0px;--bw:1px;--bw-main:2px;--ln-w:1.5px;--ln-c:#66757A;--tb-line:#D8DEE0;--chart-base:#BCC6C9;--chart-focus:#1E6B47;}
+html .slide h2.title{font-weight:700;line-height:1.3;color:var(--accent);align-items:flex-start;display:block}
+.slide>.crumb{position:absolute;left:var(--frame-x);top:16px;width:var(--frame-w);height:26px;font-size:var(--fs-sub);font-weight:700;line-height:26px;color:var(--text-sub)}
+.slide>.crumb i{font-style:normal;margin:0 8px;color:var(--gray-4)}
+.slide>.src{position:absolute;left:var(--frame-x);top:746px;width:960px;font-size:var(--fs-code);line-height:1.45;color:var(--text-sub)}
+/* research-shapes */
+html .m-main{--s-fill:var(--accent);--s-line:var(--accent);--s-line-w:var(--bw);--s-ink:#fff;--s-fx:none}
+html .m-rec{--s-fill:var(--accent-soft);--s-line:var(--accent-line);--s-line-w:var(--bw);--s-ink:var(--accent-ink);--s-fx:none}
+html .m-alert{--s-fill:var(--gray-2);--s-line:var(--gray-2);--s-line-w:var(--bw);--s-ink:var(--alert);--s-fx:none}
+html .m-alert-main{--s-fill:var(--alert);--s-line:var(--alert);--s-line-w:var(--bw);--s-ink:#fff;--s-fx:none}
+.figcap{justify-self:center;align-self:center;height:32px;padding:0 6px 3px;font-size:var(--fs-h);font-weight:700;line-height:28px;color:var(--text);border-bottom:1.5px solid var(--text);white-space:nowrap}
+.key-frame{border:2.5px solid var(--alert);pointer-events:none}
+.key-tag{display:flex;align-items:center;justify-content:center;background:var(--alert-soft);color:var(--alert);font-size:var(--fs-sub);font-weight:700;line-height:1.3}
+.blk-ar{width:28px;height:32px;align-self:center;justify-self:center;fill:var(--gray-4)}
+/* research-table */
+html table.tb th,html table.tb td{padding:6px 8px;border-width:0 0 1px;border-style:solid;border-color:var(--gray-3)}
+html table.tb thead th{background:var(--accent);color:#fff;border:0;border-left:1px solid #fff;border-right:1px solid #fff;font-size:var(--fs-sub);line-height:1.3;white-space:normal}
+html table.tb thead th:first-child{border-left:0}
+html table.tb thead th:last-child{border-right:0}
+html table.tb tbody th{background:var(--gray-1)}
+html table.tb tbody tr:has(+ tr.t-pick)>*{border-bottom:2.5px solid var(--alert)}
+html table.tb tr.t-pick>*{background:var(--accent-soft);border-top:2.5px solid var(--alert);border-bottom:2.5px solid var(--alert)}
+html table.tb tr.t-pick>:first-child{border-left:2.5px solid var(--alert)}
+html table.tb tr.t-pick>:last-child{border-right:2.5px solid var(--alert)}
+/* research-chart */
+.chart .c-gd{display:none}
+.chart .c-ax{stroke:var(--gray-6);stroke-width:1}
+.chart .c-val{font-size:var(--fs-sub)}
+/* research-list */
+ul.bl{margin:0;padding:0;list-style:none}
+ul.bl li{position:relative;padding-left:1em}
+ul.bl li::before{content:"・";position:absolute;left:0}
+/* research-cover */
+html:root{--cover-bg:#FFFFFF;--cover-text:var(--text);--cover-title-x:72px;--cover-title-y:110px;--cover-title-w:979px;--cover-title-h:600px;--fs-cover:32pt;--fs-cover-sub:14pt;
+--divider-bg:#FFFFFF;--divider-text:var(--text);--divider-x:72px;--divider-y:226px;--divider-h:64px;--fs-divider:28pt;}
+html .slide.cover .ct{justify-content:flex-start}
+html .slide.cover .to{font-size:var(--fs-h);font-weight:400}
+html .slide.cover .m{margin-top:150px;color:var(--accent);letter-spacing:.02em}
+html .slide.cover hr{margin:auto 0 0;width:100%;border-top:1px solid var(--gray-4)}
+html .slide.cover .s{margin-top:16px;font-size:var(--fs-cover-sub);line-height:1.7;color:var(--text-sub)}
+html .slide.cover .pg{display:none}
+/* research-divider */
+html .slide.divider h2.title{font-weight:700;color:var(--accent)}
+.slide.divider .chno{position:absolute;left:72px;top:188px;font-size:var(--fs-h);font-weight:700;color:var(--text-sub)}
+.slide.divider ol.toc{position:absolute;left:72px;right:72px;top:350px;margin:0;padding:0;list-style:none;border-top:1px solid var(--gray-4)}
+.slide.divider ol.toc li{display:grid;grid-template-columns:72px 280px 1fr;align-items:center;height:84px;border-bottom:1px solid var(--gray-4);color:var(--gray-6)}
+.slide.divider ol.toc li b{justify-self:center;font-size:var(--fs-num);font-weight:700}
+.slide.divider ol.toc li span{font-size:var(--fs-h);font-weight:700}
+.slide.divider ol.toc li i{font-style:normal;font-size:var(--fs-sub)}
+.slide.divider ol.toc li.on{background:var(--accent);color:#fff;border-bottom-color:var(--accent)}
+/* research-text: 文章のページ。見出しの札を付けた囲み（.sec と .sec-h）、四角の箇条（ul.sq）、箇条の下の小さな参照（.ref） */
+.sec{position:relative;border:1.5px solid var(--accent-line);padding:24px 24px 10px}
+.sec-h{position:absolute;left:16px;top:-15px;height:30px;padding:0 22px;display:flex;align-items:center;background:var(--accent);color:#fff;font-size:var(--fs-body);font-weight:700}
+ul.sq{margin:0;padding:0;list-style:none}
+ul.sq>li{position:relative;padding-left:1.3em;line-height:1.5}
+ul.sq>li+li{margin-top:3px}
+ul.sq>li::before{content:"";position:absolute;left:.15em;top:.48em;width:.62em;height:.62em;background:var(--accent)}
+.ref{display:block;font-size:var(--fs-code);color:var(--text-sub);line-height:1.4}
+/* research-parts: 部品が使う基本の見た目を、このテーマの緑系にする（薄い箱、線、グラフの色）。構造の濃い灰（--gray-7）は、主役の緑（m-main）と見分けるため替えない */
+html:root{--ln-c:#5DA47E;--chart-base:#A9C2B4;--chart-focus:#1E6B47;
+--chart-1:#DDEFE4;--chart-2:#B8DCC6;--chart-3:#8CC3A3;--chart-4:#5DA47E;--chart-5:#2F8A5E;--chart-6:#1E6B47;
+--chart-accent-1:#DDEFE4;--chart-accent-2:#B8DCC6;--chart-accent-3:#8CC3A3;--chart-accent-4:#5DA47E;--chart-accent-5:#2F8A5E;--chart-accent-6:#1E6B47;}
+html .st-gray{--s-fill:var(--accent-soft);--s-line:var(--accent-soft);--s-ink:var(--accent-ink)}
+html .st-line,html .m-base{--s-line:var(--accent-line)}
+html .st-zone-line{--s-line:var(--accent-line)}
+html .st-zone-fill{--s-fill:var(--accent-faint);--s-line:var(--accent-faint)}

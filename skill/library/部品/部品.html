@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品</title>
+<link rel="stylesheet" href="/_assets/deck.css">
+<style data-parts="コンサル・ミニマル・ブルー" data-kit="2">
+/* ラフと図の当たり、アイコン、データの図の写し（scripts/embed_parts.py が書く。テーマ「コンサル・ミニマル・ブルー」）。手で直さない。旧部品（library/parts.css）は入れていない。見た目はテーマのスタイル（.sh、.m-*、.tb）と、スライド全体や個別のページの style 要素で書く */
+/* ---- ラフと図の当たり（library/sketches.css） ---- */
+/* 構図のラフ（.area）と図の当たり（.sk）。どのデザインテーマでも使う汎用のライブラリ。色や大きさはテーマの変数で書く。
+   画面が自動で読み込む。足すときは、ここに sk- で始まるクラスで書く（1本のスライドの中だけで使うものは、その HTML の ＜style> に書く） */
+/* 領域: ＜div class="area">背景＜/div>。主役は .area.main。並べるときは .row / .col、自由な位置は .area.abs と style */
+.area{border:2px dashed #C9C2B8;border-radius:10px;background:#FAF8F5;color:#8A847C;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;text-align:center;padding:14px;font-size:22px;min-height:60px}
+.area.main{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.area.abs{position:absolute}
+/* 図の当たり（ラフのステップで、箱の中に図の形だけを描く。中身は入れない）。主役の箱の中では強調色の薄い色になる。
+   ここにあるのは出発点。ないものはスライドの ＜style> に sk- で始まるクラスで描き、灰色の面と点線の見た目にそろえる */
+.sk{width:100%}
+/* 図の当たりを置いた箱: 図を清書のときと同じ大きさで箱いっぱいに描き、仮の単語（.lbl）と部品のメモ（.note）は図に重ねて左上に置く */
+.area:has(> .sk){display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;justify-items:start;align-items:start;
+  text-align:left;padding:12px 16px}
+.area:has(> .sk) > .sk{grid-row:1/-1;grid-column:1;justify-self:stretch;align-self:stretch;min-height:0}
+.area:has(> .sk) > .lbl{grid-row:1;grid-column:1;z-index:1;font-size:18px;line-height:1.4;padding:2px 8px;border-radius:6px;
+  background:rgba(255,255,255,.82)}
+.area:has(> .sk) > .note{grid-row:2;grid-column:1;z-index:1;margin-top:4px}
+/* 矢羽: ＜div class="sk sk-chevs" style="--max:7">＜div class="sk-chev">＜b>ラベル＜/b>＜i>＜/i>＜i>＜/i>…＜/div>…＜/div>
+   ＜i> 1つが1段。--max に一番多い段の数を書くと、段の幅がそろい、行の長さで段の数の違いが見える */
+.sk-chevs{display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4px}
+.sk-chev{display:flex;align-items:center;gap:6px}
+.sk-chev b{flex:0 0 88px;font-size:18px;font-weight:400;text-align:left}
+.sk-chev i{flex:0 0 auto;width:calc((100% - 94px) / var(--max,6) - 6px);height:64px;background:#E3DDD4;
+  clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,18% 50%)}
+.sk-chev i:first-of-type{clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.area.main .sk-chev i{background:var(--accent-line)}
+/* 図解の小さな当たり: よく使う図解8種の形だけを小さく描く。
+   ラフの箱（.area）に ＜div class="sk sk-cmp">…＜/div> のように置くか、図解の一覧や選択肢のカードに小さく置く。中の i が1つの面で、灰色。
+   i.on は強調色、i.sf は薄い強調色（主役の箱 .area.main の中でもそのまま）。大きさは親に合わせて伸びる（高さは親か style で決める）
+   比較 .sk-cmp（3列2段の表。i を6つ）、順序 .sk-seq（矢羽。i を並べる）、推移 .sk-line（svg の polyline。軸は枠の左と下）、
+   因果 .sk-cause（i、矢印の u、i）、構成 .sk-tree（上に i、下の div に i を並べる）、位置づけ .sk-quad（2×2。i を4つ）、
+   関係 .sk-venn（重なる楕円。i を2つ）、量の大小 .sk-bars（横棒。i に style="width:…%"） */
+.sk-cmp i,.sk-seq i,.sk-cause i,.sk-tree i,.sk-quad i,.sk-venn i,.sk-bars i{display:block;background:var(--border);font-style:normal}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.on{background:var(--accent)}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.sf{background:var(--accent-line)}
+.sk-cmp{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.sk-seq{display:flex;align-items:center;gap:3px}
+.sk-seq i{flex:1;height:46%;clip-path:polygon(0 0,78% 0,100% 50%,78% 100%,0 100%,22% 50%)}
+.sk-line{display:block;border-left:2px solid var(--border);border-bottom:2px solid var(--border)}
+.sk-line polyline{fill:none;stroke:var(--accent);stroke-width:3.5;vector-effect:non-scaling-stroke}
+.sk-cause{display:flex;align-items:center}
+.sk-cause i{flex:1;height:52%;border-radius:4px}
+.sk-cause u{position:relative;width:30px;border-top:2.5px solid var(--dim)}
+.sk-cause u::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--dim)}
+.sk-tree{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sk-tree>i{width:32%;height:30%}
+.sk-tree>div{display:flex;gap:6px;width:100%;flex:1}
+.sk-tree>div i{flex:1;height:72%}
+.sk-quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1/1;width:auto;max-width:100%;justify-self:center;margin:0 auto}
+.sk-venn{position:relative}
+.sk-venn i{position:absolute;top:6%;width:50%;height:88%;border-radius:50%;opacity:.75}
+.sk-venn i:first-child{left:14%}
+.sk-venn i:last-child{right:14%}
+.sk-bars{display:flex;flex-direction:column;justify-content:space-around;border-left:2px solid var(--border)}
+.sk-bars i{height:15%}
+/* ---- アイコンとデータの図（library/kit.css） ---- */
+/* スライドに埋め込む見た目。アイコンと、データから描く図（library/charts.js）。
+   scripts/embed_parts.py が、ラフと図の当たり（sketches.css）と一緒に、スライドの ＜style data-parts data-kit> に写す。
+   図形、線、表の見た目は assets/deck.css の「スタイル」にある。 */
+/* ===== アイコン（Fluent UI System Icons） =====
+   ＜svg class="ic" data-icon="person">＜/svg> と書き、scripts/embed_icons.py で中身を埋め込む。
+   大きさは Fluent の枠（余白込み）で指定する。色は color で変える */
+.ic{width:48px;height:48px;flex:none;fill:currentColor;color:var(--dim);display:block}
+.ic.s{width:32px;height:32px}
+.ic.l{width:72px;height:72px}
+.ic.xl{width:110px;height:110px}
+.ic.o{color:var(--accent)}
+.ic.r{color:var(--alert)}
+.ic.k{color:var(--ink)}
+.ic.w{color:var(--on-accent)}
+
+/* ===== データから描く図（library/charts.js）=====
+   ＜div class="chart" data-chart="＜型>" style="width:..px;height:..px">＜script type="application/json">{データ}＜/script>＜/div>。
+   座標は charts.js が計算し、色と文字の大きさはここで決める。強調は .on（強調色）、合計は濃い青、目標は強調の薄い面。
+   データの JSON を読めないときは、箱に data-chart-error が付き、赤い枠で知らせる */
+.chart{position:relative;flex:none;align-self:center}
+.chart>svg{display:block;overflow:visible}
+.chart[data-chart-error]{outline:2px dashed var(--alert)}
+.chart text{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-hd{font-size:var(--fs-note);font-weight:700;fill:var(--text)}   /* 見出しは黒い文字と黒い下線 */
+.chart .c-hdl{stroke:var(--gray-8);stroke-width:2}
+.chart .c-rl{fill:var(--gray-7)}
+.chart .c-rlt{font-weight:700;fill:var(--on-dark)}
+.chart .c-rlu,.chart .c-tick{font-size:var(--fs-code)}
+.chart .c-rlu{fill:var(--on-dark)}
+.chart .c-gd{stroke:var(--border);stroke-width:1}
+.chart .c-ax{stroke:var(--text-sub);stroke-width:1.5}
+.chart .c-con{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-bar{fill:var(--chart-base,var(--dim))}
+.chart .c-bar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-bar.neg{fill:var(--gray-3);stroke:var(--gray-5);stroke-width:1}
+.chart .c-bar.on.neg{fill:var(--alert);stroke:none}   /* 強調した減少は課題の赤（意1） */
+.chart .c-tot{fill:var(--gray-7)}
+.chart .c-tgt{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.chart .c-in{fill:var(--on-accent);font-weight:700}
+.chart .c-in.k{fill:var(--on-dark)}   /* 灰色や --accent-ink の濃い面の上 */
+.chart .c-in.dk{fill:var(--text)}
+.chart .c-tgin{fill:var(--accent-ink);font-weight:700}
+.chart .c-val{font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-tl{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-gap{stroke:var(--accent);stroke-width:3}
+.chart .c-gap.ng{stroke:var(--alert)}
+.chart .c-dif{font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-dif.ng{fill:var(--alert)}
+/* 面積図（mekko）: 区分は灰色の濃淡（c-m1 明るい 〜 c-m5 濃い）、強調する区分は強調色。処置の濃さは c-mk（strong 濃い青、mid 薄い青、none 白） */
+.chart .c-m{stroke:var(--page-bg);stroke-width:2}
+.chart .c-m.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-m.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-m.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-m.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-m.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-m.c-m6{fill:var(--chart-6,var(--gray-7))}
+.chart .c-m.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-m.pr{fill:var(--accent-2)}
+.chart .c-mk{stroke:var(--accent-ink);stroke-width:1}
+.chart .c-mk.strong{fill:var(--accent-ink)} .chart .c-mk.mid{fill:var(--accent-line)} .chart .c-mk.none{fill:var(--card-bg)}
+.chart .c-sn{font-weight:700;fill:var(--text)} .chart .c-sn.on{fill:var(--accent)}
+.chart .c-cn{font-weight:700;fill:var(--text)}
+.chart .c-ghost{fill:none;stroke:var(--text-sub);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .c-brace{fill:none;stroke:var(--text-sub);stroke-width:1.2}
+/* 散布図（scatter）: 点は灰色、強調は強調色。軌跡は線、目安の線は強調色。線分は始まり●と終わり◆ */
+.chart .c-dot{fill:var(--chart-base,var(--gray-7))} .chart .c-dot.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-path{fill:none;stroke:var(--dim);stroke-width:2.5;stroke-linejoin:round} .chart .c-path.on{stroke:var(--accent);stroke-width:3.5}
+.chart .c-curve{fill:none;stroke:var(--accent);stroke-width:3}
+.chart .c-curvet{font-size:var(--fs-code);font-weight:700;fill:var(--accent)}
+.chart .c-seg{stroke:var(--gray-7);stroke-width:2} .chart .c-seg.on{stroke:var(--accent)}
+.chart .c-axl{font-size:var(--fs-code);font-weight:700;fill:var(--text)}
+.chart .c-yr{font-size:var(--fs-code)} .chart .c-yr.on{fill:var(--accent);font-weight:700}
+.chart .c-pl{font-size:var(--fs-code);font-weight:700;fill:var(--text)} .chart .c-pl.on{fill:var(--accent)}
+.chart .c-note{fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round} .chart .c-note.on{fill:var(--accent);font-weight:700}
+.chart .c-tag{fill:var(--card-bg);stroke:var(--accent);stroke-width:1.5}
+.chart .c-tagt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+/* 積み上げ面（area）: 区分は灰色の濃淡、強調する区分は強調色。予測の側（.fc）は薄く。境目は縦の破線 */
+.chart .c-ar{stroke:var(--page-bg);stroke-width:1} .chart .c-ar.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-ar.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-ar.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-ar.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-ar.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-ar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-ar.fc{opacity:.5}
+.chart .c-ln{fill:none;stroke:var(--chart-base,var(--dim));stroke-width:3;stroke-linejoin:round} .chart .c-ln.on{stroke:var(--chart-focus,var(--accent));stroke-width:4} .chart .c-ln.fc{stroke-dasharray:7 5} .chart .c-ln.on[class]{stroke:var(--chart-focus,var(--accent))}
+.chart .c-cut{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 5}
+.chart text.c-cl{font-weight:700;fill:var(--text);stroke:none}
+/* 並べた小さなグラフ（multiples）: 項目の矢羽、行の名前の楕円、減り幅の矢印と札（赤）、吹き出し（注目の黄色）、右の大きな矢印 */
+.chart .c-chev{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-chevt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-ov{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-ovt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-drop{stroke:var(--alert);stroke-width:1.5} .chart .c-droph{fill:var(--alert)}
+.chart .c-badge{fill:var(--alert)} .chart .c-badget{font-size:var(--fs-code);font-weight:700;fill:var(--on-accent)}
+.chart .c-bb{fill:var(--highlight);stroke:var(--marker-line);stroke-width:1} .chart .c-bb.tail{stroke:none}
+.chart .c-bbt{font-size:var(--fs-code);fill:var(--text)}
+.chart .c-bigarr{fill:var(--accent-line)}
+.chart .c-act{font-size:var(--fs-code);fill:var(--text)}
+/* 段を縦軸にしたスケジュール（schedule）: 段は下向きの矢羽（強調の薄い面）、段の境目は破線。活動は矢印か矢羽の帯。未定は破線、強調は強調色 */
+.chart .c-yh{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1} .chart .c-yht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-qh{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1} .chart .c-qht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-vl{stroke:var(--gray-4);stroke-width:1} .chart .c-frame{fill:none;stroke:var(--gray-6);stroke-width:1.2}
+.chart .c-vd{stroke:var(--gray-5);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-step{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2} .chart .c-stept{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-sep{stroke:var(--gray-6);stroke-width:1.2;stroke-dasharray:6 4}
+.chart .c-act2{stroke:var(--gray-7);stroke-width:1.5} .chart .c-act2.dash{stroke-dasharray:5 4} .chart .c-act2.on{stroke:var(--accent);stroke-width:2.5}
+.chart .c-acth{fill:var(--gray-7)} .chart .c-acth.on{fill:var(--accent)}
+.chart .c-actt{font-size:var(--fs-code);fill:var(--text)} .chart .c-actt.on{fill:var(--accent);font-weight:700}
+.chart .c-pent{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2} .chart .c-pent.dash{fill:var(--card-bg);stroke:var(--accent);stroke-dasharray:5 3} .chart .c-pent.on{fill:var(--accent);stroke:var(--accent)}
+.chart .c-pentt{font-size:var(--fs-code);fill:var(--text)} .chart .c-pentt.on{fill:var(--on-accent);font-weight:700}
+
+/* 系列の色。既定は、灰の濃淡と、強調する1つだけ強調色。変数で変えられる。
+   --chart-1 〜 --chart-6: 区分の色（割合、面積図、積み上げ面。1 が明るい、6 が濃い）
+   --chart-s1 〜 --chart-s6: 折れ線の系列ごとの色（書かなければ、どの系列も --chart-base）
+   --chart-base: 棒、点、折れ線の色。--chart-focus: 強調する1つの色
+   変える場所: テーマの tokens.css の :root（スライド内の全グラフ）、スライドの ＜style>、グラフの箱の style（そのグラフだけ）。
+   値は #RRGGBB か rgb() で書く（color-mix() などは、PPTX の書き出しが読めない）。
+   決まった組み合わせ: ＜div class="chart" data-palette="accent"> は、テーマの --chart-accent-1 〜 6（強調色の濃淡）を当てる。
+   data-palette="gray" は、テーマが色を決めていても、灰の濃淡に戻す */
+.chart[data-palette="accent"]{--chart-1:var(--chart-accent-1,var(--gray-2));--chart-2:var(--chart-accent-2,var(--gray-3));--chart-3:var(--chart-accent-3,var(--gray-4));--chart-4:var(--chart-accent-4,var(--gray-5));--chart-5:var(--chart-accent-5,var(--gray-6));--chart-6:var(--chart-accent-6,var(--gray-7));--chart-s1:var(--chart-accent-6,var(--gray-7));--chart-s2:var(--chart-accent-5,var(--gray-6));--chart-s3:var(--chart-accent-4,var(--gray-5));--chart-s4:var(--chart-accent-3,var(--gray-4));--chart-s5:var(--chart-accent-2,var(--gray-3));--chart-s6:var(--chart-accent-1,var(--gray-2));--chart-base:var(--chart-accent-4,var(--dim))}
+.chart[data-palette="gray"]{--chart-1:var(--gray-2);--chart-2:var(--gray-3);--chart-3:var(--gray-4);--chart-4:var(--gray-5);--chart-5:var(--gray-6);--chart-6:var(--gray-7);--chart-s1:var(--gray-5);--chart-s2:var(--gray-5);--chart-s3:var(--gray-5);--chart-s4:var(--gray-5);--chart-s5:var(--gray-5);--chart-s6:var(--gray-5);--chart-base:var(--dim);--chart-focus:var(--accent)}
+/* 棒、割合、折れ線: 棒は c-bar（強調は .on）。割合の区分は面積図と同じ c-m の灰の濃淡。折れ線は灰、強調する系列だけ強調色で太く */
+.chart .c-un{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-nm{font-size:var(--fs-note);fill:var(--text)} .chart .c-nm.on{font-weight:700;fill:var(--accent)}
+.chart .c-sgm,.chart .c-pie{stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-li{fill:none;stroke:var(--chart-base,var(--gray-5));stroke-width:2;stroke-linejoin:round}
+.chart .c-li.c-s1,.chart .c-ln.c-s1{stroke:var(--chart-s1,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s2,.chart .c-ln.c-s2{stroke:var(--chart-s2,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s3,.chart .c-ln.c-s3{stroke:var(--chart-s3,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s4,.chart .c-ln.c-s4{stroke:var(--chart-s4,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s5,.chart .c-ln.c-s5{stroke:var(--chart-s5,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s6,.chart .c-ln.c-s6{stroke:var(--chart-s6,var(--chart-base,var(--gray-5)))}
+.chart .c-li.on{stroke:var(--chart-focus,var(--accent));stroke-width:3}
+/* 棒と折れ線を1つに（combo）: 棒は c-cb1〜3、折れ線は c-cl。変数で変えられる */
+.chart .c-cb1{fill:var(--chart-c1,var(--gray-4))} .chart .c-cb2{fill:var(--chart-c2,var(--accent))} .chart .c-cb3{fill:var(--chart-c3,var(--accent-line))}
+.chart .c-cl{fill:none;stroke:var(--chart-cl,var(--gray-7));stroke-width:2;stroke-linejoin:round}
+.chart .c-clp{fill:var(--chart-cl,var(--gray-7));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp{fill:var(--chart-base,var(--gray-5));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp.on{fill:var(--chart-focus,var(--accent));stroke:var(--page-bg);stroke-width:1.5}
+/* 実績と予測の境目（split）: 予測の側の棒を薄く、線を破線にする */
+.chart .c-bar.fc,.chart .c-cb1.fc,.chart .c-cb2.fc,.chart .c-cb3.fc{fill-opacity:.55} .chart .c-li.fc,.chart polyline.c-cl.fc{stroke-dasharray:7 5}
+</style>
+<style>
+/* スライド全体で使う見た目。1ページだけで使う見た目は、そのページの <section> の中に <style> を置き、ページの id で絞って書く（#cover .x{…}） */
+</style>
+</head>
+<body>
+
+<div class="open-hint" style="margin:16px;padding:12px 16px;border:2px solid #262626;border-radius:8px;background:#F5F5F5;font:16px/1.6 sans-serif">
+  このファイルは確認用のサーバーから開く: <code>python3 &lt;pawapo-shokunin スキル&gt;/scripts/serve.py</code> を動かし、<a href="http://127.0.0.1:8790/">http://127.0.0.1:8790/</a> の一覧から選ぶ。
+</div>
+
+<section class="deck-info">
+  <h1 class="deck-name">部品</h1>
+  <!-- 欄。伝え方はシーン（presets/content/）、テーマはデザインテーマ（themes/）の名前。目的、読み手・場面はストーリーラインの前に、ストーリーラインはねらいの前に必須。ほかは任意（空なら既定）。プロジェクトはスライドの一覧でまとめる名前（定例のような続きものも、ここに同じ名前を書く。空ならフォルダから決める）。
+       書いてあるものは決まっていること。迷っていることは下の「未定」に書く -->
+  <dl>
+    <dt>伝え方</dt><dd>基本</dd>
+    <dt>テーマ</dt><dd>コンサル・ミニマル・ブルー</dd>
+    <dt>目的</dt><dd>図の組み方の見本（並列、順序、枝分かれ、集約と分岐、循環、囲みと区切り、グラフ）。写して使う</dd>
+    <dt>読み手・場面</dt><dd></dd>
+    <dt>ストーリーライン</dt><dd></dd>
+    <dt>制約</dt><dd></dd>
+    <dt>プロジェクト</dt><dd></dd>
+    <dt>手本</dt><dd></dd>
+  </dl>
+  <!-- ストーリーラインの組み立ての理由は、ストーリーラインの欄の中に段落で書いてよい -->
+  <div class="notes">
+    <!-- 前提のメモ。見出し（h2）は次の3つ。中身のない見出しは画面に出ない。 -->
+    <h2>スライドの決まり</h2>
+    <!-- 複数のページにかかる決まり: 文体、用語と表記、そろえ方（見出しの形、色の意味）、ページをまたいでそろえる文とその場所（例: 工程のページのタイトル＝全体像のページの一言、章扉の題＝章を指す札＝data-chapter。用語を変えるときに一緒に直す）、進め方。スライド固有の決まりとして、伝え方やテーマより優先する。Claude は毎回読む -->
+    <h2>未定</h2>
+    <!-- スライド全体で、まだ決まっていないこと。決まったら消して、該当する欄か「スライドの決まり」に移す -->
+    <h2>経緯と資料</h2>
+    <!-- 背景、資料へのリンク、やめたこと（理由と一緒に）。画面では既定でたたむ -->
+  </div>
+</section>
+
+<main class="deck">
+
+<section class="slide cover" id="cover" data-stage="作り込み" data-chapter="表紙">
+  <div class="ct"><h2 class="m">部品</h2><p class="s">図の組み方の見本（並列、順序、枝分かれ、集約と分岐、循環、囲みと区切り、グラフ）。写して使う</p></div>
+</section>
+
+<section class="slide nolead" id="narabe-yoko" data-stage="作り込み" data-chapter="並列">
+  <aside class="aim">並列①: 同じ重さの項目を、横に3〜5個並べる。作りのバリエーションを5つ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>変えてよい所: 数（3〜5）、1つだけ主役にするか、作り（見出しを文字と下線にして説明は箱か文字だけ、見出しを塗りの図形にする、1つの図形にまとめる、図形を使わず列を点線で区切る）</li><li>作りは、スライド全体で1つにそろえ、スライドの決まりに書く。ページごとに違うと、同じ役割のものが別のものに見える。既定は、見出しを文字と下線にし、説明を箱に入れる</li><li>下線は項目ごとに切る（項目のあいだでつなげない）。点線は項目のあいだにだけ引き、上下の端まで引かない</li><li>項目が6個以上か、説明が3行を超えるなら、縦の行か格子にする。切り口が2つあるなら、行と列の格子（並列③）</li><li>この見本は、1枚に5つ入れるために、項目を2つにして幅を狭くしてある。使うときは項目を足して、全幅に広げる</li></ul></li></ul></aside>
+  <h2 class="title">並列①: 横に並べる</h2>
+  <div class="body">
+    <style>
+      #narabe-yoko .body{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-l) var(--gap-xl);align-content:center;align-items:start}
+      #narabe-yoko .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-xs)}
+      #narabe-yoko .ys{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap-xs) var(--gap-m)}
+      #narabe-yoko .sp .ys{grid-template-rows:auto 1fr;grid-auto-flow:column}
+      #narabe-yoko .h{padding:var(--gap-xs) var(--gap-s);text-align:center;font-size:var(--fs-h);font-weight:700;line-height:1.4}
+      #narabe-yoko .hu{margin-bottom:var(--gap-xs);padding-bottom:var(--gap-xs);text-align:center;font-size:var(--fs-h);font-weight:700;line-height:1.4;border-bottom:var(--bw-main) solid var(--gray-8)}
+      #narabe-yoko .x{padding:var(--gap-s);font-size:var(--fs-sub);line-height:1.5}
+      #narabe-yoko .xt{padding:var(--gap-xs) 2px;font-size:var(--fs-sub);line-height:1.5}
+      #narabe-yoko .y{padding:var(--gap-s);display:flex;flex-direction:column;gap:var(--gap-xs)}
+      #narabe-yoko .y h3,#narabe-yoko .tc b{margin:0;font-size:var(--fs-h);line-height:1.4}
+      #narabe-yoko .y p,#narabe-yoko .tc p{margin:0;font-size:var(--fs-sub);line-height:1.5}
+      #narabe-yoko .dt .ys{gap:0}
+      #narabe-yoko .tc{display:flex;flex-direction:column;gap:var(--gap-xs);padding:0 var(--gap-m)}
+      #narabe-yoko .tc:first-child{padding-left:0} #narabe-yoko .tc+.tc{border-left:var(--ln-sep-w) dotted var(--ln-c)}
+    </style>
+    <div class="sp"><div class="vl">既定: 見出しを文字と下線にする（説明は箱に入れる）</div><div class="ys"><div class="hu">申請</div><div class="sh m-base x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="hu">承認</div><div class="sh m-base x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div class="sp"><div class="vl">見出しを塗りの図形にする（説明は箱に入れる）</div><div class="ys"><div class="sh st-dark h">申請</div><div class="sh m-base x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="sh st-dark h">承認</div><div class="sh m-base x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div class="sp"><div class="vl">見出しを文字と下線にする（説明は文字だけ）</div><div class="ys"><div class="hu">申請</div><div class="xt">領収書をスマートフォンで撮影し、その場で申請する</div><div class="hu">承認</div><div class="xt">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div><div class="vl">見出しと説明を、1つの図形にまとめる</div><div class="ys"><div class="sh m-base y"><h3>申請</h3><p>領収書をスマートフォンで撮影し、その場で申請する</p></div><div class="sh m-base y"><h3>承認</h3><p>承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</p></div></div></div>
+    <div class="dt"><div class="vl">図形を使わず、列を点線で区切る</div><div class="ys"><div class="tc"><b>申請</b><p>領収書をスマートフォンで撮影し、その場で申請する</p></div><div class="tc"><b>承認</b><p>承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</p></div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="narabe-tate" data-stage="作り込み" data-chapter="並列">
+  <aside class="aim">並列②: 同じ重さの項目を、縦の行に並べる。作りのバリエーションを5つ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>左に見出し、右に説明。見出しの幅はそろえる。行の高さは、その行の説明に合わせる</li><li>変えてよい所: 数（3〜6）、見出しの幅、1つだけ主役にするか、作り（図形を分ける、説明は文字だけ、全部を文字だけ、全部を文字にして行を点線で区切る）</li><li>点線は、行のあいだにだけ引くか、一番上と一番下にも引いて上下から挟む。スライド全体でどちらかにそろえる</li><li>説明が短く、項目が3〜5個なら、横に並べてもよい</li><li>この見本は、1枚に5つ入れるために、項目を2つにして幅を狭くしてある。使うときは項目を足して、全幅に広げる</li></ul></li></ul></aside>
+  <h2 class="title">並列②: 縦の行に並べる</h2>
+  <div class="body">
+    <style>
+      #narabe-tate .body{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-l) var(--gap-xl);align-content:center;align-items:start}
+      #narabe-tate .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-xs)}
+      #narabe-tate .ts{display:grid;grid-template-columns:100px 1fr;gap:var(--gap-s) var(--gap-xs)}
+      #narabe-tate .h{padding:var(--gap-s);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-h);font-weight:700;line-height:1.4}
+      #narabe-tate .x{padding:var(--gap-s) var(--gap-m);display:flex;align-items:center;font-size:var(--fs-sub);line-height:1.5}
+      #narabe-tate .v2 .x{padding:var(--gap-s) var(--gap-xs)}
+      #narabe-tate .t .h{padding:0;justify-content:flex-start;text-align:left;align-items:flex-start} #narabe-tate .t .x{padding:0;align-items:flex-start}
+      #narabe-tate .v4 .ts{gap:var(--gap-m) var(--gap-xs)}
+      #narabe-tate .d .ts{gap:0}
+      #narabe-tate .d .h,#narabe-tate .d .x{padding:var(--gap-s) 0;border-bottom:var(--ln-sep-w) dotted var(--ln-c)}
+      #narabe-tate .v5 .h:nth-last-child(2),#narabe-tate .v5 .x:last-child{border-bottom:0}
+      #narabe-tate .v6 .h:first-child,#narabe-tate .v6 .x:nth-child(2){border-top:var(--ln-sep-w) dotted var(--ln-c)}
+    </style>
+    <div class="v1"><div class="vl">既定: 見出しの図形と、説明の図形を分ける</div><div class="ts"><div class="sh st-dark h">申請</div><div class="sh m-base x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="sh st-dark h">承認</div><div class="sh m-base x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div class="v2"><div class="vl">説明を箱に入れず、文字だけ置く</div><div class="ts"><div class="sh st-dark h">申請</div><div class="x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="sh st-dark h">承認</div><div class="x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div class="v4 t"><div class="vl">図形を使わず、文字の太さと余白だけで並べる</div><div class="ts"><div class="h">申請</div><div class="x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="h">承認</div><div class="x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div class="v5 t d"><div class="vl">図形を使わず、行のあいだを点線で区切る</div><div class="ts"><div class="h">申請</div><div class="x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="h">承認</div><div class="x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+    <div class="v6 t d"><div class="vl">図形を使わず、行を点線で上下から挟む</div><div class="ts"><div class="h">申請</div><div class="x">領収書をスマートフォンで撮影し、その場で申請する</div><div class="h">承認</div><div class="x">承認者を上長1人にする。経理の確認は支払いの前にまとめて行う</div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="narabe-koshi" data-stage="作り込み" data-chapter="並列">
+  <aside class="aim">並列③: 行と列に見出しを付けて、格子に置く。作りのバリエーションを4つ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>2つの切り口（行と列）の組み合わせごとに、中身を置く</li><li>作り: 図形で組む（既定）、列の見出しを文字と下線にする（行の見出しは文字か、塗りの図形）、表にする</li><li>下線は列ごとに切る（列のあいだでつなげない）</li><li>数字が中心で、セルが多いなら表にする。セルの文を1つずつ見せたいなら図形で組む</li><li>表の見出しを塗るなら濃い灰色にし、表の中の強調に強調色を残す</li><li>変えてよい所: 行と列の数、見出しの幅、作り</li></ul></li></ul></aside>
+  <h2 class="title">並列③: 格子に置く（行と列の見出し）</h2>
+  <div class="body">
+    <style>
+      #narabe-koshi .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-xl);align-content:center;align-items:start}
+      #narabe-koshi .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-xs)}
+      #narabe-koshi .ms{display:grid;grid-template-columns:120px repeat(3,1fr);gap:var(--gap-xs)}
+      #narabe-koshi .ms.u{gap:var(--gap-xs) var(--gap-m)}
+      #narabe-koshi .ms.u2{column-gap:var(--gap-m)} 
+      #narabe-koshi .h{padding:var(--gap-s);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4}
+      #narabe-koshi .hu{padding-bottom:var(--gap-xs);text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4;border-bottom:var(--bw-main) solid var(--gray-8)}
+      #narabe-koshi .hr{display:flex;align-items:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4}
+      #narabe-koshi .x{padding:var(--gap-xs) var(--gap-m);font-size:var(--fs-sub);line-height:1.5}
+      #narabe-koshi .x.c{display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--gap-m) var(--gap-xs)}
+    </style>
+    <div><div class="vl">既定: 図形で組む</div><div class="ms"><div></div><div class="sh st-dark h">申請の期限</div><div class="sh st-dark h">承認者</div><div class="sh st-dark h">精算の方法</div><div class="sh st-dark h">国内出張</div><div class="sh m-base x c">帰着から5営業日</div><div class="sh m-base x c">上長</div><div class="sh m-base x c">翌週の振り込み</div><div class="sh st-dark h">海外出張</div><div class="sh m-base x c">帰国から10営業日</div><div class="sh m-base x c">上長と部門長</div><div class="sh m-base x c">翌月の振り込み</div></div></div>
+    <div><div class="vl">表にする</div><table class="tb"><thead><tr><th></th><th>申請の期限</th><th>承認者</th><th>精算の方法</th></tr></thead><tbody><tr><th>国内出張</th><td>帰着から5営業日</td><td>上長</td><td>翌週の振り込み</td></tr><tr><th>海外出張</th><td>帰国から10営業日</td><td>上長と部門長</td><td>翌月の振り込み</td></tr></tbody></table></div>
+    <div><div class="vl">列の見出しを文字と下線にする（行の見出しは文字）</div><div class="ms u"><div></div><div class="hu">申請の期限</div><div class="hu">承認者</div><div class="hu">精算の方法</div><div class="hr">国内出張</div><div class="sh m-base x c">帰着から5営業日</div><div class="sh m-base x c">上長</div><div class="sh m-base x c">翌週の振り込み</div><div class="hr">海外出張</div><div class="sh m-base x c">帰国から10営業日</div><div class="sh m-base x c">上長と部門長</div><div class="sh m-base x c">翌月の振り込み</div></div></div>
+    <div><div class="vl">列の見出しを文字と下線にする（行の見出しは塗りの図形）</div><div class="ms u2"><div></div><div class="hu">申請の期限</div><div class="hu">承認者</div><div class="hu">精算の方法</div><div class="sh st-dark h">国内出張</div><div class="sh m-base x c">帰着から5営業日</div><div class="sh m-base x c">上長</div><div class="sh m-base x c">翌週の振り込み</div><div class="sh st-dark h">海外出張</div><div class="sh m-base x c">帰国から10営業日</div><div class="sh m-base x c">上長と部門長</div><div class="sh m-base x c">翌月の振り込み</div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="narabe-koshi2" data-stage="作り込み" data-chapter="並列">
+  <aside class="aim">並列③の続き: 項目を折り返す形と、複数の行や列にかかる項目がある形</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>折り返す形: 横に並べると入りきらない4〜6個を、2列か3列に折り返す。順番は左上から右へ</li><li>複数の行にかかる項目: 分類の列を左に置き、分類の図形（表ならセル）を、その分類の行の分だけ縦に伸ばす</li><li>複数の列にかかる項目: 分類の図形を上に置き、その分類の項目の幅の分だけ横に伸ばす</li><li>見出しが2段あるときは、左から右へ（上から下へ）薄くする。1段目は濃い灰の塗り、2段目は薄い灰の塗り</li><li>変えてよい所: 列の数、分類の数、分類ごとの項目の数、作り（図形、表、下線）</li></ul></li></ul></aside>
+  <h2 class="title">並列③: 格子に置く（折り返し、複数の行や列にかかる項目）</h2>
+  <div class="body">
+    <style>
+      #narabe-koshi2 .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-xl);align-content:center;align-items:start}
+      #narabe-koshi2 .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-xs)}
+      #narabe-koshi2 .gs{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-m)}
+      #narabe-koshi2 .ce{display:grid;grid-template-rows:auto 1fr;gap:var(--gap-xs)}
+      #narabe-koshi2 .sf{display:grid;grid-template-columns:90px 110px 1fr;gap:var(--gap-xs)}
+      #narabe-koshi2 .gps{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-m)}
+      #narabe-koshi2 .gp{display:grid;grid-template-rows:auto 1fr;gap:var(--gap-xs)}
+      #narabe-koshi2 .its{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-xs)}
+      #narabe-koshi2 .h{padding:var(--gap-xs) var(--gap-s);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4}
+      #narabe-koshi2 .x{padding:var(--gap-s) var(--gap-m);font-size:var(--fs-sub);line-height:1.5}
+      #narabe-koshi2 .x.l{display:flex;align-items:center}
+      #narabe-koshi2 .its .x.l{align-items:flex-start}
+    </style>
+    <div><div class="vl">項目を2列に折り返す</div><div class="gs"><div class="ce"><div class="sh st-dark h">申請</div><div class="sh m-base x">スマートフォンで撮影して申請する</div></div><div class="ce"><div class="sh st-dark h">承認</div><div class="sh m-base x">承認者を上長1人にする</div></div><div class="ce"><div class="sh st-dark h">支払い</div><div class="sh m-base x">振り込みを週1回に増やす</div></div><div class="ce"><div class="sh st-dark h">保管</div><div class="sh m-base x">領収書は画像で7年間保管する</div></div></div></div>
+    <div><div class="vl">複数の列にかかる項目（図形）</div><div class="gps"><div class="gp"><div class="sh st-dark h">社員がやること</div><div class="its"><div class="sh m-base x l">スマートフォンで撮影して申請する</div><div class="sh m-base x l">3日以内に直して出し直す</div></div></div><div class="gp"><div class="sh st-dark h">経理がやること</div><div class="its"><div class="sh m-base x l">支払いの前にまとめて確認する</div><div class="sh m-base x l">振り込みを週1回行う</div></div></div></div></div>
+    <div><div class="vl">複数の行にかかる項目（図形）</div><div class="sf"><div class="sh st-dark h" style="grid-row:span 2">社員</div><div class="sh st-gray h">申請</div><div class="sh m-base x l">スマートフォンで撮影して申請する</div><div class="sh st-gray h">差し戻し</div><div class="sh m-base x l">3日以内に直して出し直す</div><div class="sh st-dark h" style="grid-row:span 2">経理</div><div class="sh st-gray h">確認</div><div class="sh m-base x l">支払いの前にまとめて確認する</div><div class="sh st-gray h">支払い</div><div class="sh m-base x l">振り込みを週1回行う</div></div></div>
+    <div><div class="vl">複数の行にかかる項目（表）</div><table class="tb"><thead><tr><th>担当</th><th>作業</th><th>中身</th></tr></thead><tbody><tr><th rowspan="2">社員</th><th>申請</th><td class="l">スマートフォンで撮影して申請する</td></tr><tr><th>差し戻し</th><td class="l">3日以内に直して出し直す</td></tr><tr><th rowspan="2">経理</th><th>確認</th><td class="l">支払いの前にまとめて確認する</td></tr><tr><th>支払い</th><td class="l">振り込みを週1回行う</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="jun" data-stage="作り込み" data-chapter="順序">
+  <aside class="aim">順序: 順に進むものを、並べて向きを付ける。向き（横、縦）とつなぎ方（矢印、矢羽）の組み合わせ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>決めるのは2つ。向き（横、縦）と、つなぎ方（矢印、矢羽、なし）。「なし」は、並列①②と同じ形（並び順で順番を示す）</li><li>段が3〜5個で説明が短ければ横。説明が長いか、段が多ければ縦</li><li>矢印と矢羽の形は、テーマの既定（箱のあいだは三角、矢羽は先頭だけ平ら）。1つの図の中で混ぜない</li><li>前と後のように段が2つのときも、同じ形で描く。前は灰、後は強調色にしてよい</li><li>番号は、どの形にも足してよい</li><li>矢羽は、切り欠きの深さから箱の間隔を引いた分だけ左へ重ね（margin-left を負にする）、斜めの辺の間を、箱の間隔と同じ幅にする。格子に置くときも同じ。重ねないと、切り欠きの分だけ間が空いて見える</li><li>矢印は、段の中央に置く。幅は、中央に置いたときに不自然でないものを選ぶ（横は箱のあいだが狭いので狭い三角、縦は行が広いので広い三角）</li><li>分かれ道があるなら「集約と分岐」の形を足し、戻ってくるなら「循環」の形にする</li><li>変えてよい所: 数、1つの段の中身、作り</li></ul></li></ul></aside>
+  <h2 class="title">順序</h2>
+  <div class="body">
+    <style>
+      #jun .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-xl);align-content:center;align-items:start}
+      #jun .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-xs)}
+      #jun .h{padding:var(--gap-xs) var(--gap-s);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4}
+      #jun .x{padding:var(--gap-s);font-size:var(--fs-sub);line-height:1.5}
+      #jun .x.l{display:flex;align-items:center;padding:var(--gap-s) var(--gap-m)}
+      #jun .ar{flex:none;fill:var(--gray-4)}
+      #jun .fa{display:flex;align-items:stretch;gap:var(--gap-xs)}
+      #jun .sp{flex:1;display:grid;grid-template-rows:auto 1fr;gap:var(--gap-xs)}
+      #jun .arc{display:flex;align-items:center}
+      #jun .cvs{display:flex;margin-bottom:var(--gap-xs)}
+      #jun .cv{flex:1;padding:var(--gap-xs) var(--gap-m);text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4;border-radius:0;margin-left:-10px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+      #jun .cv.f{margin-left:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+      #jun .xs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-xs)}
+      #jun .va{display:grid;grid-template-columns:110px 1fr;gap:var(--gap-xs)}
+      #jun .ard{grid-column:1/-1;display:flex;justify-content:center}
+      #jun .vc{display:grid;grid-template-columns:110px 1fr;column-gap:var(--gap-xs)}
+      #jun .dv{padding:var(--gap-m) var(--gap-s) calc(var(--gap-m) + 6px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4;border-radius:0;margin-top:-8px;clip-path:polygon(0 0,50% 12px,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px))}
+      #jun .dv.f{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px))}
+      #jun .vc .x{margin-bottom:var(--gap-xs)}
+      #jun .vc .x:last-child{margin-bottom:12px}
+    </style>
+    <div><div class="vl">横に進む、矢印でつなぐ</div><div class="fa"><div class="sp"><div class="sh st-dark h">申請</div><div class="sh m-base x">社員が領収書を撮影して申請する</div></div><div class="arc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sp"><div class="sh st-dark h">承認</div><div class="sh m-base x">上長が内容を確かめて承認する</div></div><div class="arc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sp"><div class="sh st-dark h">支払い</div><div class="sh m-base x">経理が週1回まとめて振り込む</div></div></div></div>
+    <div><div class="vl">横に進む、矢羽でつなぐ</div><div class="cvs"><div class="sh st-dark cv f">申請</div><div class="sh st-dark cv">承認</div><div class="sh st-dark cv">支払い</div></div><div class="xs"><div class="sh m-base x">社員が領収書を撮影して申請する</div><div class="sh m-base x">上長が内容を確かめて承認する</div><div class="sh m-base x">経理が週1回まとめて振り込む</div></div></div>
+    <div><div class="vl">縦に進む、矢印でつなぐ</div><div class="va"><div class="sh st-dark h">申請</div><div class="sh m-base x l">社員が領収書を撮影して申請する</div><div class="ard"><svg class="ar" width="160" height="14" viewBox="0 0 160 14"><polygon points="0,0 160,0 80,14"/></svg></div><div class="sh st-dark h">承認</div><div class="sh m-base x l">上長が内容を確かめて承認する</div><div class="ard"><svg class="ar" width="160" height="14" viewBox="0 0 160 14"><polygon points="0,0 160,0 80,14"/></svg></div><div class="sh st-dark h">支払い</div><div class="sh m-base x l">経理が週1回まとめて振り込む</div></div></div>
+    <div><div class="vl">縦に進む、矢羽でつなぐ</div><div class="vc"><div class="sh st-dark dv f">申請</div><div class="sh m-base x l">社員が領収書を撮影して申請する</div><div class="sh st-dark dv">承認</div><div class="sh m-base x l n">上長が内容を確かめて承認する</div><div class="sh st-dark dv">支払い</div><div class="sh m-base x l n">経理が週1回まとめて振り込む</div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="jun2" data-stage="作り込み" data-chapter="順序">
+  <aside class="aim">順序の続き: 四角を前提にしない形を3つ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>線の上に丸: 段が多いとき（5〜7個）。丸の下に名前と短い説明。時間の目盛りに位置を合わせるなら、時間の軸に置く図（ストックのマスタスケジュールなど）</li><li>長い矢印の下に段: 全体が1つの流れであることを見せたいとき。段のあいだには矢印を置かない</li><li>文字と矢印だけ: 図の中の小さな補足や、狭い場所に流れを書くとき</li></ul></li></ul></aside>
+  <h2 class="title">順序（四角を前提にしない形）</h2>
+  <div class="body">
+    <style>
+      #jun2 .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-xl);align-content:center;align-items:start}
+      #jun2 .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+      #jun2 .h{padding:var(--gap-xs) var(--gap-s);text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.4}
+      #jun2 .x{padding:var(--gap-s);font-size:var(--fs-sub);line-height:1.5}
+      #jun2 .dl{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+      #jun2 .ln{position:absolute;left:0;right:10px;top:9px;border-top:var(--ln-w) solid var(--ln-c)}
+      #jun2 .lh{position:absolute;right:0;top:4px;fill:var(--ln-c)}
+      #jun2 .dc{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--gap-xs);text-align:center;font-size:var(--fs-sub);line-height:1.4}
+      #jun2 .dc span{font-size:var(--fs-note);color:var(--text-sub)}
+      #jun2 .dot{width:20px;height:20px;border-radius:50%}
+      #jun2 .big{height:22px;margin-bottom:var(--gap-xs);background:var(--gray-4);clip-path:polygon(0 25%,calc(100% - 22px) 25%,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,calc(100% - 22px) 75%,0 75%)}
+      #jun2 .ys{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-xs)}
+      #jun2 .tx{display:flex;align-items:center;justify-content:center;gap:var(--gap-m);font-size:var(--fs-h);padding:var(--gap-l) 0}
+      #jun2 .la line{stroke:var(--ln-c);stroke-width:var(--ln-w)} #jun2 .la polygon{fill:var(--ln-c)}
+    </style>
+    <div><div class="vl">線の上に丸を並べる</div><div class="dl"><div class="ln"></div><svg class="lh" width="12" height="12" viewBox="0 0 12 12"><polygon points="0,0 12,6 0,12"/></svg><div class="dc"><div class="sh st-dark dot"></div><b>申請</b><span>撮影して申請</span></div><div class="dc"><div class="sh st-dark dot"></div><b>承認</b><span>上長が承認</span></div><div class="dc"><div class="sh st-dark dot"></div><b>確認</b><span>経理が確認</span></div><div class="dc"><div class="sh st-dark dot"></div><b>支払い</b><span>週1回振り込み</span></div><div class="dc"><div class="sh st-dark dot"></div><b>保管</b><span>画像で7年間</span></div></div></div>
+    <div><div class="vl">長い矢印の下に段を並べる</div><div class="big"></div><div class="ys"><div class="sh st-dark h">申請</div><div class="sh st-dark h">承認</div><div class="sh st-dark h">支払い</div><div class="sh m-base x">社員が領収書を撮影して申請する</div><div class="sh m-base x">上長が内容を確かめて承認する</div><div class="sh m-base x">経理が週1回まとめて振り込む</div></div></div>
+    <div><div class="vl">文字と矢印だけで並べる</div><div class="tx"><b>申請</b><svg class="la" width="44" height="14" viewBox="0 0 44 14"><line x1="0" y1="7" x2="32" y2="7"/><polygon points="30,1 44,7 30,13"/></svg><b>承認</b><svg class="la" width="44" height="14" viewBox="0 0 44 14"><line x1="0" y1="7" x2="32" y2="7"/><polygon points="30,1 44,7 30,13"/></svg><b>支払い</b></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="edawakare" data-stage="作り込み" data-chapter="枝分かれ">
+  <aside class="aim">枝分かれ: 親と子を線でつなぐ。向きと、つなぎ方のバリエーションを6つ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>見本は2段。3段以上も同じ形を繰り返して描く。段ごとに薄くする（濃い灰の塗り、薄い灰の塗り、白地の枠）</li><li>決めるのは、向き（下、右、四方、字下げして縦に積む）と、つなぎ方（直角の線、斜めの線、線だけで箱なし）</li><li>子が少なく、言葉が短ければ、下に広がる向き。末端の数が多いか、末端の言葉が長いなら、右に広がる向きか、字下げして縦に積む形にする（下に広がる向きは、末端が横に並ぶので幅が足りなくなる）</li><li>四方に広がる形は、1つを中心に、関わる相手を周りに置くとき。子が3〜6個で、2段までにする</li><li>線の太さと色はテーマの線の既定。親子のつながりなので、矢じりは付けない。括弧でまとめる形は「集約と分岐」にある</li><li>同じ段の箱は、大きさをそろえる</li><li>変えてよい所: 子の数、段の数、箱の幅、1つの箱の中身</li></ul></li></ul></aside>
+  <h2 class="title">枝分かれ</h2>
+  <div class="body">
+    <style>
+      #edawakare .body{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-xl);align-content:center;align-items:start}
+      #edawakare .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+      #edawakare .n{padding:0 var(--gap-s);height:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);font-weight:700;line-height:1.3}
+      #edawakare .nd{display:flex;flex-direction:column;align-items:stretch}
+      #edawakare .nd>.r{align-self:center;width:130px}
+      #edawakare .v1{width:0;height:12px;margin:0 auto;border-left:var(--ln-w) solid var(--ln-c)}
+      #edawakare .bar{border-top:var(--ln-w) solid var(--ln-c)}
+      #edawakare .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+      #edawakare .dg{display:block;width:100%;height:24px}
+      #edawakare .dg line{stroke:var(--ln-c);stroke-width:var(--ln-w);fill:none;vector-effect:non-scaling-stroke}
+      #edawakare .rn{display:flex;align-items:center}
+      #edawakare .rn>.r{flex:none;width:120px}
+      #edawakare .h1{flex:none;width:12px;height:0;border-top:var(--ln-w) solid var(--ln-c)}
+      #edawakare .rks{flex:none;position:relative;display:flex;flex-direction:column;gap:6px}
+      #edawakare .rks .n{width:150px}
+      #edawakare .vbar{position:absolute;left:0;top:20px;bottom:20px;border-left:var(--ln-w) solid var(--ln-c)}
+      #edawakare .rk{display:flex;align-items:center}
+      #edawakare .hg>.r{width:150px}
+      #edawakare .hk{position:relative;margin-left:24px;padding-top:6px;display:flex;flex-direction:column;gap:6px}
+      #edawakare .hk .n{width:150px}
+      #edawakare .rail{position:absolute;left:0;top:0;bottom:20px;border-left:var(--ln-w) solid var(--ln-c)}
+      #edawakare .tx .n{height:32px;padding:0 var(--gap-xs);font-weight:400;justify-content:flex-start}
+      #edawakare .tx>.r{width:auto} #edawakare .tx .rks .n{width:auto}
+      #edawakare .tx .vbar{top:16px;bottom:16px}
+      #edawakare .hub{position:relative;width:387px;height:206px} #edawakare .hub svg{position:absolute;left:0;top:0} #edawakare .hub .l{stroke:var(--ln-c);stroke-width:var(--ln-w)}
+      #edawakare .hub .ab{position:absolute;height:36px;padding:0}
+    </style>
+    <div><div class="vl">下に広がる、直角の線</div><div class="nd"><div class="sh st-dark n r">経費精算</div><div class="v1"></div><div class="bar" style="margin:0 calc((100% - 12px) / 6)"></div><div class="ks"><div><div class="v1"></div><div class="sh st-gray n">申請</div></div><div><div class="v1"></div><div class="sh st-gray n">承認</div></div><div><div class="v1"></div><div class="sh st-gray n">支払い</div></div></div></div></div>
+    <div><div class="vl">右に広がる、直角の線</div><div class="rn"><div class="sh st-dark n r">経費精算</div><div class="h1"></div><div class="rks"><div class="vbar"></div><div class="rk"><div class="h1"></div><div class="sh st-gray n">申請</div></div><div class="rk"><div class="h1"></div><div class="sh st-gray n">承認</div></div><div class="rk"><div class="h1"></div><div class="sh st-gray n">支払い</div></div></div></div></div>
+    <div><div class="vl">字下げして縦に積む</div><div class="hg"><div class="sh st-dark n r">経費精算</div><div class="hk"><div class="rail"></div><div class="rk"><div class="h1"></div><div class="sh st-gray n">申請</div></div><div class="rk"><div class="h1"></div><div class="sh st-gray n">承認</div></div><div class="rk"><div class="h1"></div><div class="sh st-gray n">支払い</div></div></div></div></div>
+    <div><div class="vl">下に広がる、斜めの線</div><div class="nd"><div class="sh st-dark n r">経費精算</div><svg class="dg" viewBox="0 0 300 24" preserveAspectRatio="none"><line x1="150" y1="0" x2="49" y2="24"/><line x1="150" y1="0" x2="150" y2="24"/><line x1="150" y1="0" x2="251" y2="24"/></svg><div class="ks"><div><div class="sh st-gray n">申請</div></div><div><div class="sh st-gray n">承認</div></div><div><div class="sh st-gray n">支払い</div></div></div></div></div>
+    <div><div class="vl">箱を使わず、文字と線だけ</div><div class="rn tx"><div class="n r"><b>経費精算</b></div><div class="h1"></div><div class="rks"><div class="vbar"></div><div class="rk"><div class="h1"></div><div class="n">申請</div></div><div class="rk"><div class="h1"></div><div class="n">承認</div></div><div class="rk"><div class="h1"></div><div class="n">支払い</div></div></div></div></div>
+    <div><div class="vl">四方に広がる、直角の線</div><div class="hub"><svg width="387" height="200" viewBox="0 0 387 200"><line class="l" x1="193" y1="36" x2="193" y2="82"/><line class="l" x1="193" y1="118" x2="193" y2="164"/><line class="l" x1="100" y1="100" x2="148" y2="100"/><line class="l" x1="238" y1="100" x2="287" y2="100"/></svg><div class="sh st-dark n ab" style="left:148px;top:82px;width:90px">経理</div><div class="sh st-gray n ab" style="left:148px;top:0px;width:90px">社員</div><div class="sh st-gray n ab" style="left:148px;top:164px;width:90px">銀行</div><div class="sh st-gray n ab" style="left:10px;top:82px;width:90px">上長</div><div class="sh st-gray n ab" style="left:287px;top:82px;width:90px">取引先</div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="atsumeru" data-stage="作り込み" data-chapter="集約と分岐">
+  <aside class="aim">集約と分岐: 複数から1つへ、1つから複数へ。つなぎ方（括弧、三角、線の矢印）ごとに並べる</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>決めるのは、向き（集める、分ける）と、つなぎ方（括弧、三角、線の矢印）</li><li>括弧: まとめて受ける、内訳を見せる。括弧の形はテーマの既定（波括弧）</li><li>三角: 上の段を受けて下の段へ渡す。集めるときは、上の段の中央に広い三角を1つ。分けるときは、子ごとに狭い三角を1つずつ</li><li>線の矢印: 箱が離れているとき。線は直角に折り、矢じりは行き先の側にだけ付ける</li><li>左右の列を線で結ぶ形は、どれがどれに当たるかを見せるとき。矢じりは付けない。線が交わらない並び順を先に探す</li><li>親子の関係（所属、分解）を見せるなら「枝分かれ」。ここは、向きのある流れ（まとめる、振り分ける）を見せる形</li><li>変えてよい所: 数、向き（横、縦）、1つの箱の中身</li></ul></li></ul></aside>
+  <h2 class="title">集約と分岐</h2>
+  <div class="body">
+    <style>
+      #atsumeru .body{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-m) var(--gap-xl);align-content:center;align-items:start}
+      #atsumeru .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+      #atsumeru .n{padding:0 var(--gap-s);height:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);line-height:1.3}
+      #atsumeru .o{font-weight:700}
+      #atsumeru .hz{display:flex;align-items:center}
+      #atsumeru .hz .n{width:150px;flex:none}
+      #atsumeru .st{position:relative;display:flex;flex-direction:column;gap:6px}
+      #atsumeru .br{flex:none;width:20px;align-self:stretch;height:auto;margin:0 var(--gap-xs)}
+      #atsumeru .br path{stroke:var(--ln-c);stroke-width:var(--ln-w);fill:none;vector-effect:non-scaling-stroke}
+      #atsumeru .ar,#atsumeru .hd{flex:none;fill:var(--gray-4)}
+      #atsumeru .hd{fill:var(--ln-c);margin-right:1px}
+      #atsumeru .vt{display:flex;flex-direction:column;gap:6px}
+      #atsumeru .rw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+      #atsumeru .rw .n{padding:0;white-space:nowrap}
+      #atsumeru .ac{display:flex;justify-content:center}
+      #atsumeru .vt .o{width:200px} #atsumeru .vt .o.w{width:auto}
+      #atsumeru .h1{flex:none;width:12px;height:0;border-top:var(--ln-w) solid var(--ln-c)}
+      #atsumeru .rk{display:flex;align-items:center}
+      #atsumeru .vbar{position:absolute;left:0;top:20px;bottom:20px;border-left:var(--ln-w) solid var(--ln-c)}
+      #atsumeru .vbar.r{left:auto;right:0}
+      #atsumeru .map{position:relative;width:387px;height:192px} #atsumeru .map svg{position:absolute;left:0;top:0} #atsumeru .map .l{stroke:var(--ln-c);stroke-width:var(--ln-w)}
+      #atsumeru .map .ab{position:absolute;height:36px;padding:0}
+    </style>
+    <div><div class="vl">集める、括弧</div><div class="hz"><div class="st"><div class="sh m-base n">申請が遅い</div><div class="sh m-base n">承認が滞る</div><div class="sh m-base n">支払いが遅い</div></div><svg class="br" viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M2,1 Q10,1 10,9 L10,42 Q10,50 18,50 Q10,50 10,58 L10,91 Q10,99 2,99"/></svg><div class="sh st-dark n o">精算が遅い</div></div></div>
+    <div><div class="vl">集める、三角</div><div class="vt"><div class="rw"><div class="sh m-base n">申請が遅い</div><div class="sh m-base n">承認が滞る</div><div class="sh m-base n">支払いが遅い</div></div><div class="ac"><svg class="ar" width="160" height="14" viewBox="0 0 160 14"><polygon points="0,0 160,0 80,14"/></svg></div><div class="ac"><div class="sh st-dark n o">精算が遅い</div></div></div></div>
+    <div><div class="vl">集める、線の矢印</div><div class="hz"><div class="st ln"><div class="vbar r"></div><div class="rk"><div class="sh m-base n">申請が遅い</div><div class="h1"></div></div><div class="rk"><div class="sh m-base n">承認が滞る</div><div class="h1"></div></div><div class="rk"><div class="sh m-base n">支払いが遅い</div><div class="h1"></div></div></div><div class="h1"></div><svg class="hd" width="9" height="10" viewBox="0 0 9 10"><polygon points="0,0 9,5 0,10"/></svg><div class="sh st-dark n o">精算が遅い</div></div></div>
+    <div><div class="vl">分ける、括弧</div><div class="hz"><div class="sh st-dark n o">精算を短くする</div><svg class="br" viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M18,1 Q10,1 10,9 L10,42 Q10,50 2,50 Q10,50 10,58 L10,91 Q10,99 18,99"/></svg><div class="st"><div class="sh m-base n">申請を直す</div><div class="sh m-base n">承認を直す</div><div class="sh m-base n">支払いを直す</div></div></div></div>
+    <div><div class="vl">分ける、三角</div><div class="vt"><div class="sh st-dark n o w">精算を短くする</div><div class="rw"><div class="ac"><svg class="ar" width="24" height="14" viewBox="0 0 24 14"><polygon points="0,0 24,0 12,14"/></svg></div><div class="ac"><svg class="ar" width="24" height="14" viewBox="0 0 24 14"><polygon points="0,0 24,0 12,14"/></svg></div><div class="ac"><svg class="ar" width="24" height="14" viewBox="0 0 24 14"><polygon points="0,0 24,0 12,14"/></svg></div></div><div class="rw"><div class="sh m-base n">申請を直す</div><div class="sh m-base n">承認を直す</div><div class="sh m-base n">支払いを直す</div></div></div></div>
+    <div><div class="vl">分ける、線の矢印</div><div class="hz"><div class="sh st-dark n o">精算を短くする</div><div class="h1"></div><div class="st ln"><div class="vbar"></div><div class="rk"><div class="h1"></div><svg class="hd" width="9" height="10" viewBox="0 0 9 10"><polygon points="0,0 9,5 0,10"/></svg><div class="sh m-base n">申請を直す</div></div><div class="rk"><div class="h1"></div><svg class="hd" width="9" height="10" viewBox="0 0 9 10"><polygon points="0,0 9,5 0,10"/></svg><div class="sh m-base n">承認を直す</div></div><div class="rk"><div class="h1"></div><svg class="hd" width="9" height="10" viewBox="0 0 9 10"><polygon points="0,0 9,5 0,10"/></svg><div class="sh m-base n">支払いを直す</div></div></div></div></div>
+    <div><div class="vl">集めて分ける（左右の列を線で結ぶ。対応）</div><div class="map"><svg width="387" height="200" viewBox="0 0 387 200"><line class="l" x1="110" y1="28" x2="277" y2="64"/><line class="l" x1="110" y1="100" x2="277" y2="64"/><line class="l" x1="110" y1="172" x2="277" y2="172"/></svg><div class="sh m-base n ab" style="left:0px;top:10px;width:110px">申請</div><div class="sh m-base n ab" style="left:0px;top:82px;width:110px">修正</div><div class="sh m-base n ab" style="left:0px;top:154px;width:110px">確認</div><div class="sh m-base n ab" style="left:277px;top:46px;width:110px">社員</div><div class="sh m-base n ab" style="left:277px;top:154px;width:110px">経理</div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="junkan" data-stage="作り込み" data-chapter="循環">
+  <aside class="aim">循環: 最後から最初へ戻る流れと、2つのあいだの行き来。並べ方とつなぎ方のバリエーションを7つ</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>決めるのは、並べ方（丸く並べる、四角く並べる、横に並べて戻す、2つを向かい合わせる）と、つなぎ方（線の矢印、三角）</li><li>回る向きは時計回り。始まりは上か左上に置く</li><li>丸く並べる: 繰り返すこと自体を見せたいとき。矢印に、次へ渡すときの動作を言葉で添えてもよい</li><li>横に並べて戻す: 流れが主で、繰り返しは補足のとき。「順序」に戻りの線を足した形</li><li>2つを向かい合わせる: やり取りや行き来。矢印は行きと戻りを別の線にし、言葉を添える</li><li>3つを三角に置く: 3つの繰り返し。三者のあいだの行き来は、辺ごとに行きと戻りの矢印を1本ずつ引き、言葉を添える</li><li>循環は、実際に繰り返すときだけ描く（デザイン制約の線6）</li><li>変えてよい所: 数（3〜6）、矢印に添える言葉</li></ul></li></ul></aside>
+  <h2 class="title">循環</h2>
+  <div class="body">
+    <style>
+      #junkan .body{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-m) var(--gap-xl);align-content:center;align-items:start}
+      #junkan .vl.sp2{margin-top:var(--gap-l)}
+      #junkan .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+      #junkan .n{padding:0 var(--gap-s);height:36px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);line-height:1.3}
+      #junkan .cc{position:relative;width:300px;height:220px}
+      #junkan .cs{position:absolute;left:0;top:0}
+      #junkan .cc.w{width:387px} #junkan .cc.w.t{height:210px}
+      #junkan .cs text{font-size:var(--fs-note);fill:var(--text-sub);stroke:none} #junkan .cs text.e{text-anchor:end} #junkan .cs text.m{text-anchor:middle}
+      #junkan .cs path{fill:none;stroke:var(--ln-c);stroke-width:var(--ln-w)} #junkan .mh{fill:var(--ln-c)}
+      #junkan .ab{position:absolute;width:110px}
+      #junkan .ar{flex:none;fill:var(--gray-4)} #junkan .hd{fill:var(--ln-c)}
+      #junkan .tc{display:flex;align-items:center;justify-content:center}
+      #junkan .sq{display:grid;grid-template-columns:120px 40px 120px;grid-template-rows:auto 40px auto}
+      #junkan .rr{display:grid;grid-template-columns:105px 24px 105px 24px 105px}
+      #junkan .ret{position:relative;width:260px;margin-left:52px;height:16px;border:var(--ln-w) solid var(--ln-c);border-top:0}
+      #junkan .ret .hd{position:absolute;left:-6px;top:-1px}
+      #junkan .rl{width:363px;margin-top:var(--gap-xs);text-align:center;font-size:var(--fs-note);color:var(--text-sub)}
+      #junkan .io{display:flex;align-items:center;gap:var(--gap-s)} #junkan .io .n{width:110px;flex:none}
+      #junkan .mid{display:flex;flex-direction:column;align-items:center;gap:var(--gap-xs);font-size:var(--fs-note);color:var(--text-sub)}
+      #junkan .la line{stroke:var(--ln-c);stroke-width:var(--ln-w)} #junkan .la polygon{fill:var(--ln-c)}
+      #junkan .cs text.s{text-anchor:start}
+    </style>
+    <div><div class="vl">丸く並べる、線の矢印</div><div class="cc"><svg class="cs" width="300" height="220" viewBox="0 0 300 220"><defs><marker id="mk-c1" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="mh" points="0,0 9,5 0,10"/></marker></defs>
+<path marker-end="url(#mk-c1)" d="M208,28 Q245,28 245,89"/><path marker-end="url(#mk-c1)" d="M245,131 Q245,192 208,192"/><path marker-end="url(#mk-c1)" d="M92,192 Q55,192 55,131"/><path marker-end="url(#mk-c1)" d="M55,89 Q55,28 92,28"/></svg><div class="sh m-base n ab" style="left:95px;top:10px">計画</div><div class="sh m-base n ab" style="left:190px;top:92px">実行</div><div class="sh m-base n ab" style="left:95px;top:174px">確認</div><div class="sh m-base n ab" style="left:0px;top:92px">見直し</div></div></div>
+    <div><div class="vl">丸く並べる、矢印に言葉を添える</div><div class="cc w"><svg class="cs" width="387" height="220" viewBox="0 0 387 220"><defs><marker id="mk-c5" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="mh" points="0,0 9,5 0,10"/></marker></defs>
+<path marker-end="url(#mk-c5)" d="M251,28 Q288,28 288,89"/><path marker-end="url(#mk-c5)" d="M288,131 Q288,192 251,192"/><path marker-end="url(#mk-c5)" d="M135,192 Q98,192 98,131"/><path marker-end="url(#mk-c5)" d="M98,89 Q98,28 135,28"/><text x="296" y="48">着手する</text><text x="296" y="182">報告する</text><text x="90" y="182" class="e">指摘する</text><text x="90" y="48" class="e">反映する</text></svg><div class="sh m-base n ab" style="left:138px;top:10px">計画</div><div class="sh m-base n ab" style="left:233px;top:92px">実行</div><div class="sh m-base n ab" style="left:138px;top:174px">確認</div><div class="sh m-base n ab" style="left:43px;top:92px">見直し</div></div></div>
+    <div><div class="vl">四角く並べる、三角</div><div class="sq"><div class="sh m-base n">計画</div><div class="tc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24" style="transform:rotate(0deg)"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sh m-base n">実行</div><div class="tc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24" style="transform:rotate(-90deg)"><polygon points="0,0 18,12 0,24"/></svg></div><div></div><div class="tc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24" style="transform:rotate(90deg)"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sh m-base n">見直し</div><div class="tc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24" style="transform:rotate(180deg)"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sh m-base n">確認</div></div></div>
+    <div><div class="vl">横に並べて、最初へ戻す</div><div class="rt"><div class="rr"><div class="sh m-base n">申請</div><div class="tc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24" style="transform:rotate(0deg)"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sh m-base n">承認</div><div class="tc"><svg class="ar" width="18" height="24" viewBox="0 0 18 24" style="transform:rotate(0deg)"><polygon points="0,0 18,12 0,24"/></svg></div><div class="sh m-base n">支払い</div></div><div class="ret"><svg class="hd" width="10" height="9" viewBox="0 0 10 9"><polygon points="0,9 5,0 10,9"/></svg></div><div class="rl">翌月も同じ流れ</div></div><div class="vl sp2">2つを向かい合わせる（行き来）</div><div class="io"><div class="sh m-base n">社員</div><div class="mid"><span>申請する</span><svg class="la" width="84" height="12" viewBox="0 0 84 12"><line x1="0" y1="6" x2="72" y2="6"/><polygon points="70,0 84,6 70,12"/></svg><svg class="la" width="84" height="12" viewBox="0 0 84 12"><line x1="12" y1="6" x2="84" y2="6"/><polygon points="14,0 0,6 14,12"/></svg><span>差し戻す</span></div><div class="sh m-base n">経理</div></div></div>
+    <div><div class="vl">3つを三角に置く</div><div class="cc w t"><svg class="cs" width="387" height="210" viewBox="0 0 387 210"><defs><marker id="mk-t1" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="mh" points="0,0 9,5 0,10"/></marker></defs>
+<path marker-end="url(#mk-t1)" d="M224,42 L290,164"/><path marker-end="url(#mk-t1)" d="M251,188 L136,188"/><path marker-end="url(#mk-t1)" d="M97,164 L162,42"/></svg><div class="sh m-base n ab" style="left:138px;top:2px">計画</div><div class="sh m-base n ab" style="left:22px;top:170px">見直し</div><div class="sh m-base n ab" style="left:255px;top:170px">実行</div></div></div>
+    <div><div class="vl">3つを向かい合わせる（三者の行き来）</div><div class="cc w t"><svg class="cs" width="387" height="210" viewBox="0 0 387 210"><defs><marker id="mk-k3" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="mh" points="0,0 9,5 0,10"/></marker></defs>
+<path marker-end="url(#mk-k3)" d="M158.5,40.1 L93.5,162.1"/><path marker-end="url(#mk-k3)" d="M100.5,165.9 L165.5,43.9"/><path marker-end="url(#mk-k3)" d="M220.5,43.9 L286.5,165.9"/><path marker-end="url(#mk-k3)" d="M293.5,162.1 L227.5,40.1"/><path marker-end="url(#mk-k3)" d="M136.0,192.0 L251.0,192.0"/><path marker-end="url(#mk-k3)" d="M251.0,184.0 L136.0,184.0"/>
+<text x="112" y="100" class="e">申請と承認</text><text x="274" y="100" class="s">支払いの承認</text><text x="193" y="176" class="m">支払いと差し戻し</text></svg><div class="sh m-base n ab" style="left:138px;top:2px">上長</div><div class="sh m-base n ab" style="left:22px;top:170px">社員</div><div class="sh m-base n ab" style="left:255px;top:170px">経理</div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="kakomu" data-stage="作り込み" data-chapter="囲みと区切り">
+  <aside class="aim">囲みと区切り: まとまりや範囲を示す。まとまりの示し方（図形で囲む、背景色、括弧、区切り線、余白）ごとに並べる</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>決めるのは、まとまりの示し方。図形（枠線の四角）で囲む、背景色で分ける、括弧でくくる、区切り線で分ける、余白と見出しだけで分ける</li><li>図形で囲む形は、囲みの数が1つでも複数でも、囲みの中に囲みを入れても（入れ子）、同じ形。入れ子は3段まで</li><li>まとまりの名前は、囲みの左上か、まとまりの上に太字で置く。括弧のときは括弧の先に置く。図形で囲むときは、名前を枠線の上に重ねてもよい（名前の図形の地を白にして、線を隠す）</li><li>まとまりの示し方は、スライド全体で1つにそろえる。既定は、図形で囲む</li><li>並びの一部だけを範囲として示すときは、破線で囲む（今回の対象など）。破線の意味はスライド全体で1つにする（デザイン制約の線2）</li><li>囲みや区切りは、中の箱より目立たせない（線は細い灰、面は一番薄い灰）。縦の区切り線は、上下の端まで引かない</li><li>変えてよい所: まとまりの数、中の箱の数と並べ方、名前の位置</li></ul></li></ul></aside>
+  <h2 class="title">囲みと区切り</h2>
+  <div class="body">
+    <style>
+      #kakomu .body{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-l) var(--gap-xl);align-content:center;align-items:start}
+      #kakomu .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+      #kakomu .n{padding:0;height:36px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sub);line-height:1.3;white-space:nowrap}
+      #kakomu .fr{display:flex;flex-direction:column;gap:var(--gap-s);border-radius:var(--r-box)}
+      #kakomu .fr>b{font-size:var(--fs-sub);line-height:1.4} #kakomu .fr>b.c{text-align:center}
+      #kakomu .fr.sh{padding:var(--gap-s) var(--gap-m) var(--gap-m)}
+      #kakomu .fr.sh.on{position:relative;padding-top:var(--gap-m)}
+      #kakomu .fr.sh.on>b{position:absolute;left:var(--gap-s);top:-0.75em;padding:0 var(--gap-xs);background:var(--page-bg)}
+      #kakomu .rw2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap-xs)}
+      #kakomu .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-m)}
+      #kakomu .two.wide{gap:var(--gap-xl)}
+      #kakomu .brh{display:block;width:100%;height:16px;margin-top:-4px}
+      #kakomu .brh path{fill:none;stroke:var(--ln-c);stroke-width:var(--ln-w);vector-effect:non-scaling-stroke}
+      #kakomu .dv{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--gap-m);align-items:center}
+      #kakomu .vln{align-self:stretch;margin:var(--gap-xs) 0;border-left:var(--ln-sep-w) solid var(--ln-sep-c)}
+      #kakomu .pt{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap-m);padding-top:30px}
+      #kakomu .pt>.n{grid-row:1}
+      #kakomu .rg{grid-row:1;grid-column:2/4;position:relative;margin:-8px;border:var(--ln-w) dashed var(--ln-c);border-radius:var(--r-box)}
+      #kakomu .rg span{position:absolute;left:0;top:-26px;font-size:var(--fs-note);font-weight:700;white-space:nowrap}
+    </style>
+    <div><div class="vl">図形（枠線の四角）で囲む</div><div class="two"><div class="fr sh st-zone-line"><b>社員</b><div class="rw2"><div class="sh m-base n">申請</div><div class="sh m-base n">修正</div></div></div><div class="fr sh st-zone-line"><b>経理</b><div class="rw2"><div class="sh m-base n">確認</div><div class="sh m-base n">支払い</div></div></div></div></div>
+    <div><div class="vl">図形で囲み、名前を枠線の上に重ねる</div><div class="two"><div class="fr sh st-zone-line on"><b data-overlap>社員</b><div class="rw2"><div class="sh m-base n">申請</div><div class="sh m-base n">修正</div></div></div><div class="fr sh st-zone-line on"><b data-overlap>経理</b><div class="rw2"><div class="sh m-base n">確認</div><div class="sh m-base n">支払い</div></div></div></div></div>
+    <div><div class="vl">背景色で分ける</div><div class="two"><div class="fr sh st-zone-fill"><b>社員</b><div class="rw2"><div class="sh m-base n">申請</div><div class="sh m-base n">修正</div></div></div><div class="fr sh st-zone-fill"><b>経理</b><div class="rw2"><div class="sh m-base n">確認</div><div class="sh m-base n">支払い</div></div></div></div></div>
+    <div><div class="vl">括弧でくくる</div><div class="two"><div class="fr"><div class="rw2"><div class="sh m-base n">申請</div><div class="sh m-base n">修正</div></div><svg class="brh" viewBox="0 0 100 16" preserveAspectRatio="none"><path d="M1,1 Q1,8 9,8 L42,8 Q50,8 50,15 Q50,8 58,8 L91,8 Q99,8 99,1"/></svg><b class="c">社員</b></div><div class="fr"><div class="rw2"><div class="sh m-base n">確認</div><div class="sh m-base n">支払い</div></div><svg class="brh" viewBox="0 0 100 16" preserveAspectRatio="none"><path d="M1,1 Q1,8 9,8 L42,8 Q50,8 50,15 Q50,8 58,8 L91,8 Q99,8 99,1"/></svg><b class="c">経理</b></div></div></div>
+    <div><div class="vl">区切り線で分ける</div><div class="dv"><div class="fr"><b>社員</b><div class="rw2"><div class="sh m-base n">申請</div><div class="sh m-base n">修正</div></div></div><div class="vln"></div><div class="fr"><b>経理</b><div class="rw2"><div class="sh m-base n">確認</div><div class="sh m-base n">支払い</div></div></div></div></div>
+    <div><div class="vl">余白と見出しだけで分ける</div><div class="two wide"><div class="fr"><b>社員</b><div class="rw2"><div class="sh m-base n">申請</div><div class="sh m-base n">修正</div></div></div><div class="fr"><b>経理</b><div class="rw2"><div class="sh m-base n">確認</div><div class="sh m-base n">支払い</div></div></div></div></div>
+    <div><div class="vl">破線で一部を囲む（範囲）</div><div class="pt"><div class="sh m-base n" style="grid-column:1">申請</div><div class="sh m-base n" style="grid-column:2">承認</div><div class="sh m-base n" style="grid-column:3">確認</div><div class="sh m-base n" style="grid-column:4">支払い</div><div class="rg" data-overlap><span>今回見直す範囲</span></div></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="g-bar" data-stage="作り込み" data-chapter="グラフ">
+  <aside class="aim">データから描くグラフ（棒、折れ線）の見本。data-chart とデータだけを書く</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>棒: <code>data-chart="bar"</code>。names、values、label（何の値かと単位）、dir（"v" 縦、"h" 横）、focus（強調する項目の番号、"max"、"none"）</li><li>折れ線: <code>data-chart="line"</code>。x、series（name と values）、label、focus（強調する系列の番号か名前）、zero（false で縦軸を 0 から始めない）</li><li>格子の列にそろえるとき: 棒と折れ線に <code>"cols": true</code>。目盛りを描かず、箱の幅を項目の数で等分して、値を棒と点の上に書く。表と年の列をそろえて上下に並べるときに使う</li><li>棒と折れ線を1つに: <code>data-chart="combo"</code>。x、bars（同じ単位の2〜3系列を、項目ごとに横に並べた棒）、line（単位の違う1系列を、棒の上の帯に折れ線で）。見本はストックの「業績の推移」</li><li>先に灰色で作り、見てほしい所だけ強調色にする。項目の名前が長いか、項目が多いなら横の棒</li><li>何の値か、単位は label に書く。出典は図の下に別に書く（デザイン制約の図11）</li><li>数字は見本のための架空の値</li></ul></li></ul></aside>
+  <h2 class="title">グラフ: 棒、折れ線</h2>
+  <div class="body">
+    <style>
+      #g-bar .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-l) var(--gap-xl);align-content:center;align-items:start;justify-items:start}
+      #g-bar .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+    </style>
+    <div><div class="vl">縦の棒（1つを強調）</div><div class="chart" data-chart="bar" style="width:560px;height:280px"><script type="application/json">{"label": "月ごとの申請件数（件）", "names": ["4月", "5月", "6月", "7月", "8月", "9月"], "values": [320, 340, 410, 380, 460, 520], "focus": 5}</script></div></div>
+    <div><div class="vl">折れ線（1つの系列を強調）</div><div class="chart" data-chart="line" style="width:560px;height:280px"><script type="application/json">{"label": "精算にかかる日数（日）", "x": ["4月", "5月", "6月", "7月", "8月", "9月"], "series": [{"name": "営業部", "values": [14, 13, 12, 9, 7, 6]}, {"name": "開発部", "values": [12, 12, 11, 11, 10, 10]}, {"name": "管理部", "values": [10, 10, 9, 9, 9, 8]}], "focus": "営業部"}</script></div></div>
+    <div><div class="vl">横の棒（項目の名前が長いとき）</div><div class="chart" data-chart="bar" style="width:560px;height:210px"><script type="application/json">{"label": "差し戻しの理由（件）", "dir": "h", "names": ["領収書の添付もれ", "金額の入力ちがい", "勘定科目のちがい", "承認者のちがい"], "values": [86, 54, 31, 12], "focus": 0}</script></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="g-share" data-stage="作り込み" data-chapter="グラフ">
+  <aside class="aim">データから描くグラフ（割合）の見本。100% の帯と円</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>割合: <code>data-chart="share"</code>。names、values（合計を 100% にする）、mode（"band" 帯、"pie" 円）、focus、digits（小数の桁）</li><li>帯を2本以上並べて比べるときは rows（label と values）。区分の名前は上の凡例に出る</li><li>区分は灰の濃淡、見てほしい区分だけ強調色。区分は5つくらいまで</li><li>比べるなら帯。1つの全体の内訳を見せるだけなら円でもよい</li><li>数字は見本のための架空の値</li></ul></li></ul></aside>
+  <h2 class="title">グラフ: 割合</h2>
+  <div class="body">
+    <style>
+      #g-share .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-l) var(--gap-xl);align-content:center;align-items:start;justify-items:start}
+      #g-share .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+    </style>
+    <div><div class="vl">100% の帯（1本）</div><div class="chart" data-chart="share" style="width:560px;height:110px"><script type="application/json">{"names": ["申請", "承認待ち", "経理の確認", "振り込み"], "values": [1, 6, 3, 4], "focus": 1}</script></div></div>
+    <div><div class="vl">円</div><div class="chart" data-chart="share" style="width:560px;height:260px"><script type="application/json">{"mode": "pie", "names": ["交通費", "会議費", "消耗品費", "その他"], "values": [52, 23, 15, 10], "focus": 0}</script></div></div>
+    <div><div class="vl">100% の帯を並べて比べる</div><div class="chart" data-chart="share" style="width:560px;height:190px"><script type="application/json">{"names": ["3日以内", "1週間以内", "2週間以内", "それ以上"], "rows": [{"label": "現行", "values": [10, 25, 40, 25]}, {"label": "4月から", "values": [45, 35, 15, 5]}], "focus": 0}</script></div></div>
+  </div>
+</section>
+
+<section class="slide nolead" id="g-more" data-stage="作り込み" data-chapter="グラフ">
+  <aside class="aim">データから描くグラフ（滝グラフ、散布図、積み上げ面）の見本。data-chart とデータだけを書く</aside>
+  <aside class="memo"><ul><li><b>構図</b><ul><li>滝グラフ: <code>data-chart="waterfall"</code>。names（項目の名前）、rows（label、unit、values）、focus（強調する項目の番号、"max"、"none"）。合計の棒は自動で付く</li><li>散布図: <code>data-chart="scatter"</code>。x と y（label、unit、min、max）、points（x、y、label、focus）</li><li>積み上げ面: <code>data-chart="area"</code>。x（values）、y（label、unit）、series（name、values、focus）。下から順に積む</li><li>先に灰色で作り、見てほしい所だけ強調色にする</li><li>ほかにできること（目標の棒、軌跡、実績と予測の境目など）は、<code>library/charts.js</code> の中の説明</li><li>何の値か、単位は label と unit に書く。出典は図の下に別に書く（デザイン制約の図11）</li><li>数字は見本のための架空の値</li></ul></li></ul></aside>
+  <h2 class="title">グラフ: 滝グラフ、散布図、積み上げ面</h2>
+  <div class="body">
+    <style>
+      #g-more .body{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-l) var(--gap-xl);align-content:center;align-items:start;justify-items:start}
+      #g-more .vl{font-size:var(--fs-note);color:var(--text-sub);margin-bottom:var(--gap-s)}
+    </style>
+    <div><div class="vl">滝グラフ（項目ごとの増減を積み上げる）</div><div class="chart" data-chart="waterfall" style="width:560px;height:230px"><script type="application/json">{"names": ["電子化", "簡素化", "外部委託", "統合"], "rows": [{"label": "削減時間", "unit": "千時間", "values": [12, 8, 5, 10]}], "focus": "none"}</script></div></div>
+    <div><div class="vl">散布図（1つを強調）</div><div class="chart" data-chart="scatter" style="width:560px;height:230px"><script type="application/json">{"x": {"label": "会員数", "unit": "万人", "min": 0, "max": 60}, "y": {"label": "サポート費用", "unit": "億円", "min": 0, "max": 10}, "points": [{"x": 12, "y": 2.1, "label": "A社"}, {"x": 25, "y": 3.8, "label": "B社"}, {"x": 33, "y": 4.2, "label": "C社"}, {"x": 41, "y": 7.9, "label": "自社", "focus": true}, {"x": 52, "y": 6.4, "label": "D社"}]}</script></div></div>
+    <div><div class="vl">積み上げ面（1つの系列を強調）</div><div class="chart" data-chart="area" style="width:560px;height:230px"><script type="application/json">{"x": {"values": [2021, 2022, 2023, 2024, 2025, 2026]}, "y": {"label": "売上高", "unit": "億円"}, "series": [{"name": "製品A", "values": [30, 32, 34, 36, 38, 40]}, {"name": "製品B", "values": [10, 14, 18, 22, 26, 28]}, {"name": "新規事業", "values": [0, 1, 2, 4, 6, 9], "focus": true}]}</script></div></div>
+  </div>
+</section>
+
+</main>
+<script src="/_assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# 改行は LF にそろえる（Windows と Mac の両方で編集するため）
+* text=auto eol=lf

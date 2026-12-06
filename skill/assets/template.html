@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{{name}}</title>
+<link rel="stylesheet" href="/_assets/deck.css">
+<style>
+/* スライド全体で使う見た目。1ページだけで使う見た目は、そのページの <section> の中に <style> を置き、ページの id で絞って書く（#cover .x{…}） */
+</style>
+</head>
+<body>
+
+<div class="open-hint" style="margin:16px;padding:12px 16px;border:2px solid #262626;border-radius:8px;background:#F5F5F5;font:16px/1.6 sans-serif">
+  このファイルは確認用の画面で開いてください。AI に「このスライドを開いて」と頼むと開きます。
+</div>
+
+<section class="deck-info">
+  <h1 class="deck-name">{{name}}</h1>
+  <!-- 欄。伝え方はシーン（presets/content/）、テーマはデザインテーマ（themes/）の名前。目的、読み手・場面はストーリーラインの前に、ストーリーラインはねらいの前に必須。ほかは任意（空なら既定）。メッセージングとデザインの基本ルールを既定以外にするときは、
+       欄「メッセージングルール」「デザインルール」を dl に足して組の名前を書く（core/ のものは「標準」。new_deck.py の --messaging-rule と --design-rule）。プロジェクトはスライドの一覧でまとめる名前（定例のような続きものも、ここに同じ名前を書く。空ならフォルダから決める）。
+       書いてあるものは決まっていること。迷っていることは下の「未定」に書く -->
+  <dl>
+    <dt>伝え方</dt><dd>{{content}}</dd>
+    <dt>テーマ</dt><dd>{{design}}</dd>
+    <dt>目的</dt><dd>{{purpose}}</dd>
+    <dt>読み手・場面</dt><dd></dd>
+    <dt>ストーリーライン</dt><dd></dd>
+    <dt>制約</dt><dd></dd>
+    <dt>プロジェクト</dt><dd>{{project}}</dd>
+    <dt>手本</dt><dd></dd>
+  </dl>
+  <!-- ストーリーラインの組み立ての理由は、ストーリーラインの欄の中に段落で書いてよい -->
+  <div class="notes">
+    <!-- 前提のメモ。見出し（h2）は次の3つ。中身のない見出しは画面に出ない。 -->
+    <h2>スライドの決まり</h2>
+    <!-- 複数のページにかかる決まり: 文体、用語と表記、そろえ方（見出しの形、色の意味）、ページをまたいでそろえる文とその場所（例: 工程のページのタイトル＝全体像のページの一言、章扉の題＝章を指す札＝data-chapter。用語を変えるときに一緒に直す）、進め方。スライドの指定として、伝え方やテーマより優先する。Claude は毎回読む -->
+    <h2>未定</h2>
+    <!-- スライド全体で、まだ決まっていないこと。決まったら消して、該当する欄か「スライドの決まり」に移す -->
+    <h2>経緯と資料</h2>
+    <!-- 背景、資料へのリンク、やめたこと（理由と一緒に）。画面では既定でたたむ -->
+  </div>
+</section>
+
+<main class="deck">
+
+<!-- ページ: <section class="slide" id="英数字の短い名前" data-stage="ページ割り|ラフ|作り込み" data-chapter="章（任意）">
+     id はページを足しても変わらない名前（画像の名前、メモの中の参照、ページの CSS に使う）。grid、overview、flow、view、bar、flowview、keys、xport、strip、edmsg は使わない（画面が使う）。
+     ページのメモ（aside.memo）は、いまのページの説明書。見出しは <b>中身</b>（扱う範囲、例の題材、ほかのページとのつながり）、<b>構図</b>、<b>素材</b>、<b>言葉</b>、<b>未定</b>、<b>やめたこと</b>（「やめた案：理由」の1行とボツの画像のパス）の6つを1回ずつ、箇条は入れ子で:
+       <aside class="memo"><ul><li><b>中身</b><ul><li>…</li></ul></li><li><b>構図</b><ul><li>…</li></ul></li></ul></aside>
+     いまの状態だけを書き、決め直したら書き換える（日付や「のちに」は書かない）。目安は600字。ほかのページは id で指す。
+     書いてあるものは決まっていること。「一緒に考える」ときに Claude が足したものは、項目の行末に「（Claudeの案）」と付ける。
+     ナレーションは <aside class="narr" data-audio="audio/<id>.mp3"><p>…</p></aside>（任意。PPTX ではノートに入る）。
+     本編に出さない作例のページは data-role="素材"、悪い例の文や縮小図などの点検から外す要素は data-check="off"。 -->
+<section class="slide" id="cover" data-stage="ページ割り">
+  <aside class="aim">表紙</aside>
+</section>
+
+</main>
+<script src="/_assets/deck.js"></script>
+</body>
+</html>

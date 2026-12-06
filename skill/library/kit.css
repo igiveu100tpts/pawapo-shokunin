@@ -1,0 +1,126 @@
+/* スライドに埋め込む見た目。アイコンと、データから描く図（library/charts.js）。
+   scripts/embed_parts.py が、ラフと図の当たり（sketches.css）と一緒に、スライドの <style data-parts data-kit> に写す。
+   図形、線、表の見た目は assets/deck.css の「スタイル」にある。 */
+/* ===== アイコン（Fluent UI System Icons） =====
+   <svg class="ic" data-icon="person"></svg> と書き、scripts/embed_icons.py で中身を埋め込む。
+   大きさは Fluent の枠（余白込み）で指定する。色は color で変える */
+.ic{width:48px;height:48px;flex:none;fill:currentColor;color:var(--dim);display:block}
+.ic.s{width:32px;height:32px}
+.ic.l{width:72px;height:72px}
+.ic.xl{width:110px;height:110px}
+.ic.o{color:var(--accent)}
+.ic.r{color:var(--alert)}
+.ic.k{color:var(--ink)}
+.ic.w{color:var(--on-accent)}
+
+/* ===== データから描く図（library/charts.js）=====
+   <div class="chart" data-chart="<型>" style="width:..px;height:..px"><script type="application/json">{データ}</script></div>。
+   座標は charts.js が計算し、色と文字の大きさはここで決める。強調は .on（強調色）、合計は濃い青、目標は強調の薄い面。
+   データの JSON を読めないときは、箱に data-chart-error が付き、赤い枠で知らせる */
+.chart{position:relative;flex:none;align-self:center}
+.chart>svg{display:block;overflow:visible}
+.chart[data-chart-error]{outline:2px dashed var(--alert)}
+.chart text{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-hd{font-size:var(--fs-note);font-weight:700;fill:var(--text)}   /* 見出しは黒い文字と黒い下線 */
+.chart .c-hdl{stroke:var(--gray-8);stroke-width:2}
+.chart .c-rl{fill:var(--gray-7)}
+.chart .c-rlt{font-weight:700;fill:var(--on-dark)}
+.chart .c-rlu,.chart .c-tick{font-size:var(--fs-code)}
+.chart .c-rlu{fill:var(--on-dark)}
+.chart .c-gd{stroke:var(--border);stroke-width:1}
+.chart .c-ax{stroke:var(--text-sub);stroke-width:1.5}
+.chart .c-con{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-bar{fill:var(--chart-base,var(--dim))}
+.chart .c-bar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-bar.neg{fill:var(--gray-3);stroke:var(--gray-5);stroke-width:1}
+.chart .c-bar.on.neg{fill:var(--alert);stroke:none}   /* 強調した減少は課題の赤（意1） */
+.chart .c-tot{fill:var(--gray-7)}
+.chart .c-tgt{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.chart .c-in{fill:var(--on-accent);font-weight:700}
+.chart .c-in.k{fill:var(--on-dark)}   /* 灰色や --accent-ink の濃い面の上 */
+.chart .c-in.dk{fill:var(--text)}
+.chart .c-tgin{fill:var(--accent-ink);font-weight:700}
+.chart .c-val{font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-tl{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-gap{stroke:var(--accent);stroke-width:3}
+.chart .c-gap.ng{stroke:var(--alert)}
+.chart .c-dif{font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-dif.ng{fill:var(--alert)}
+/* 面積図（mekko）: 区分は灰色の濃淡（c-m1 明るい 〜 c-m5 濃い）、強調する区分は強調色。処置の濃さは c-mk（strong 濃い青、mid 薄い青、none 白） */
+.chart .c-m{stroke:var(--page-bg);stroke-width:2}
+.chart .c-m.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-m.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-m.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-m.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-m.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-m.c-m6{fill:var(--chart-6,var(--gray-7))}
+.chart .c-m.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-m.pr{fill:var(--accent-2)}
+.chart .c-mk{stroke:var(--accent-ink);stroke-width:1}
+.chart .c-mk.strong{fill:var(--accent-ink)} .chart .c-mk.mid{fill:var(--accent-line)} .chart .c-mk.none{fill:var(--card-bg)}
+.chart .c-sn{font-weight:700;fill:var(--text)} .chart .c-sn.on{fill:var(--accent)}
+.chart .c-cn{font-weight:700;fill:var(--text)}
+.chart .c-ghost{fill:none;stroke:var(--text-sub);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .c-brace{fill:none;stroke:var(--text-sub);stroke-width:1.2}
+/* 散布図（scatter）: 点は灰色、強調は強調色。軌跡は線、目安の線は強調色。線分は始まり●と終わり◆ */
+.chart .c-dot{fill:var(--chart-base,var(--gray-7))} .chart .c-dot.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-path{fill:none;stroke:var(--dim);stroke-width:2.5;stroke-linejoin:round} .chart .c-path.on{stroke:var(--accent);stroke-width:3.5}
+.chart .c-curve{fill:none;stroke:var(--accent);stroke-width:3}
+.chart .c-curvet{font-size:var(--fs-code);font-weight:700;fill:var(--accent)}
+.chart .c-seg{stroke:var(--gray-7);stroke-width:2} .chart .c-seg.on{stroke:var(--accent)}
+.chart .c-axl{font-size:var(--fs-code);font-weight:700;fill:var(--text)}
+.chart .c-yr{font-size:var(--fs-code)} .chart .c-yr.on{fill:var(--accent);font-weight:700}
+.chart .c-pl{font-size:var(--fs-code);font-weight:700;fill:var(--text)} .chart .c-pl.on{fill:var(--accent)}
+.chart .c-note{fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round} .chart .c-note.on{fill:var(--accent);font-weight:700}
+.chart .c-tag{fill:var(--card-bg);stroke:var(--accent);stroke-width:1.5}
+.chart .c-tagt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+/* 積み上げ面（area）: 区分は灰色の濃淡、強調する区分は強調色。予測の側（.fc）は薄く。境目は縦の破線 */
+.chart .c-ar{stroke:var(--page-bg);stroke-width:1} .chart .c-ar.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-ar.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-ar.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-ar.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-ar.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-ar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-ar.fc{opacity:.5}
+.chart .c-ln{fill:none;stroke:var(--chart-base,var(--dim));stroke-width:3;stroke-linejoin:round} .chart .c-ln.on{stroke:var(--chart-focus,var(--accent));stroke-width:4} .chart .c-ln.fc{stroke-dasharray:7 5} .chart .c-ln.on[class]{stroke:var(--chart-focus,var(--accent))}
+.chart .c-cut{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 5}
+.chart text.c-cl{font-weight:700;fill:var(--text);stroke:none}
+/* 並べた小さなグラフ（multiples）: 項目の矢羽、行の名前の楕円、減り幅の矢印と札（赤）、吹き出し（注目の黄色）、右の大きな矢印 */
+.chart .c-chev{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-chevt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-ov{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-ovt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-drop{stroke:var(--alert);stroke-width:1.5} .chart .c-droph{fill:var(--alert)}
+.chart .c-badge{fill:var(--alert)} .chart .c-badget{font-size:var(--fs-code);font-weight:700;fill:var(--on-accent)}
+.chart .c-bb{fill:var(--highlight);stroke:var(--marker-line);stroke-width:1} .chart .c-bb.tail{stroke:none}
+.chart .c-bbt{font-size:var(--fs-code);fill:var(--text)}
+.chart .c-bigarr{fill:var(--accent-line)}
+.chart .c-act{font-size:var(--fs-code);fill:var(--text)}
+/* 段を縦軸にしたスケジュール（schedule）: 段は下向きの矢羽（強調の薄い面）、段の境目は破線。活動は矢印か矢羽の帯。未定は破線、強調は強調色 */
+.chart .c-yh{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1} .chart .c-yht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-qh{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1} .chart .c-qht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-vl{stroke:var(--gray-4);stroke-width:1} .chart .c-frame{fill:none;stroke:var(--gray-6);stroke-width:1.2}
+.chart .c-vd{stroke:var(--gray-5);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-step{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2} .chart .c-stept{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-sep{stroke:var(--gray-6);stroke-width:1.2;stroke-dasharray:6 4}
+.chart .c-act2{stroke:var(--gray-7);stroke-width:1.5} .chart .c-act2.dash{stroke-dasharray:5 4} .chart .c-act2.on{stroke:var(--accent);stroke-width:2.5}
+.chart .c-acth{fill:var(--gray-7)} .chart .c-acth.on{fill:var(--accent)}
+.chart .c-actt{font-size:var(--fs-code);fill:var(--text)} .chart .c-actt.on{fill:var(--accent);font-weight:700}
+.chart .c-pent{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2} .chart .c-pent.dash{fill:var(--card-bg);stroke:var(--accent);stroke-dasharray:5 3} .chart .c-pent.on{fill:var(--accent);stroke:var(--accent)}
+.chart .c-pentt{font-size:var(--fs-code);fill:var(--text)} .chart .c-pentt.on{fill:var(--on-accent);font-weight:700}
+
+/* 系列の色。既定は、灰の濃淡と、強調する1つだけ強調色。変数で変えられる。
+   --chart-1 〜 --chart-6: 区分の色（割合、面積図、積み上げ面。1 が明るい、6 が濃い）
+   --chart-s1 〜 --chart-s6: 折れ線の系列ごとの色（書かなければ、どの系列も --chart-base）
+   --chart-base: 棒、点、折れ線の色。--chart-focus: 強調する1つの色
+   変える場所: テーマの tokens.css の :root（スライド内の全グラフ）、スライドの <style>、グラフの箱の style（そのグラフだけ）。
+   値は #RRGGBB か rgb() で書く（color-mix() などは、PPTX の書き出しが読めない）。
+   決まった組み合わせ: <div class="chart" data-palette="accent"> は、テーマの --chart-accent-1 〜 6（強調色の濃淡）を当てる。
+   data-palette="gray" は、テーマが色を決めていても、灰の濃淡に戻す */
+.chart[data-palette="accent"]{--chart-1:var(--chart-accent-1,var(--gray-2));--chart-2:var(--chart-accent-2,var(--gray-3));--chart-3:var(--chart-accent-3,var(--gray-4));--chart-4:var(--chart-accent-4,var(--gray-5));--chart-5:var(--chart-accent-5,var(--gray-6));--chart-6:var(--chart-accent-6,var(--gray-7));--chart-s1:var(--chart-accent-6,var(--gray-7));--chart-s2:var(--chart-accent-5,var(--gray-6));--chart-s3:var(--chart-accent-4,var(--gray-5));--chart-s4:var(--chart-accent-3,var(--gray-4));--chart-s5:var(--chart-accent-2,var(--gray-3));--chart-s6:var(--chart-accent-1,var(--gray-2));--chart-base:var(--chart-accent-4,var(--dim))}
+.chart[data-palette="gray"]{--chart-1:var(--gray-2);--chart-2:var(--gray-3);--chart-3:var(--gray-4);--chart-4:var(--gray-5);--chart-5:var(--gray-6);--chart-6:var(--gray-7);--chart-s1:var(--gray-5);--chart-s2:var(--gray-5);--chart-s3:var(--gray-5);--chart-s4:var(--gray-5);--chart-s5:var(--gray-5);--chart-s6:var(--gray-5);--chart-base:var(--dim);--chart-focus:var(--accent)}
+/* 棒、割合、折れ線: 棒は c-bar（強調は .on）。割合の区分は面積図と同じ c-m の灰の濃淡。折れ線は灰、強調する系列だけ強調色で太く */
+.chart .c-un{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-nm{font-size:var(--fs-note);fill:var(--text)} .chart .c-nm.on{font-weight:700;fill:var(--accent)}
+.chart .c-sgm,.chart .c-pie{stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-li{fill:none;stroke:var(--chart-base,var(--gray-5));stroke-width:2;stroke-linejoin:round}
+.chart .c-li.c-s1,.chart .c-ln.c-s1{stroke:var(--chart-s1,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s2,.chart .c-ln.c-s2{stroke:var(--chart-s2,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s3,.chart .c-ln.c-s3{stroke:var(--chart-s3,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s4,.chart .c-ln.c-s4{stroke:var(--chart-s4,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s5,.chart .c-ln.c-s5{stroke:var(--chart-s5,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s6,.chart .c-ln.c-s6{stroke:var(--chart-s6,var(--chart-base,var(--gray-5)))}
+.chart .c-li.on{stroke:var(--chart-focus,var(--accent));stroke-width:3}
+/* 棒と折れ線を1つに（combo）: 棒は c-cb1〜3、折れ線は c-cl。変数で変えられる */
+.chart .c-cb1{fill:var(--chart-c1,var(--gray-4))} .chart .c-cb2{fill:var(--chart-c2,var(--accent))} .chart .c-cb3{fill:var(--chart-c3,var(--accent-line))}
+.chart .c-cl{fill:none;stroke:var(--chart-cl,var(--gray-7));stroke-width:2;stroke-linejoin:round}
+.chart .c-clp{fill:var(--chart-cl,var(--gray-7));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp{fill:var(--chart-base,var(--gray-5));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp.on{fill:var(--chart-focus,var(--accent));stroke:var(--page-bg);stroke-width:1.5}
+/* 実績と予測の境目（split）: 予測の側の棒を薄く、線を破線にする */
+.chart .c-bar.fc,.chart .c-cb1.fc,.chart .c-cb2.fc,.chart .c-cb3.fc{fill-opacity:.55} .chart .c-li.fc,.chart polyline.c-cl.fc{stroke-dasharray:7 5}

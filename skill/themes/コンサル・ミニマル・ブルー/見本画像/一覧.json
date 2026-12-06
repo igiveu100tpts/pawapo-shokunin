@@ -1,0 +1,122 @@
+{
+ "pages": [
+  {
+   "file": "01.jpg",
+   "id": "cover",
+   "title": "受発注業務改革のご提案"
+  },
+  {
+   "file": "02.jpg",
+   "id": "teian-gaiyo",
+   "title": "経理業務改革の提案概要"
+  },
+  {
+   "file": "03.jpg",
+   "id": "ch1",
+   "title": "現状と課題"
+  },
+  {
+   "file": "04.jpg",
+   "id": "gyomu-flow",
+   "title": "受発注業務の現状とあるべき姿"
+  },
+  {
+   "file": "05.jpg",
+   "id": "yoin-bunseki",
+   "title": "受注件数減少の要因分析"
+  },
+  {
+   "file": "06.jpg",
+   "id": "toshi-hikaku",
+   "title": "請求書処理効率化の投資案比較"
+  },
+  {
+   "file": "07.jpg",
+   "id": "gyoseki-suii",
+   "title": "業績の推移（2022〜2026年度）"
+  },
+  {
+   "file": "08.jpg",
+   "id": "master-schedule",
+   "title": "経費精算システム導入のマスタスケジュール"
+  },
+  {
+   "file": "09.jpg",
+   "id": "taisei-zu",
+   "title": "経理業務改革プロジェクトの支援体制"
+  }
+ ],
+ "card": [
+  "01.jpg",
+  "04.jpg",
+  "07.jpg"
+ ],
+ "parts": [
+  {
+   "file": "部品/01.jpg",
+   "id": "narabe-yoko",
+   "title": "並列①: 横に並べる"
+  },
+  {
+   "file": "部品/02.jpg",
+   "id": "narabe-tate",
+   "title": "並列②: 縦の行に並べる"
+  },
+  {
+   "file": "部品/03.jpg",
+   "id": "narabe-koshi",
+   "title": "並列③: 格子に置く（行と列の見出し）"
+  },
+  {
+   "file": "部品/04.jpg",
+   "id": "narabe-koshi2",
+   "title": "並列③: 格子に置く（折り返し、複数の行や列にかかる項目）"
+  },
+  {
+   "file": "部品/05.jpg",
+   "id": "jun",
+   "title": "順序"
+  },
+  {
+   "file": "部品/06.jpg",
+   "id": "jun2",
+   "title": "順序（四角を前提にしない形）"
+  },
+  {
+   "file": "部品/07.jpg",
+   "id": "edawakare",
+   "title": "枝分かれ"
+  },
+  {
+   "file": "部品/08.jpg",
+   "id": "atsumeru",
+   "title": "集約と分岐"
+  },
+  {
+   "file": "部品/09.jpg",
+   "id": "junkan",
+   "title": "循環"
+  },
+  {
+   "file": "部品/10.jpg",
+   "id": "kakomu",
+   "title": "囲みと区切り"
+  },
+  {
+   "file": "部品/11.jpg",
+   "id": "g-bar",
+   "title": "グラフ: 棒、折れ線"
+  },
+  {
+   "file": "部品/12.jpg",
+   "id": "g-share",
+   "title": "グラフ: 割合"
+  },
+  {
+   "file": "部品/13.jpg",
+   "id": "g-more",
+   "title": "グラフ: 滝グラフ、散布図、積み上げ面"
+  }
+ ],
+ "parts_own": false
+}

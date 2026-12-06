@@ -1,0 +1,1039 @@
+/* 【互換性のための部品】新しく作るスライドでは使わない。このファイルを参照する既存のスライド、手本ページ、旧部品の見本のために、ファイルの場所を変えない。
+   見た目はテーマのスタイル（assets/deck.css の .sh、.m-*、.tb）で書く。考え方は docs/設計_デザインの持ち方.md */
+/* 汎用の部品（仮）。どのデザインテーマでも使う。色や大きさはテーマの変数で書く。
+   使いながら、よく使うものを残し、使わないものを外す。見本の HTML は library/部品見本.html。
+   基本の CSS と名前が重ならないよう、部品では .fn、.em-alert、.filled、.pyr .parea、.skl を使う。
+   .row と .col は基本の CSS のものを使う。アイコン（<svg class="ic" data-icon="名前">）は、画面が ~/icons から読み込む。 */
+:root{
+  /* 部品の中で使う短い色の名前を、テーマの値につなぐ */
+  --o:var(--accent); --o2:var(--accent-2); --o-l:var(--accent-soft); --o-l2:var(--accent-line);
+  --red:var(--alert); --red-l:var(--alert-soft); --red-l2:var(--alert-line);
+  --y-l:var(--highlight); --y:var(--marker); --g:var(--surface); --g2:var(--border);
+  --tx:var(--text); --mu:var(--text-sub);
+  /* 部品だけが使う色。値は、テーマが持たないときの既定。テーマの tokens.css で上書きする */
+  --accent-ink:#7A3D00;                         /* 薄い強調の面の上の、濃い強調の文字 */
+  --accent-faint:#FFFBF4;                       /* 強調よりさらに薄い面（段の途中など） */
+  --accent-tint:rgba(232,115,12,.12);           /* 重ねて透ける、強調の薄い面（ベン図など） */
+  --zone-bg:rgba(255,244,224,.5);               /* 強調の範囲の面 */
+  --sh-accent-strong:0 5px 14px rgba(232,115,12,.25);  /* 強調の塗りの箱の影 */
+  --concl-bg:var(--highlight);                  /* 結論の帯の面 */
+  --marker-line:#B08A00;                        /* マーカーの黄色の枠 */
+  /* 白の面と白の文字。部品の中で #fff を直に書かない。地の色が白でないテーマでは tokens.css で上書きする
+     --card-bg: カードや箱の面。--on-accent: 強調色や濃い灰色で塗った面の上の文字。区切りの白い線は --page-bg（地の色）で書く */
+  --card-bg:var(--page-bg);
+  --on-accent:#fff;
+  /* 濃い灰色の面（--gray-5〜8、--dim）と --ink、--accent-ink で塗った面の上の文字。濃い地のテーマでは灰色の目盛りが明るく反転するので、
+     そのテーマの tokens.css で濃い色に上書きする。強調色（--accent、--accent-2）や --alert で塗った面の上は --on-accent のまま */
+  --on-dark:var(--on-accent);
+  /* 灰色の目盛り。部品の灰色は、この8段のどれかで書く。1 が一番明るい面、8 が一番濃い文字。
+     既定は中立の灰色で、テーマの tokens.css で色味ごと上書きできる（青みの灰色など） */
+  --gray-1:#F7F7F7; --gray-2:#EDEDED; --gray-3:#E2E2E2; --gray-4:#C8C8C8;
+  --gray-5:#A0A0A0; --gray-6:#777777; --gray-7:#4A4A4A; --gray-8:#333333;
+}
+/* ===== 文字の部品 ===== */
+.oh{font-size:var(--fs-h);font-weight:700;line-height:1.4}
+.oh.line{text-align:center;border-bottom:2px solid var(--gray-8);padding-bottom:8px}
+.body{font-size:var(--fs-body);line-height:1.6}
+.fn{font-size:var(--fs-note);color:var(--mu);line-height:1.5}
+.key{font-size:var(--fs-key);font-weight:700;line-height:1.45}
+.em-alert{color:var(--red);font-weight:700}       /* 課題・誤りの強調 */
+.hl{color:var(--o);font-weight:700}         /* 強調・推奨 */
+.mark{background:linear-gradient(transparent 52%,var(--y) 52%)}  /* マーカーの強調（.hl と並ぶ選択肢。スライド全体でどちらかにそろえる） */
+.c{text-align:center}
+.bal{text-wrap:balance;word-break:keep-all}
+code,.mono{font-family:Consolas,"BIZ UDGothic","MS Gothic",monospace}
+ul.b{margin:0;padding-left:1.2em;font-size:var(--fs-body);line-height:1.6}
+ul.b li{margin:4px 0}
+ul.b li::marker{color:var(--o)}
+.tag{display:inline-block;align-self:flex-start;font-size:var(--fs-note);font-weight:700;color:var(--o);background:var(--o-l);padding:2px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.tag.k{color:var(--gray-7);background:var(--gray-2)}
+
+/* ===== 並べ方 ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-l)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-m)}
+
+/* ===== 箱 =====
+   図の大きな面を灰色1色で塗らない。白地のカードに枠線と薄い影、主役だけオレンジの枠 */
+.card{background:var(--card-bg);border:var(--bw) solid var(--line);border-radius:var(--r-m);box-shadow:var(--sh);padding:18px 24px;display:flex;flex-direction:column;gap:var(--gap-s)}
+.card.main{border:var(--bw-main) solid var(--o);box-shadow:var(--sh-accent)}
+.card.main>.oh.line{color:var(--o);border-bottom-color:var(--o)}
+.card.ng{background:var(--red-l);border:var(--bw-main) solid var(--red);box-shadow:none}
+.card.mute{background:var(--gray-1);border-color:var(--gray-3);box-shadow:none}
+.card.bl{background:var(--accent-soft);border-color:var(--accent-line)}  /* 強調のカード（薄い面と細い枠。意味のない装飾になる左の太線は付けない） */
+
+/* ===== 箱の並び =====
+   箱を行と列の格子に置く。左のラベル、列の見出し、行のあいだのつなぎは、どれも付けても付けなくてもよい。
+   <div class="bxs">                          … 行を縦に積む枠。ラベルの幅は style="--lw:200px"（既定 180px）
+     <div class="bxr bxh"><div class="bxl"></div><div>見出し</div>…</div>   … 列の見出しの行（任意。ラベルの列があるときは空の .bxl を置く）
+     <div class="bxr"><div class="bxl">ラベル</div><div class="bx">…</div><div class="bx">…</div></div>  … 1行。ラベルは任意、箱は1つ以上
+     <div class="bxj"><i></i></div>          … 行のつなぎ（任意）。下向きの三角。.o 強調色、.w 受けの山形、中に span を置くと言葉入りの広い矢印
+   </div>
+   箱の中身は .oh（見出し）、.key（言い切り）、.body、.fn。箱どうしを横の矢印でつなぐなら、あいだに .arwc（.arw.ar-r）を置く。
+   色の線や影で飾らない（core/見せ方.md の意7）。強調は箱1つか行1つにする */
+.bxs{--lw:180px;display:flex;flex-direction:column;gap:var(--gap-s);flex:none}
+.bxr{display:flex;align-items:stretch;gap:var(--gap-m)}
+.bxr>.bx,.bxh>div:not(.bxl){flex:1;min-width:0}
+.bxl{flex:none;width:var(--lw,180px);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 12px;font-size:var(--fs-h);font-weight:700;line-height:1.35;
+  border:var(--bw-main) solid var(--gray-7);color:var(--gray-8);background:var(--card-bg)}
+.bxl.on{border-color:var(--accent);color:var(--accent)}
+.bxl.r{border-color:var(--alert);color:var(--alert)}
+.bxl.k{background:var(--gray-7);border-color:var(--gray-7);color:var(--on-dark)}           /* 土台など、下に敷くもの */
+/* ラベルの塗り方（スライド全体で1つにそろえる）：既定は白抜き、.filled は塗り、.ul は下線だけ */
+.bxl.filled{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bxl.ul{border:0;border-bottom:var(--bw-main) solid var(--gray-7);background:none}
+.bxh>.bxl{border:0;background:none;padding:0}
+.bxh>div:not(.bxl){text-align:center;font-size:var(--fs-h);font-weight:700;padding-bottom:6px;border-bottom:var(--bw-main) solid var(--gray-8)}
+.bx{background:var(--card-bg);border:var(--bw) solid var(--line);padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:var(--gap-xs);min-width:0}
+.bx.c{align-items:center;text-align:center}
+.bx.on{background:var(--accent-soft);border:var(--bw-main) solid var(--accent)}
+.bx.r{background:var(--red-l);border:var(--bw-main) solid var(--alert)}
+.bx.txt{background:none;border:0;border-bottom:var(--bw) solid var(--gray-3);padding:10px 4px}  /* 枠のない箱（文だけを行に置く） */
+.bxl.mute,.bx.mute{background:var(--gray-1);border:var(--bw) solid var(--gray-3);color:var(--gray-5)}  /* 対象外・未実施。意味は凡例で示す */
+.bx .oh{font-size:var(--fs-h)}
+.bx p{margin:0;font-size:var(--fs-sub);line-height:1.45}
+/* 行のつなぎ。ラベルの列があるときは、箱の列の中央に置く */
+.bxj{flex:none;display:flex;justify-content:center;align-items:center;height:26px;margin:-4px 0}
+.bxs:has(>.bxr>.bxl)>.bxj{margin-left:calc(var(--lw,180px) + var(--gap-m))}
+.bxj i{width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:22px solid var(--gray-4)}
+.bxj.o i{border-top-color:var(--accent)}
+.bxj.w{height:30px}
+.bxj.w i{border-left-width:64px;border-right-width:64px;border-top:24px solid var(--gray-3)}  /* 受けの山形：上の行をまとめて受け、結論の帯（.concl）につなぐ */
+/* 言葉入りの広い矢印：上の行を下の行に変える作業（割り振る、まとめる、絞り込む）を書く。幅は style="--aw:60%"（既定 40%） */
+.bxj:has(>span){height:40px;margin:0}
+.bxj>span{width:var(--aw,40%);height:40px;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;font-size:var(--fs-sub);font-weight:700;line-height:1.3;
+  color:var(--accent);background:var(--accent-soft);clip-path:polygon(0 0,100% 0,50% 100%);white-space:nowrap}
+/* 流れ（.bxs.flow）：ラベルの下端を下向きの矢羽にして、次の行へつなぐ。最後の行のラベルは矢羽にしない。つなぎ（.bxj）は置かない */
+.bxs.flow{gap:var(--gap-xs)}
+.bxs.flow .bxl{border:0;background:var(--accent-soft);color:var(--text);padding:22px 14px 30px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
+.bxs.flow .bxr:last-child .bxl{clip-path:none;padding-bottom:22px}
+.bxs.flow .bxl.on{background:var(--accent);color:var(--on-accent)}
+/* まとめのくくり（.bxg）：続く行を囲み、右に括弧と名前を付ける。<div class="bxg"><div class="bxr">…</div>…<span class="bxb">名前</span></div> */
+.bxg{position:relative;display:flex;flex-direction:column;gap:var(--gap-s);padding-right:170px}
+.bxb{position:absolute;right:0;top:0;bottom:0;width:140px;display:flex;align-items:center;padding-left:30px;font-size:var(--fs-sub);font-weight:700;line-height:1.4;color:var(--text-sub)}
+.bxb::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:16px;border:var(--bw-main) solid var(--dim);border-left:0}
+.bxs:has(>.bxg)>.bxr{padding-right:170px}  /* くくりの外の行も、箱の右端をそろえる */
+
+/* ===== アイコン（Fluent UI System Icons） =====
+   <svg class="ic" data-icon="person"></svg> と書き、scripts/embed_icons.py で中身を埋め込む。
+   大きさは Fluent の枠（余白込み）で指定する。色は color で変える */
+.ic{width:48px;height:48px;flex:none;fill:currentColor;color:var(--dim);display:block}
+.ic.s{width:32px;height:32px}
+.ic.l{width:72px;height:72px}
+.ic.xl{width:110px;height:110px}
+.ic.o{color:var(--o)}
+.ic.r{color:var(--red)}
+.ic.k{color:var(--ink)}
+.ic.w{color:var(--on-accent)}
+
+/* ===== 矢印とつなぎ =====
+   矢印は Fluent のアイコンにしない（線が細い）。#arR の図形を使う */
+.arw{width:46px;height:20px;flex:none;color:var(--dim);display:block}
+.arw.o{color:var(--o)}
+.arw.lg{width:60px;height:26px}
+.arw.dn{transform:rotate(90deg)}
+.arwc{flex:none;display:flex;align-items:center;justify-content:center}  /* 矢印を置く列 */
+/* 矢印の形: <i class="arw ar-r"></i>（右向き）、<i class="arw ar-lr"></i>（両向き）。大きさと色は上の .arw、.lg、.o、.dn で決める */
+.ar-r,.ar-lr{background:currentColor}
+.ar-r{clip-path:polygon(0 40%,65.2% 40%,65.2% 10%,95.7% 50%,65.2% 90%,65.2% 60%,0 60%)}
+.ar-lr{clip-path:polygon(4.3% 50%,34.8% 10%,34.8% 40%,65.2% 40%,65.2% 10%,95.7% 50%,65.2% 90%,65.2% 60%,34.8% 60%,34.8% 90%)}
+/* 「だから」「その結果」など、関係の種類を矢印に添える */
+.by{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap-xs);font-size:var(--fs-note);font-weight:700;color:var(--o);white-space:nowrap}
+
+/* ===== 対比 ===== */
+/* 2つの状態を左右に置き、矢印でつなぐ（左は控えめ、右が主役） */
+.cmp{display:grid;grid-template-columns:1fr 90px 1fr;align-items:stretch}
+.cmp>.arwc{flex-direction:column;gap:var(--gap-xs)}
+
+/* ===== 流れ：矢羽根 + 下の箱 =====
+   列数は style="--n:5" で指定する。番号の高さは中の文字量でずれない（箱と分けてある） */
+.chev{display:grid;grid-template-columns:repeat(var(--n,5),1fr);row-gap:var(--gap-m);flex:none}
+.chev .ph{font-size:var(--fs-h);font-weight:700;text-align:center;padding-bottom:8px;margin-right:22px;border-bottom:4px solid var(--dim);color:var(--gray-7)}
+.chev .ph.o{border-color:var(--o2);color:var(--o)}
+.chev .cv{height:84px;margin-right:-22px;background:var(--gray-3);color:var(--gray-8);display:flex;align-items:center;justify-content:center;gap:var(--gap-xs);padding-left:30px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%,30px 50%)}
+.chev .cv:first-of-type{clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%);padding-left:0}
+.chev .cv small{font-size:var(--fs-note);font-weight:700;letter-spacing:.05em}
+.chev .cv b{font-size:var(--fs-num);line-height:1}
+.chev .cv.p{background:var(--o-l2);color:var(--accent-ink)}
+.chev .cv.on{background:var(--o);color:var(--on-accent)}
+.chev .bx{margin-right:10px;background:var(--card-bg);border:var(--bw) solid var(--line);padding:20px 10px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--gap-s)}
+.chev .bx.p{background:var(--o-l)}
+.chev .bx.on{background:var(--card-bg);outline:2.5px solid var(--o);outline-offset:-2.5px}
+.chev .bx .nm{font-size:var(--fs-h);font-weight:700;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.chev .bx .dsc{font-size:var(--fs-body);line-height:1.45;color:var(--mu)}
+.chev>.bx:last-child{margin-right:0}
+/* 振り返り用の小さい矢羽根（今いる段だけ強調） */
+.chev.mini .cv{height:56px;margin-right:-16px;padding-left:22px;gap:var(--gap-s);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%)}
+.chev.mini .cv:first-of-type{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);padding-left:8px}
+.chev.mini .cv b{font-size:var(--fs-h)}
+.chev.mini .cv span{font-size:var(--fs-code);font-weight:700;white-space:nowrap}
+.chev.mini .cv:not(.on){opacity:.55}
+
+/* ===== 階層：ピラミッド（上ほど少ない）+ 右に説明 =====
+   .pyr に段の数 style="--n:4"、各 .lv に上からの番号 style="--i:0"（0 始まり）を書く。
+   各段は1つの三角形から切り出すので、斜めの辺が一本の直線にそろう。一番上の段（--i:0）は自動で三角になる。
+   一番上の段は幅が狭いので .top を付けて文字を下に寄せる */
+.pyr{--pyr-h:86;--pyr-g:6;--pyr-H:calc(var(--n,4) * (var(--pyr-h) + var(--pyr-g)) - var(--pyr-g));display:flex;flex-direction:column;gap:calc(var(--pyr-g) * 1px);flex:none}
+.pyr .lv{display:flex;align-items:center;height:calc(var(--pyr-h) * 1px)}
+.pyr .parea{width:420px;height:100%;flex:none;position:relative}
+.pyr .shp{--t:calc(var(--i,0) * (var(--pyr-h) + var(--pyr-g)) / var(--pyr-H) * 50%);--b:calc((var(--i,0) * (var(--pyr-h) + var(--pyr-g)) + var(--pyr-h)) / var(--pyr-H) * 50%);height:100%;width:100%;background:var(--gray-3);color:var(--gray-7);display:flex;align-items:center;justify-content:center;font-size:var(--fs-h);font-weight:700;clip-path:polygon(calc(50% - var(--t)) 0,calc(50% + var(--t)) 0,calc(50% + var(--b)) 100%,calc(50% - var(--b)) 100%)}
+.pyr .lv.top .shp{align-items:flex-end;padding-bottom:10px;font-size:var(--fs-note)}
+.pyr .ld{flex:none;width:24px;border-top:2px dashed var(--gray-4)}
+.pyr .inf{flex:1;height:100%;border:var(--bw) solid var(--gray-3);border-radius:var(--r-m);background:var(--card-bg);padding:0 22px;display:flex;flex-direction:column;justify-content:center;gap:var(--gap-xs)}
+.pyr .inf .r1{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-s)}
+.pyr .inf .nm{font-size:var(--fs-body);font-weight:700}
+.pyr .inf .w{font-size:var(--fs-note);font-weight:700;color:var(--mu);background:var(--gray-2);border-radius:var(--r-pill);padding:2px 14px;white-space:nowrap}
+.pyr .inf .e{font-size:var(--fs-note);color:var(--mu)}
+.pyr .lv.on .shp{background:var(--o);color:var(--on-accent)}
+.pyr .lv.on .ld{border-top-color:var(--o)}
+.pyr .lv.on .inf{border:var(--bw-main) solid var(--o);background:var(--o-l)}
+.pyr .lv.on .inf .nm{color:var(--o);font-size:var(--fs-h)}
+.pyr .lv.on .inf .w{background:var(--o);color:var(--on-accent)}
+.pyr .lv.on .inf .e{color:var(--gray-8)}
+
+/* ===== 式：A × B ＝ C ===== */
+.fx{display:flex;align-items:center;justify-content:center;gap:var(--gap-m);flex:none}
+.fx .fo{font-size:var(--fs-sym);font-weight:700;color:var(--mu);flex:none;width:50px;text-align:center}
+.fb{min-width:260px;min-height:116px;padding:0 28px;border-radius:var(--r-l);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-key);font-weight:700;line-height:1.25;text-align:center;flex:none}
+.fb small{font-size:var(--fs-note);font-weight:700;opacity:.85}
+.fb.rs{background:var(--o);color:var(--on-accent);box-shadow:var(--sh-accent-strong)}
+.fb.a{background:var(--card-bg);border:var(--bw-main) solid var(--o);box-shadow:var(--sh)}
+.fb.b{background:var(--ink);color:var(--o2);box-shadow:0 5px 14px rgba(0,0,0,.18)}
+/* 式の項の下に付ける注釈（上に短い線） */
+.fxn{display:flex;justify-content:center;gap:var(--gap-m);flex:none}
+.fxn>div{flex:none;text-align:center;font-size:var(--fs-body);line-height:1.5;border-top:3px solid var(--gray-4);padding-top:10px}
+/* 式のカード版: 項が多くの中身を持つとき、項を箱（.fb）でなくカード（.fxc）にする。
+   <div class="fx cards"> の中に、結果の箱（.fb.o。強調色の薄い面と枠）、記号（.fo）、カード（.fxc）を並べる。カードの高さはそろう。
+   カードは、帯の見出し（.fxh。中に svg.ic と文字）、中身（.fxb）の一言のまとめ（.fxs。下に区切り線）と箇条書き（ul.b）。箇条書きの最後の項に「など」（span.etc。右に寄る）。
+   扱いの済んだ項や比べる相手は .fxc.mute（灰色）。カードの下に行き先の矢印（.goto）を置ける（カードの中の最後に置き、.fx の下を空ける） */
+.fx.cards{align-items:center;gap:0}
+.fx.cards>.fo{width:48px}
+.fb.o{background:var(--accent-soft);border:var(--bw-main) solid var(--accent);color:var(--accent)}
+.fx.cards>.fb{min-width:0;min-height:0;height:auto;padding:28px 16px;font-size:20pt;line-height:1.4;border-radius:var(--r-s)}
+.fxc{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;background:var(--card-bg);border:var(--bw) solid var(--accent);border-radius:var(--r-s)}
+.fxh{display:flex;align-items:center;gap:var(--gap-s);padding:10px 18px;background:var(--accent);color:var(--on-accent);font-size:20pt;font-weight:700;line-height:1.3;border-radius:var(--r-s) var(--r-s) 0 0}
+.fxh .ic{width:32px;height:32px;color:var(--on-accent)}
+.fxb{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 20px 18px}
+.fxs{margin:0;padding-bottom:10px;font-size:var(--fs-h);font-weight:700;line-height:1.4;border-bottom:var(--bw) solid var(--line)}
+.fxc .etc{float:right;margin-left:8px;font-size:var(--fs-sub);color:var(--text-sub)}
+.fxc.mute{border-color:var(--border);background:var(--surface)}
+.fxc.mute .fxh{background:var(--dim);color:var(--on-dark)}
+.fxc.mute .fxh .ic{color:var(--on-dark)}
+.fxc.mute .fxs,.fxc.mute li{color:var(--text-sub)}
+.fxc.mute li::marker{color:var(--dim)}
+.fxc.mute .goto{gap:10px;color:var(--text-sub)}
+.fxc.mute .goto>i{color:var(--dim)}
+.fxc .goto>.ic{width:28px;height:28px;margin-bottom:-2px;color:var(--text-sub)}
+
+/* 書類のモック（灰色の線で中身を表す。赤い線は指摘箇所） */
+.paper{position:relative;background:var(--card-bg);border:var(--bw-main) solid var(--o);border-radius:2px 28px 2px 2px;padding:16px 22px;display:flex;flex-direction:column;gap:var(--gap-xs)}
+.paper.k{border-color:var(--dim)}
+.paper.big{gap:var(--gap-s);padding:18px 22px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.paper .skh{font-size:var(--fs-note);font-weight:700;color:var(--o);margin-top:4px}
+.skl{display:block;height:9px;background:var(--gray-3);border-radius:var(--r-pill)}
+.skl.r{background:var(--alert-line);height:12px}
+.pl{display:flex;align-items:center;gap:var(--gap-xs);position:relative}
+.pl .bd{position:absolute;right:-12px}
+.ftype{position:absolute;right:-10px;top:-12px;background:var(--word);color:var(--on-accent);font-size:var(--fs-code);font-weight:700;padding:3px 9px;border-radius:var(--r-s);font-family:Consolas,monospace}
+
+/* 画像（スクリーンショット、写真）：枠、注目の枠、注記の番号 */
+.shot{position:relative;flex:none;align-self:center;border:var(--bw) solid var(--line);border-radius:var(--r-s);box-shadow:var(--sh);overflow:hidden;background:var(--card-bg);line-height:0}
+.shot img{display:block;max-width:100%;height:auto}
+.shot .hlbox{position:absolute;border:var(--bw-main) solid var(--o);border-radius:var(--r-s)}
+.shot .mk2,.anno b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--o);color:var(--on-accent);font-size:var(--fs-code);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.shot .mk2{position:absolute;transform:translate(-50%,-50%)}
+/* 画像の注記の一覧（番号を画像の上の番号と対応させる） */
+.anno{display:flex;flex-direction:column;gap:var(--gap-m)}
+.anno>div{display:flex;align-items:flex-start;gap:var(--gap-s);font-size:var(--fs-body);line-height:1.5}
+.anno b{margin-top:2px}
+
+/* 書類の山：白地の不透明な書類を、一定の向きと量でずらして重ねる。後ろほど薄く。
+   <div class="pile" style="--n:3"> の中に .paper を --k:0, 1, 2（後ろから）で並べる。一番前が最後 */
+.pile{position:relative;flex:none;width:calc(150px + (var(--n,3) - 1) * var(--gap-l));height:calc(150px + (var(--n,3) - 1) * var(--gap-m))}
+.pile>.paper{position:absolute;width:150px;height:150px;left:calc(var(--k,0) * var(--gap-l));top:calc((var(--n,3) - 1 - var(--k,0)) * var(--gap-m));box-shadow:var(--sh)}
+.pile>.paper:not(:last-child){border-color:var(--g2)}
+.pile>.paper:not(:last-child) .skl{background:var(--gray-2)}
+
+/* 雲形の吹き出し（心の声）。発言はしっぽ付きの .bub / .say を使う。
+   雲の形は SVG（.cloud）で描き、出どころへ向かう小さな丸は .td（--dx, --dy で位置。2つ並べる） */
+.thought{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px 40px;min-height:96px}
+.thought>svg.cloud{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.thought>svg.cloud path{fill:var(--card-bg);stroke:var(--gray-5);stroke-width:2;vector-effect:non-scaling-stroke}
+.thought.o>svg.cloud path{fill:var(--o-l);stroke:var(--o)}
+.thought.r>svg.cloud path{fill:var(--red-l);stroke:var(--red)}
+.thought>*:not(svg){position:relative}
+.thought .td{position:absolute;border-radius:50%;background:var(--card-bg);border:var(--bw-main) solid var(--gray-5);width:14px;height:14px;left:var(--dx);top:var(--dy)}
+.thought .td.s{width:9px;height:9px}
+.thought.o .td{border-color:var(--o);background:var(--o-l)}
+
+/* 赤い丸数字（吹き出しの指摘と、書類の赤い箇所を対応させる） */
+.bd{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--on-accent);font-size:var(--fs-code);font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+
+/* ===== 場面：人 + 吹き出し ===== */
+.scene{display:grid;grid-template-columns:auto 1fr auto;gap:0 var(--gap-l);align-items:center;flex:none}
+.who{display:flex;flex-direction:column;align-items:center;gap:var(--gap-xs);flex:none}
+.who .fn{font-weight:700}
+.bub{position:relative;background:var(--card-bg);border:var(--bw-main) solid var(--gray-7);border-radius:var(--r-l);padding:22px 26px;display:flex;flex-direction:column;gap:var(--gap-m)}
+.bub::before{content:"";position:absolute;left:-22px;top:50%;margin-top:-14px;border-top:14px solid transparent;border-bottom:14px solid transparent;border-right:22px solid var(--gray-7)}
+.bub::after{content:"";position:absolute;left:-17px;top:50%;margin-top:-11px;border-top:11px solid transparent;border-bottom:11px solid transparent;border-right:18px solid var(--card-bg)}
+.bub .bi{display:flex;align-items:center;gap:var(--gap-s);font-size:var(--fs-h);line-height:1.35}
+/* 下向きのしっぽの吹き出し（人の上に置く短いせりふ） */
+.say{position:relative;background:var(--card-bg);border:var(--bw-main) solid var(--gray-7);border-radius:var(--r-l);padding:10px 18px;font-size:var(--fs-h);font-weight:700;white-space:nowrap}
+.say::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-9px;width:16px;height:16px;background:var(--card-bg);border-right:2px solid var(--gray-7);border-bottom:2px solid var(--gray-7);transform:rotate(45deg)}
+/* 複数人の声（ふわっとした枠を並べる） */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-m) var(--gap-m)}
+.voice{background:var(--card-bg);border:var(--bw-main) solid var(--gray-5);border-radius:var(--r-pill);padding:14px 30px;display:flex;flex-direction:column;justify-content:center}
+.voice.r{background:var(--red-l);border-color:var(--red)}
+.voice .oh{font-size:var(--fs-body)}
+.voice.r .oh{color:var(--red)}
+
+/* ===== バー（メッセージラインの下に置く依頼の例、定義） ===== */
+.bar{display:flex;min-height:64px;flex:none}
+.bar .lb{background:var(--o);color:var(--on-accent);font-weight:700;font-size:var(--fs-h);width:180px;flex:none;display:flex;align-items:center;justify-content:center}
+.bar .tx{flex:1;background:var(--g);display:flex;align-items:center;padding:8px 22px;font-size:var(--fs-body);line-height:1.5}
+.bar.k .tx{font-size:var(--fs-h);font-weight:700;justify-content:center}
+.bar code{font-size:var(--fs-body)}
+/* プロンプトの全文（長い依頼文を見せるとき） */
+.pr{background:var(--gray-1);border:var(--bw) solid var(--g2);font-family:Consolas,"BIZ UDGothic",monospace;font-size:var(--fs-code);line-height:1.5;padding:10px 16px;white-space:pre-wrap;color:var(--gray-8)}
+
+/* ===== 補足の部品（主役の図より目立たせない） ===== */
+/* 示唆：図から言えること */
+.ins{display:flex;align-items:center;justify-content:center;gap:var(--gap-l);background:var(--accent-soft);border:var(--bw) solid var(--accent-line);padding:14px 28px;flex:none}
+.ins .ii{flex:none;width:46px;height:46px;border-radius:50%;background:var(--o-l2);color:var(--o);font-size:var(--fs-lead);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ins .tx{font-size:var(--fs-h);font-weight:700;line-height:1.4}
+.ins .tx small{display:block;font-size:var(--fs-body);font-weight:400;color:var(--gray-8)}
+/* 注意：課題や落とし穴（赤） */
+.warn{display:flex;align-items:center;justify-content:center;gap:var(--gap-l);background:var(--red-l);border:var(--bw) solid var(--red-l2);padding:14px 28px;flex:none}
+.warn .ii{flex:none;width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--on-accent);font-size:var(--fs-lead);font-weight:700;display:flex;align-items:center;justify-content:center}
+.warn .tx{font-size:var(--fs-h);font-weight:700;line-height:1.4}
+.warn .tx small{display:block;font-size:var(--fs-body);font-weight:400;color:var(--gray-8)}
+/* 結論の帯：ページの下で、上の図から言える結論を1文で受ける（--concl-bg の地。太字、中央）。
+   示唆の帯（.ins）と同じ役割の別の見た目なので、スライド全体でどちらかにそろえる。上を受けの山形（.dw.w）でつないでもよい */
+.concl{background:var(--concl-bg);font-size:var(--fs-h);font-weight:700;text-align:center;line-height:1.4;padding:14px 28px;flex:none;text-wrap:balance}
+.concl .hl{color:var(--o)}
+/* 用語の説明（引用の装飾） */
+.term{position:relative;background:var(--gray-1);border:var(--bw) solid var(--line);padding:12px 28px 12px 66px;display:grid;grid-template-columns:230px 1fr;align-items:center;column-gap:var(--gap-l);flex:none}
+/* 引用符は <span class="q">“</span> で置く（疑似要素の文字は PPT 化で測れないため）。飾りなので文字サイズの階層の外 */
+.term .q{position:absolute;left:18px;top:8px;font-size:64px;line-height:1;color:var(--gray-4);font-family:Georgia,serif}
+.term .w{font-size:var(--fs-h);font-weight:700;line-height:1.4}
+.term .w small{display:block;font-size:var(--fs-note);color:var(--mu);font-weight:400;line-height:1.3}
+.term .d{font-size:var(--fs-body);color:var(--gray-8);line-height:1.55}
+/* 図の下に1行で並べる補足（囲まない） */
+.subp{flex:none;display:flex;align-items:center;gap:var(--gap-l);border-top:var(--bw) solid var(--gray-3);padding:14px 4px 0;font-size:var(--fs-note);color:var(--gray-7)}
+.subp .sph{font-weight:700;color:var(--mu)}
+.subp .spi{display:flex;align-items:center;gap:var(--gap-s)}
+.subp .spi b{color:var(--o)}
+/* 配布物などの案内 */
+.dist{flex:none;display:flex;align-items:center;gap:var(--gap-m);background:var(--g);padding:12px 20px}
+.dist .dl{font-size:var(--fs-note);font-weight:700;color:var(--on-dark);background:var(--gray-7);padding:4px 12px;border-radius:var(--r-s);white-space:nowrap}
+
+/* ===== フローチャート（S8） =====
+   箱は .fc（処理）、.fc.end（開始と終了）、.fc.dec（判断のひし形）。位置は .fcw の中で left / top を指定する。
+   箱の大きさは width と min-height で書く（文が長いと箱が下に伸びる。箱の文は7字×2行まで。伸びたら線の座標を合わせ直す）。
+   つなぐ線は .fcw の中の SVG に描く（主な道は .fcl.o で太いオレンジ、例外の道は .fcl で細い灰色） */
+.fcw{position:relative;flex:none;margin:0 auto}
+.fcw>svg{position:absolute;inset:0;overflow:visible}
+.fc{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 14px;background:var(--card-bg);border:var(--bw) solid var(--line);border-radius:var(--r-s);box-shadow:var(--sh);font-size:var(--fs-body);font-weight:700;line-height:1.35}
+.fc.end{border-radius:var(--r-pill);background:var(--g);box-shadow:none;border-color:var(--g2)}
+.fc.on{border:var(--bw-main) solid var(--o);box-shadow:var(--sh-accent)}
+.fc.dec{background:none;border:none;box-shadow:none;padding:0 36px}
+.fc.dec::before,.fc.dec::after{content:"";position:absolute;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.fc.dec::before{inset:0;background:var(--o)}
+.fc.dec::after{inset:var(--bw-main);background:var(--o-l)}
+.fc.dec>span{position:relative;z-index:1}
+.fcl{fill:none;stroke:var(--dim);stroke-width:2}
+.fcl.o{stroke:var(--o);stroke-width:3}
+.fclb{position:absolute;font-size:var(--fs-note);font-weight:700;color:var(--mu);white-space:nowrap}
+.fclb.o{color:var(--o)}
+
+/* ===== 2軸の4象限（M1） ===== */
+.quad{display:grid;grid-template-columns:32px 1fr;grid-template-rows:1fr 32px;gap:var(--gap-xs);flex:none}
+.quad .qs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--gap-xs);position:relative}
+.quad .q{background:var(--card-bg);border:var(--bw) solid var(--line);border-radius:var(--r-s);padding:12px 16px;display:flex;flex-direction:column;gap:var(--gap-xs)}
+.quad .q.on{background:var(--o-l);border:var(--bw-main) solid var(--o)}
+.quad .q .qn{font-size:var(--fs-note);font-weight:700;color:var(--mu)}
+.quad .q.on .qn{color:var(--o)}
+.quad .ay,.quad .ax{display:flex;align-items:center;justify-content:center;font-size:var(--fs-note);font-weight:700;color:var(--mu);white-space:nowrap}
+.quad .ay{flex-direction:column;gap:var(--gap-xs)}
+.quad .ay span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em}
+.quad .ax{gap:var(--gap-s)}
+.quad .arw{width:30px;height:14px}
+.quad .ay .arw{transform:rotate(-90deg);margin-bottom:8px}
+.quad .ax{grid-column:2}
+.qchip{align-self:flex-start;background:var(--card-bg);border:var(--bw-main) solid var(--dim);border-radius:var(--r-pill);padding:2px 14px;font-size:var(--fs-body);font-weight:700;white-space:nowrap}
+.qchip.o{background:var(--o);border-color:var(--o);color:var(--on-accent)}
+
+/* ===== ベン図（H5） ===== */
+.venn{position:relative;flex:none}
+.venn .vc{position:absolute;border-radius:50%;border:var(--bw-main) solid var(--dim);background:rgba(154,154,154,.12);display:flex;align-items:center;padding:0 40px;font-size:var(--fs-h);font-weight:700;color:var(--gray-7)}
+.venn .vc.l{justify-content:flex-start}
+.venn .vc.r{justify-content:flex-end}
+.venn .vc.o{border-color:var(--o);background:var(--accent-tint);color:var(--o)}
+.venn .vx{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:var(--fs-body);font-weight:700;line-height:1.35}
+
+/* ===== 量：棒（Q2）、ゲージ（Q4）、割合の帯（Q3） =====
+   棒の長さは style="width:..px" で指定し、比べる棒は同じ縮尺にする */
+.bars{display:flex;flex-direction:column;gap:var(--gap-s);flex:none}
+.bars .br{display:flex;align-items:center;gap:var(--gap-s);height:48px}
+.bars .bl{flex:none;width:120px;font-size:var(--fs-body);font-weight:700}
+.bars .bv{flex:none;height:32px;background:var(--dim)}
+.bars .bv.o{background:var(--o)}
+.bars .bv.diff{background:var(--o-l2);border:var(--bw-main) dashed var(--o);border-left:none;margin-left:calc(-1 * var(--gap-s))}
+.bars .bn{font-size:var(--fs-num);font-weight:700;line-height:1}
+.bars .bn small{font-size:var(--fs-note);color:var(--mu);margin-left:4px}
+.gauge{display:flex;flex-direction:column;gap:var(--gap-xs);flex:none}
+.gauge .gl{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-body)}
+.gauge .gl b{font-size:var(--fs-h);color:var(--o)}
+.gauge .gt{height:18px;background:var(--gray-2);border-radius:var(--r-pill);overflow:hidden}
+.gauge .gt span{display:block;height:100%;background:var(--o);border-radius:var(--r-pill)}
+.gauge.r .gl b{color:var(--red)}
+.gauge.r .gt{background:var(--alert-line)}
+.gauge.r .gt span{background:var(--red)}
+.ratio{display:flex;height:64px;border-radius:var(--r-s);overflow:hidden;flex:none}
+.ratio>div{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gray-3);color:var(--gray-8);font-size:var(--fs-note);font-weight:700;line-height:1.3;border-right:2px solid var(--page-bg);white-space:nowrap}
+.ratio>div:nth-child(2n){background:var(--gray-3)}
+.ratio>div:last-child{border-right:none}
+.ratio>div b{font-size:var(--fs-h)}
+.ratio>div.o{background:var(--o);color:var(--on-accent)}
+
+/* ===== 循環（R4） =====
+   ノードは .cyc の中で left / top を指定し、輪の矢印は SVG で描く */
+.cyc{position:relative;flex:none}
+.cyc>svg{position:absolute;inset:0}
+.cyc .cn{position:absolute;transform:translate(-50%,-50%);background:var(--card-bg);border:var(--bw) solid var(--line);border-radius:var(--r-m);box-shadow:var(--sh);padding:10px 18px;font-size:var(--fs-body);font-weight:700;white-space:nowrap;text-align:center}
+.cyc .cn.on{border:var(--bw-main) solid var(--o);box-shadow:var(--sh-accent)}
+.cyc .cc{position:absolute;transform:translate(-50%,-50%);font-size:var(--fs-h);font-weight:700;color:var(--o);text-align:center;line-height:1.35}
+
+/* ===== 区切り ===== */
+/* 言葉つきの区切り線（主と従、話題の切り替え）。言葉は <span> で包む（PPT 化で幅を測れるように） */
+.sep{display:flex;align-items:center;gap:var(--gap-m);font-size:var(--fs-body);font-weight:700;color:var(--mu);flex:none}
+.sep::before,.sep::after{content:"";flex:1;border-top:var(--bw) dashed var(--gray-4)}
+/* 区切りの囲み（範囲、グループ）。左上にラベルを付ける */
+.zone{position:relative;border:var(--bw-main) dashed var(--g2);border-radius:var(--r-m);padding:30px 22px 18px;display:flex;gap:var(--gap-m)}
+.zone.o{border-color:var(--o2);background:var(--zone-bg)}
+.zone>.zl{position:absolute;left:18px;top:-15px;background:var(--card-bg);padding:2px 12px;font-size:var(--fs-note);font-weight:700;color:var(--mu);border:var(--bw) solid var(--g2);border-radius:var(--r-pill)}
+.zone.o>.zl{color:var(--o);border-color:var(--o2)}
+/* 範囲の破線囲み：図や表の一部を「今回の対象範囲」などとして囲み、枠の端に言葉を添える。
+   言葉は右下（既定）か左上（.sl.t）。中の要素の配置は変えず、上に重ねて囲む（親を position:relative にし、inset で位置を決める） */
+.scope{position:absolute;border:var(--bw-main) dashed var(--o);pointer-events:none}
+.scope>.sl{position:absolute;right:14px;bottom:-14px;background:var(--card-bg);padding:0 8px;font-size:var(--fs-note);font-weight:700;color:var(--o);line-height:26px;white-space:nowrap}
+.scope>.sl.t{right:auto;left:14px;bottom:auto;top:-14px}
+
+/* ===== 凡例：色や枠の違いが何を表すかを、図の隅に小さく示す ===== */
+.legend{display:flex;align-items:center;gap:var(--gap-m);font-size:var(--fs-note);color:var(--mu);flex:none}
+.legend>b{color:var(--tx)}
+.legend .lg{display:flex;align-items:center;gap:var(--gap-xs)}
+.legend .sw{width:28px;height:16px;flex:none;background:var(--card-bg);border:var(--bw) solid var(--line)}
+.legend .sw.o{background:var(--o-l);border:var(--bw-main) solid var(--o)}
+.legend .sw.f{background:var(--o);border-color:var(--o)}
+.legend .sw.mute{background:var(--gray-1);border-color:var(--gray-3)}
+.legend .sw.dash{border:var(--bw-main) dashed var(--o)}
+
+/* ===== 注記の吹き出し：図やグラフの特定の箇所を指して補足する（発言の吹き出し .bub .say とは別） =====
+   しっぽの向きは .t（上）.b（下、既定）.l（左）.r（右）。しっぽの位置は --at（辺の端からの距離、既定は中央） */
+.callout{position:relative;background:var(--y-l);box-shadow:var(--sh);border-radius:var(--r-m);padding:12px 18px;display:flex;flex-direction:column;gap:2px;font-size:var(--fs-note);line-height:1.45;color:var(--gray-8)}
+.callout>b{font-size:var(--fs-body);color:var(--o)}
+.callout::after{content:"";position:absolute;left:var(--at,50%);top:100%;margin-left:-11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:16px solid var(--y-l)}
+.callout.t::after{top:auto;bottom:100%;border-top:0;border-bottom:16px solid var(--y-l)}
+.callout.l::after,.callout.r::after{left:auto;top:var(--at,50%);margin:-11px 0 0;border:0;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.callout.l::after{right:100%;border-right:16px solid var(--y-l)}
+.callout.r::after{left:100%;border-left:16px solid var(--y-l)}
+
+/* ===== 画面のモック（E4） ===== */
+.win{border:var(--bw) solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--card-bg);box-shadow:0 6px 16px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.win .wt{background:var(--gray-2);display:flex;align-items:center;gap:7px;padding:9px 14px;flex:none}
+.win .wt i{width:11px;height:11px;border-radius:50%;background:var(--gray-4)}
+.win .wt span{margin-left:8px;font-size:var(--fs-note);color:var(--mu);font-weight:700}
+.win .wb{padding:16px 20px;display:flex;flex-direction:column;gap:var(--gap-s)}
+
+/* ===== 表（.tbl）：<table class="tbl"> で書く =====
+   見出し（thead の th）は既定で下線、.tbl.filled で濃い灰色の塗り（表の中の強調にオレンジを残すため）。
+   行見出しは th.rh、行をまとめる縦の帯は th.grp（rowspan、縦書き）。数値は td.n（右寄せ）。
+   注目する列や行は .on（薄いオレンジ）、選んだ行は tr.pick（オレンジの枠。左端は行見出し th.rh）。評価の記号は td.ev の中に <b class="r3">◎</b> など */
+.tbl{border-collapse:collapse;width:100%;font-size:var(--fs-note);line-height:1.4;flex:none}
+/* 表の文字の大きさ。既定は注釈の大きさ（詰まった表）。収まる範囲で大きい方から選ぶ（見せ方の字2）: .m 本文、.s 補足。上げたら、スライド全体かページの <style> でセルの余白も広げる */
+.tbl.s{font-size:var(--fs-sub)}
+.tbl.m{font-size:var(--fs-body)}
+.tbl th,.tbl td{padding:7px 12px;border-bottom:var(--bw) solid var(--gray-3);text-align:center;vertical-align:middle}
+.tbl thead th{font-weight:700;color:var(--tx);border-bottom:var(--bw-main) solid var(--gray-7);white-space:nowrap}
+.tbl thead tr+tr th{font-weight:400;color:var(--mu);border-bottom-width:var(--bw)}
+.tbl.filled thead th{background:var(--gray-7);color:var(--on-dark);border-bottom:var(--bw) solid var(--page-bg);border-left:var(--bw) solid var(--page-bg)}
+.tbl.filled thead tr+tr th{background:var(--gray-6);color:var(--on-dark)}
+.tbl th.rh{font-weight:700;background:var(--g);text-align:left;white-space:nowrap}
+.tbl th.grp{background:var(--gray-3);color:var(--gray-7);font-weight:700;writing-mode:vertical-rl;letter-spacing:.1em;padding:8px 4px;width:36px;border-bottom:var(--bw) solid var(--page-bg)}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.l{text-align:left}
+.tbl .on{background:var(--o-l)}
+.tbl thead th.on{background:var(--o);color:var(--on-accent)}
+.tbl tr.pick>*{box-shadow:inset 0 2px 0 var(--o),inset 0 -2px 0 var(--o)}
+.tbl tr.pick>.rh{box-shadow:inset 2px 2px 0 var(--o),inset 0 -2px 0 var(--o)}  /* 枠の左端は行見出し（まとまりの帯 th.grp にはかけない） */
+.tbl tr.pick>th.grp{box-shadow:none}
+.tbl tr.pick>:last-child{box-shadow:inset -2px 2px 0 var(--o),inset 0 -2px 0 var(--o)}
+.tbl td.ev b{display:block;font-size:var(--fs-h);line-height:1.1;font-weight:400}
+.tbl td.ev small{display:block;font-size:var(--fs-code);color:var(--mu)}
+/* 評価の記号（表のセル用。V3 の大きな ✕ ○ の札とは別）：◎ r3、○ r2、△ r1、× r0 */
+.r3{color:var(--o)}
+.r2{color:var(--tx)}
+.r1{color:var(--mu)}
+.r0{color:var(--gray-5)}
+/* 重みの札: 表の行ごとの判断の重みを、高・中・低の小さな札で示す。
+   <span class="wgt h">高</span>、.m（中）、.l（低）。重みの列は見出しを「重み」にし、幅を詰める（td に style="width:56px" など）。
+   差の小さい観点をまとめた控えめな行は tr.mute（灰色の面と小さな灰色の文字。「大きな差はない」などと添える） */
+.wgt{display:inline-block;min-width:28px;padding:1px 6px;font-size:var(--fs-code);font-weight:700;line-height:1.4;text-align:center;border-radius:var(--r-s);color:var(--on-dark);background:var(--dim)}
+.wgt.h{background:var(--accent)}
+.wgt.m{background:var(--accent-line);color:var(--text)}
+.wgt.l{background:var(--gray-3);color:var(--text-sub)}
+.tbl tr.mute>*{font-size:var(--fs-code);color:var(--text-sub);background:var(--gray-1)}
+/* 充足度の丸: 表のセルで、どこまでそろっているかをハーベイボールで示す。
+   <i class="ball full"></i>（そろっている）、.half（一部だけ）、.none（ない。灰色の破線の丸で、穴に見せる）。
+   丸の代わりに言葉で示すもの（「見本で代わる」など）は札 <span class="btag">見本</span>。意味は凡例（.legend の .lg に小さな丸と札）で示す。
+   評価の記号（◎○△×）と同じ表に置くときは、丸を「そろっているか」、記号を「結果の評価」に分ける */
+.ball{display:inline-block;width:24px;height:24px;border-radius:50%;flex:none;vertical-align:middle}
+.ball.full{background:var(--accent)}
+.ball.half{position:relative;border:2px solid var(--accent);background:var(--card-bg)}
+/* 左半分の塗り。PPTX でも図形になるよう、グラデーションでなく、半円の多角形（clip-path）で描く */
+.ball.half::before{content:"";position:absolute;inset:0;background:var(--accent);clip-path:polygon(50.0% 0.0%,40.2% 1.0%,30.9% 3.8%,22.2% 8.4%,14.6% 14.6%,8.4% 22.2%,3.8% 30.9%,1.0% 40.2%,0.0% 50.0%,1.0% 59.8%,3.8% 69.1%,8.4% 77.8%,14.6% 85.4%,22.2% 91.6%,30.9% 96.2%,40.2% 99.0%,50.0% 100.0%)}
+.ball.none{border:2px dashed var(--gray-4)}
+.btag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-pill);background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);
+  font-size:var(--fs-note);font-weight:700;line-height:1;white-space:nowrap;vertical-align:middle}
+.legend .ball{width:16px;height:16px}
+.legend .btag{height:18px;padding:0 6px}
+
+/* ===== 波括弧：複数の項目をまとめて、右の結論につなぐ。高さはまとめる項目に合わせて伸びる =====
+   <svg class="brace" viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M0 1 Q8 1 8 10 V42 Q8 50 20 50 Q8 50 8 58 V90 Q8 99 0 99"/></svg> */
+.brace{flex:none;width:26px;align-self:stretch;display:block;color:var(--dim)}
+.brace path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+
+/* ===== 円グラフ（Q3）：SVG の扇形（path：M 中心、L、A、Z）。注目する区分だけオレンジ、ほかは灰色の濃淡 ===== */
+.pie{display:block;flex:none;overflow:visible}
+.pie path{stroke:var(--page-bg);stroke-width:2}
+.pie text{font-size:var(--fs-note);font-weight:700;fill:var(--gray-8)}
+.pie text.w{fill:var(--on-accent)}
+
+/* ===== 内訳の展開（Q8）：全体の一部を取り出し、右に内訳の縦の帯（.stk）とラベル（.stkl）を置く。つなぎの線は SVG ===== */
+.stk{display:flex;flex-direction:column;width:110px;flex:none}
+.stk>div{flex:var(--p) 1 0;display:flex;align-items:center;justify-content:center;font-size:var(--fs-note);font-weight:700;color:var(--on-accent);background:var(--o2);border-bottom:2px solid var(--page-bg);min-height:30px}
+.stk>div.k{background:var(--gray-4);color:var(--gray-8)}
+.stk>div.on{background:var(--o)}
+.stkl{display:flex;flex-direction:column;flex:none}
+.stkl>div{flex:var(--p) 1 0;display:flex;align-items:center;font-size:var(--fs-note);color:var(--gray-8);min-height:30px;padding-left:12px;border-bottom:2px solid transparent}
+
+/* ===== 量の入れ子（Q6）：TAM、SAM、SOM のように、内側ほど小さい量を左下にそろえた四角の入れ子で示す。辺の長さは量の平方根の比（--s、外側が 1） ===== */
+.nest{position:relative;width:440px;height:440px;flex:none}
+.nest .nb{position:absolute;left:0;bottom:0;width:calc(var(--s) * 100%);height:calc(var(--s) * 100%);background:var(--o-l);border:2px solid var(--page-bg);padding:10px 14px;display:flex;flex-direction:column;align-items:flex-start;font-size:var(--fs-note);color:var(--gray-8);line-height:1.35}
+.nest .nb:nth-child(2){background:var(--o-l2)}
+.nest .nb:nth-child(3){background:var(--o2);color:var(--on-accent)}
+.nest .nb.on{background:var(--o);color:var(--on-accent)}
+.nest .nb b{font-size:var(--fs-body)}
+.nest .nb .v{font-size:var(--fs-body);font-weight:700;line-height:1.2;white-space:nowrap}
+
+/* ===== 散布図（Q7）：2つの量で点を置く。軸、補助線、点、ラベルは SVG。注目する点だけオレンジ ===== */
+.scat{display:block;flex:none;overflow:visible}
+.scat .ax{stroke:var(--gray-6);stroke-width:2}
+.scat .gd{stroke:var(--gray-3);stroke-width:1}
+.scat .pt{fill:var(--gray-5)}
+.scat .pt.on{fill:var(--o)}
+.scat text{font-size:var(--fs-code);fill:var(--gray-7)}
+.scat text.on{fill:var(--o);font-weight:700;font-size:var(--fs-note)}
+.scat text.at{font-size:var(--fs-note);font-weight:700;fill:var(--mu)}
+
+/* ===== 2軸の領域図（M5）：縦と横の軸を区間に分け、区間の組み合わせで領域を塗る =====
+   4象限（M1）と違い、領域の大きさと位置が軸の区間で決まる（セグメント、対象範囲の整理）。
+   <div class="rgn" style="--r:4;--c:3"> の中に、縦軸の区間 .ry（grid-row を指定）、横軸の区間 .rx（grid-column を指定）、
+   領域 .rg（grid-area: 行の始まり / 列の始まり / 行の終わり / 列の終わり）を置く。1 列目は縦軸の区間、最後の行は横軸の区間 */
+.rgn{display:grid;grid-template-columns:150px repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr) auto;gap:4px;flex:none}
+.rgn .ry{grid-column:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-note);font-weight:700;color:var(--gray-7);background:var(--g);padding:6px}
+.rgn .rx{grid-row:-2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-note);font-weight:700;color:var(--gray-7);background:var(--g);padding:6px}
+.rgn .rg{background:var(--card-bg);border:var(--bw) solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-note);color:var(--gray-8);padding:8px 10px;line-height:1.35}
+.rgn .rg b{font-size:var(--fs-body);color:var(--tx)}
+.rgn .rg.on{background:var(--o-l);border:var(--bw-main) solid var(--o)}
+.rgn .rg.on b{color:var(--o)}
+.rgn .rg.mute{background:var(--gray-1);border-color:var(--gray-3);color:var(--gray-5)}
+.rgn .rg.mute b{color:var(--gray-5)}
+.rgnw{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;column-gap:var(--gap-s);flex:none;width:100%}
+.rgnw>.rgn{grid-column:2;grid-row:1}
+.rgnw .an{font-size:var(--fs-note);font-weight:700;color:var(--mu);white-space:nowrap}
+.rgnw .an.y{grid-column:1;grid-row:1;writing-mode:vertical-rl;align-self:center}
+.rgnw .an.x{grid-column:2;grid-row:2;justify-self:center;margin-top:var(--gap-xs)}
+
+/* ===== シーケンス図（S9）：主体を列に並べ、やり取りを上から順に横の矢印で示す。--c は主体の数 =====
+   主体は .sah の中の .sa、縦の破線は .sll（--i は主体の番号 1〜）、やり取りの行は .smr の中に .smg（--a から --b の主体のあいだ。--a < --b で書き、左向きは .l） */
+.seq{position:relative;display:flex;flex-direction:column;flex:none}
+.seq .sah{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:var(--gap-l);position:relative;z-index:1}
+.seq .sa{background:var(--gray-7);color:var(--on-dark);font-size:var(--fs-body);font-weight:700;text-align:center;padding:8px;border-radius:var(--r-s)}
+.seq .sa.on{background:var(--o)}
+.seq .sll{position:absolute;top:30px;bottom:0;left:calc((var(--i) - .5) / var(--c) * 100%);border-left:var(--bw-main) dashed var(--gray-4)}
+.seq .smr{position:relative;height:46px}
+.seq .smg{position:absolute;bottom:8px;left:calc((var(--a) - .5) / var(--c) * 100%);width:calc((var(--b) - var(--a)) / var(--c) * 100%);text-align:center;font-size:var(--fs-note);color:var(--gray-8);padding-bottom:4px;white-space:nowrap}
+.seq .smg::before{content:"";position:absolute;left:0;right:10px;bottom:0;border-top:var(--bw-main) solid var(--gray-7)}
+.seq .smg::after{content:"";position:absolute;right:0;bottom:-6px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid var(--gray-7)}
+.seq .smg.l::before{left:10px;right:0}
+.seq .smg.l::after{right:auto;left:0;border-left:0;border-right:12px solid var(--gray-7)}
+.seq .smg.o{color:var(--o);font-weight:700}
+.seq .smg.o::before{border-top-color:var(--o)}
+.seq .smg.o::after{border-left-color:var(--o);border-right-color:var(--o)}
+
+/* ===== 番号つきの指摘 =====
+   見本や画像（.shot）の上で、指摘する場所を破線の枠（.hit）で囲み、番号（.pin）を枠の角に重ねる。説明は四角の箱（.remark）に書き、
+   引き出し線（svg.leads の line）で指す場所とつなぐ。課題は .ng（赤）、良い点と確かめる観点は既定（強調色）。
+   PowerPoint で再現できる形にする: 箱を角丸にしない、線の先に丸を付けない。前面に出る箱なので影は付けてよい。
+   画像の番号を一覧で説明するだけなら、上の .shot .mk2 と .anno を使う */
+.remark{position:absolute;width:250px;padding:13px 18px 9px 22px;border:var(--bw) solid var(--accent);background:var(--card-bg);box-shadow:var(--sh);z-index:3}
+.remark>.pin{position:absolute;left:-16px;top:-16px}
+.remark h3{margin:0 0 6px;font-size:var(--fs-sub);line-height:1.4;font-weight:700;color:var(--accent)}
+.remark p{margin:0;font-size:var(--fs-note);line-height:1.5;color:var(--text)}
+.remark.ng{border-color:var(--alert)}
+.remark.ng h3{color:var(--alert)}
+.pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r-pill);background:var(--accent);color:var(--on-accent);
+  font-size:var(--fs-sub);font-weight:700;font-style:normal;line-height:1}
+.ng>.pin,.pin.ng{background:var(--alert)}
+.hit{position:relative;outline:2px dashed var(--accent);outline-offset:1px}
+.hit.ng{outline-color:var(--alert)}
+.hit>.pin{position:absolute;right:-17px;top:-17px;width:28px;height:28px;font-size:var(--fs-note)}
+svg.leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+svg.leads line{stroke:var(--accent);stroke-width:2}
+svg.leads.ng line,svg.leads line.ng{stroke:var(--alert)}
+
+/* ===== 行き先の矢印 =====
+   箱の下から、Enter キーのような折れ線の矢印で「どこで扱うか」などの行き先を示す。札（ピル）より自然に読める。
+   箱を position:relative で包み、その中の最後に置く: <div class="goto"><i></i><span>第2章で扱う<small>補足</small></span></div> */
+.goto{position:absolute;left:22px;top:100%;display:flex;align-items:flex-end;gap:16px;font-size:var(--fs-body);font-weight:700;color:var(--accent)}
+.goto>i{position:relative;display:block;width:22px;height:30px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;margin-bottom:12px}
+.goto>i::after{content:"";position:absolute;right:-9px;bottom:-8px;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;border-left:9px solid currentColor}
+.goto span{position:relative}
+.goto small{position:absolute;left:0;top:100%;font-size:var(--fs-sub);font-weight:400;white-space:nowrap;color:var(--text-sub)}
+
+/* ===== 現在地の矢羽 =====
+   タイトルの右上（罫線の上。ロゴの枠があるテーマでは、その手前で止まる）に置き、いまの章や工程を強調色にする。飾りなので data-deco を付ける
+   （ページ割りの段階のページに置いても、中身に数えない）: <div class="stepnav" data-deco><i class="on">目的</i><i>ラフ</i>…</div>
+   本文の中で大きく振り返るときは、上の .chev.mini を使う */
+.slide>.stepnav{position:absolute;right:calc(var(--w) - var(--frame-x) - var(--title-w));top:calc(var(--title-y) - 1px);display:flex;gap:2px;z-index:2}
+.stepnav i{display:flex;align-items:center;justify-content:center;height:20px;padding:0 12px 0 14px;font-style:normal;font-size:8pt;
+  color:var(--text-sub);background:var(--gray-2);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%,7px 50%)}
+.stepnav i:first-child{padding-left:10px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%)}
+.stepnav i.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+
+/* ===== 悪い例／良い例の見出し =====
+   左右で比べるページの、列の上に置く見出し。中央にそろえ、下に細い線を引く。先頭の札（b）は、悪い例は .ng（赤）、良い例は .ok（強調色）。
+   <div class="lhd ng"><b>悪い例</b><span>見出し</span></div>。札を付けなければ、ただの列の見出し（下線つきの中央の見出し）に使える。
+   左右に並べる枠は .exs（2列。列の間は --gap-xl。幅の比は style="grid-template-columns:…" で変える）。
+   前提の行（.ctx）、締めの箱（.keybox）、結びの一行（.coda）は、.exs の中に置くと2列にまたがる */
+.exs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap-xl);row-gap:var(--gap-m);flex:none}
+.lhd{display:flex;align-items:baseline;justify-content:center;gap:var(--gap-s);padding-bottom:8px;border-bottom:var(--bw) solid var(--text);
+  font-size:var(--fs-h);font-weight:700;line-height:1.4;text-align:center}
+.lhd>b{color:var(--text-sub)}
+.lhd.ng>b{color:var(--alert)}
+.lhd.ok>b{color:var(--accent)}
+
+/* ===== 前提の行 =====
+   比べる例や図の前提（場面、ねらい など）を、左右の破線で挟んだ1行で示す。札（b）は灰色の太字。
+   <div class="ctx"><b>場面</b>取引先に…を提案する</div>。言葉だけで話題を区切るときは .sep */
+.ctx{flex:none;grid-column:1/-1;display:flex;align-items:center;gap:var(--gap-m);font-size:var(--fs-sub);line-height:1.5;color:var(--text)}
+.ctx::before,.ctx::after{content:"";flex:1;border-top:var(--bw) dashed var(--dim)}
+.ctx>b{color:var(--text-sub)}
+
+/* ===== 締めの箱 =====
+   ページの下で、上の比較や例から言いたいことを1文で締める。小さな灰色の前置き（small）と、太字の結論。結論の要所は b で強調色にする。
+   <div class="keybox"><small>前置き</small>結論の文の<b>強調する所</b>…</div>。主張にだけ使い、参考ページの締めには結びの一行（.coda）を使う */
+.keybox{flex:none;grid-column:1/-1;align-self:center;justify-self:center;padding:16px 48px;font-size:var(--fs-h);font-weight:700;line-height:1.4;text-align:center;
+  background:var(--card-bg);border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent)}
+.keybox b{color:var(--accent)}
+.keybox>small{display:block;margin-bottom:var(--gap-xs);font-size:var(--fs-body);font-weight:400;color:var(--text-sub)}
+.exs>.keybox{margin-top:var(--gap-l)}
+
+/* ===== 結びの一行 =====
+   参考ページの下に、目立たない一言を、左右の短い横線で挟んで置く。要所は b（黒の太字）。下に出典や参考の書籍を小さく添えてよい（small）。
+   <div class="coda"><p><span>一言の<b>要所</b></span></p><small>代表的な書籍：…</small></div>。主張を締めるときは締めの箱（.keybox） */
+.coda{flex:none;grid-column:1/-1;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.coda>p{margin:0;display:flex;align-items:center;gap:var(--gap-m);font-size:var(--fs-body);line-height:1.5;color:var(--text-sub)}
+.coda>p::before,.coda>p::after{content:"";width:60px;border-top:var(--bw) solid var(--line)}
+.coda>p b{color:var(--text)}
+.coda>small{font-size:var(--fs-code);line-height:1.5;color:var(--text-sub)}
+
+/* ===== 工程と範囲の帯 =====
+   上に工程の矢羽を並べ、下の行ごとに、それがどの工程にかかるかを横の帯で示す（ガントチャートのような図。使うもの、担当、期間など）。
+   1列目は行の名前（.gk。帯の行は .gk.it で細字の黒）。工程は style="--c:5"（既定 5）で、1つの工程を2列に分ける（帯を工程の途中で切れるように）。
+   工程 n は grid-column:2n/span 2。帯は始まりと終わりの線の番号で書く（工程 n の始まりは 2n、終わりは 2n+2。工程2〜4なら 4/10）。
+   工程の矢羽は .gs（最初は .first、最後は .last。番号は中の span）、工程の下のセルは .gc、灰色の帯（アウトプットなど）は .gb.mute、範囲の帯は .gb、区切りの見出しは .gh。
+   要素を行の順（左から右）に書くと、行は自動で決まる。1列目の幅は style="--lw:…"（既定 118px） */
+.gnt{display:grid;grid-template-columns:var(--lw,118px) repeat(var(--c,5),1fr 1fr);row-gap:var(--gap-s);flex:none}
+.gnt .gk{grid-column:1;display:flex;align-items:center;font-size:var(--fs-note);font-weight:700;color:var(--text-sub)}
+.gnt .gk.it{font-weight:400;color:var(--ink)}
+.gnt .gs{height:60px;margin-right:-14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 24px 0 34px;background:var(--accent);color:var(--on-accent);
+  font-size:var(--fs-h);font-weight:700;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,24px 50%)}
+.gnt .gs.first{margin-left:4px;padding-left:10px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}
+.gnt .gs.last{margin-right:4px}
+.gnt .gc{margin:0 4px;padding:10px 12px;background:var(--card-bg);border:var(--bw) solid var(--line);font-size:var(--fs-note);line-height:1.5}
+.gnt .gb{height:24px;margin:0 4px;display:flex;align-items:center;padding:0 8px;background:var(--accent-line);font-size:var(--fs-note);color:var(--ink);white-space:nowrap;overflow:hidden}
+.gnt .gb.mute{height:30px;justify-content:center;background:var(--gray-1);border:1px solid var(--gray-3);color:var(--text-sub)}
+.gnt .gb small{margin-left:6px;font-size:var(--fs-note)}
+.gnt .gh{grid-column:1/-1;height:56px;display:flex;align-items:flex-end;gap:6px;padding-bottom:4px;border-bottom:var(--bw) solid var(--line);font-size:var(--fs-body);font-weight:700;color:var(--ink)}
+.gnt .gh small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+
+/* ===== 論証の表、仮説と検証 =====
+   論証の表: 列を左から 打ち手の中身 → 前提の数字 → 結果 → 意味合い の順に並べる（.tbl をそのまま使う）。
+   比べる基準の行（現状維持など）は tr.base（灰色の面）。意味合いの列は .on と td.l にし、言い切る語を b にする */
+.tbl tr.base>*{background:var(--gray-1);color:var(--text-sub)}
+.tbl tr.base>th.rh{background:var(--gray-2)}
+
+/* ===== グラフの注目の足し方 =====
+   グラフを作った後から足す。差の札 .dtag（+14% など。.dtag.k は灰色）、
+   目標の線 .bars の中の i.goal（style="left:..px" は棒の左端からの長さ。中の b がラベル）、
+   一言の注記 .cmt（注目する棒の右に置く短い文） */
+.dtag{display:inline-block;flex:none;padding:2px 10px;font-size:var(--fs-note);font-weight:700;line-height:1.4;color:var(--on-accent);background:var(--accent);border-radius:var(--r-pill);white-space:nowrap}
+.dtag.k{background:var(--dim);color:var(--on-dark)}
+.bars.goalline{position:relative;padding-top:28px}
+.bars.goalline .bv,.bars.goalline .bn{position:relative;z-index:1}
+.bars .goal{position:absolute;top:28px;bottom:0;margin-left:calc(120px + var(--gap-s));border-left:var(--bw-main) dashed var(--gray-7)}
+.bars .goal b{position:absolute;left:0;top:-26px;transform:translateX(-50%);font-size:var(--fs-note);font-style:normal;font-weight:700;white-space:nowrap;color:var(--gray-7)}
+.cmt{flex:none;font-size:var(--fs-note);line-height:1.4;color:var(--accent);font-weight:700}
+
+/* ===== 個票 =====
+   対象ごとに同じ配置を繰り返すページ。上の帯 .sheet-h（名前 b、属性 span の並び）だけが専用で、下は .row、.col、.tbl、.card で組む */
+.sheet-h{display:flex;align-items:baseline;gap:var(--gap-l);flex:none;padding:10px 20px;background:var(--g)}
+.sheet-h>b{font-size:var(--fs-h);font-weight:700}
+.sheet-h>span{font-size:var(--fs-note);color:var(--text-sub)}
+.sheet-h>span b{color:var(--text);margin-left:6px}
+
+/* ===== 図形型の表（手順の表など） =====
+   罫線ではなく、マスを1つずつ四角で並べる表。<div class="gtbl" style="--cols:64px 140px 1fr"> の子に、見出し .h を列の数だけ、
+   続けて行ごとのマスを並べる。番号のマスは .no（見出しは「#」で一番左）、担当などの札は .tg（強調は .tg.on。.tag は別の部品と名前がぶつかるので使わない）、
+   中身のマスは .cell（中の small は補足）。マスは角丸にしない（core/見せ方.md の意7） */
+.gtbl{flex:none;display:grid;grid-template-columns:var(--cols,64px 1fr);grid-template-rows:auto;grid-auto-rows:1fr;gap:5px;font-size:var(--fs-sub)}
+.gtbl>*{display:flex;align-items:center;padding:6px var(--gap-s);min-height:46px;border-radius:0}
+.gtbl>.h{min-height:0;justify-content:center;background:var(--gray-7);color:var(--on-dark);font-weight:700}
+.gtbl>.no{justify-content:center;background:var(--g);font-weight:700}
+.gtbl>.tg{justify-content:center;background:var(--g);color:var(--text-sub)}
+.gtbl>.tg.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+.gtbl>.cell{flex-direction:column;align-items:flex-start;justify-content:center;background:var(--card-bg);border:var(--bw) solid var(--border);font-weight:700;line-height:1.35}
+.gtbl>.cell small{font-size:var(--fs-note);color:var(--text-sub);font-weight:400}
+
+/* ===== 目次（T4）=====
+   会議の議題や長いスライドの章立てを、番号つきの行で並べる。いまの章は .ti.on（強調色の面と枠）、済んだ章は .ti.done（灰色）。
+   <div class="toc"><div class="ti on"><b>2</b><span>章の名前<small>補足</small></span><em>20分</em></div>…</div>。右の列（em。ページか時間）は要らなければ外す。
+   章の流れや順序の意味を見せたいときは矢羽根（.chev）にする */
+.toc{flex:none;display:flex;flex-direction:column;gap:var(--gap-xs);width:100%}
+.toc .ti{display:grid;grid-template-columns:76px 1fr auto;align-items:center;column-gap:var(--gap-l);min-height:66px;padding:0 28px 0 0;border-bottom:var(--bw) solid var(--line)}
+.toc .ti>b{align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:var(--fs-num);font-weight:700;line-height:1;color:var(--accent)}
+.toc .ti>span{display:flex;align-items:baseline;gap:var(--gap-l);font-size:var(--fs-h);font-weight:700;line-height:1.35}
+.toc .ti>span small{font-size:var(--fs-sub);font-weight:400;color:var(--text-sub)}
+.toc .ti>em{font-style:normal;font-size:var(--fs-sub);color:var(--text-sub);white-space:nowrap}
+.toc .ti.done>b,.toc .ti.done>span,.toc .ti.done>span small,.toc .ti.done>em{color:var(--dim)}
+.toc .ti.on{background:var(--accent-soft);border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent)}
+.toc .ti.on>b{background:var(--accent);color:var(--on-accent)}
+.toc .ti.on>em{color:var(--accent);font-weight:700}
+
+/* ===== 時系列（S3）=====
+   日付のある節目を横の軸に並べ、上に日付、軸に点、下に名前と1行の説明を置く。下の行に期間の帯（.tlp）を引ける。
+   <div class="tline" style="--n:5"> の子を、日付 .tld を n 個、軸 .tlk（中に i）を n 個、中身 .tlx（b と small）を n 個、帯 .tlp の順に書く。
+   済んだ節目は .done、次の節目（強調する節目）は .on を、同じ節目の .tld、.tlk、.tlx に付ける。最後の軸は .tlk.end で右端を矢印にする。
+   今の位置は、軸の中に <b class="now" style="left:80%">今</b>（その軸の左端からの位置）。
+   1つの節目を2列に分けてある。帯は節目 a の中央から b の中央まで style="grid-column:2a/2b"（節目1〜3なら 2/6）。左から順に書くと同じ行に並ぶ */
+.tline{display:grid;grid-template-columns:repeat(var(--n,5),1fr 1fr);row-gap:var(--gap-s);flex:none;width:100%}
+.tline>*{grid-column:span 2;min-width:0}
+.tline .tld{text-align:center;font-size:var(--fs-h);font-weight:700;line-height:1.3}
+.tline .tlk{position:relative;height:30px}
+.tline .tlk::before{content:"";position:absolute;left:0;right:0;top:13px;border-top:4px solid var(--border)}
+.tline .tlk.end::after{content:"";position:absolute;right:-4px;top:7px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid var(--border)}
+.tline .tlk>i{position:absolute;left:50%;top:15px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--card-bg);border:3px solid var(--dim)}
+.tline .tlk>.now{position:absolute;top:15px;z-index:1;transform:translate(-50%,-50%);padding:1px 12px;background:var(--card-bg);border:var(--bw-main) solid var(--accent);border-radius:var(--r-pill);font-size:var(--fs-note);font-weight:700;line-height:1.4;color:var(--accent);white-space:nowrap}
+.tline .tlx{display:flex;flex-direction:column;align-items:center;gap:var(--gap-xs);padding:0 var(--gap-s);text-align:center}
+.tline .tlx b{font-size:var(--fs-body);line-height:1.35}
+.tline .tlx small{font-size:var(--fs-note);line-height:1.45;color:var(--text-sub)}
+.tline .tld.done,.tline .tlx.done b{color:var(--text-sub)}
+.tline .tlk.done>i{background:var(--dim)}
+.tline .tld.on,.tline .tlx.on b{color:var(--accent)}
+.tline .tlk.on>i{width:28px;height:28px;margin:-14px 0 0 -14px;background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.tline .tlp{grid-column:auto;display:flex;align-items:center;justify-content:center;height:30px;margin:var(--gap-s) 6px 0;background:var(--surface);font-size:var(--fs-note);font-weight:700;color:var(--text-sub);white-space:nowrap}
+.tline .tlp.on{background:var(--accent-soft);color:var(--accent)}
+
+/* ===== 推移（折れ線。Q5）=====
+   時間とともに量がどう変わったかを折れ線で示す。注目する系列だけ強調色にし、ほかは灰色（.ln、さらに控えめは .ln.k）。
+   <div class="lchart"> の中に svg を置き、変化点の注記（.callout）を left、top で重ねる。出来事の時点は縦の破線（line.ev）で示す。
+   svg の中は、補助線 .gd、軸 .ax、目標の線 line.goal、系列 polyline.ln、点 circle.dt（注目は .dt.o）、
+   文字 text（系列の名前は線の右端に置く。注目は text.o、軸の名前は text.at、目標のラベルは text.goal） */
+.lchart{position:relative;flex:none;align-self:center}
+.lchart>svg{display:block;overflow:visible}
+.lchart .gd{stroke:var(--border);stroke-width:1}
+.lchart .ax{stroke:var(--text-sub);stroke-width:2}
+.lchart line.goal{stroke:var(--text-sub);stroke-width:2;stroke-dasharray:8 6}
+.lchart line.ev{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4}
+.lchart .ln{fill:none;stroke:var(--dim);stroke-width:3;stroke-linejoin:round}
+.lchart .ln.k{stroke:var(--border)}
+.lchart .ln.o{stroke:var(--accent);stroke-width:5}
+.lchart .dt{fill:var(--dim)}
+.lchart .dt.o{fill:var(--accent);stroke:var(--page-bg);stroke-width:2}
+.lchart text{font-size:var(--fs-note);fill:var(--text-sub)}
+.lchart text.o{font-size:var(--fs-body);font-weight:700;fill:var(--accent)}
+.lchart text.at,.lchart text.goal{font-weight:700}
+.lchart>.callout{position:absolute}
+
+/* ===== 要因の分解（ツリー。R3）=====
+   左の根から右へ、枝と葉に分ける。つなぎの線は、親の右から出て、子を縦の線でまとめる括弧の形（枠線で描く）。
+   <div class="ltree"><div class="ltn">根</div><div class="ltk"><div class="lti"><div class="ltn">枝</div><div class="ltk"><div class="lti"><div class="ltn">葉</div></div>…</div></div>…</div></div>。
+   .ltk が子の並び、.lti が子の1つ（左の線を受け持つ）、.ltn が箱（中の small は補足）。強調する枝は .lti.on（強調色の枠。根からの線も強調色）、
+   課題の葉は .lti.ng（赤）。箱の幅は根が --w0、枝が --w1（.ltree に style で書く）で、葉は残りの幅に広がる。3段まで */
+.ltree{--lt-l:24px;display:flex;align-items:center;flex:none;width:100%}
+.ltn{flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:50px;padding:8px 18px;background:var(--card-bg);border:var(--bw) solid var(--line);font-size:var(--fs-sub);line-height:1.4}
+.ltn small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+.ltree>.ltn{width:var(--w0,190px);min-height:96px;align-items:center;text-align:center;background:var(--surface);border-color:var(--border);font-size:var(--fs-h);font-weight:700}
+.ltree>.ltk>.lti>.ltn{width:var(--w1,260px);font-size:var(--fs-body);font-weight:700}
+.ltk{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;padding-left:var(--lt-l)}
+.ltk::before,.lti::before{content:"";position:absolute;left:0;top:50%;width:var(--lt-l);margin-top:-1px;border-top:var(--bw-main) solid var(--dim)}
+.lti{position:relative;display:flex;align-items:center;padding:5px 0 5px var(--lt-l)}
+.lti::after{content:"";position:absolute;left:0;top:0;bottom:0;margin-left:-1px;border-left:var(--bw-main) solid var(--dim)}
+.lti:first-of-type::after{top:50%}   /* of-type: 子の並びに演算記号（i.ltop）を置いても数えないように */
+.lti:last-of-type::after{bottom:50%}
+.lti>.ltn:only-child{flex:1;min-width:0}
+.lti.on>.ltn{border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent);color:var(--accent)}
+.lti.on::before{border-top-color:var(--accent)}
+.lti.ng>.ltn{background:var(--alert-soft);border:var(--bw-main) solid var(--alert);color:var(--alert);font-weight:700}
+
+/* ===== 大きな数字（Q1）=====
+   1〜3個の数字を大きく並べ、上に何の数字か（.kl）、下に比べた差（.kd）を1行で添える。主役の数字は .kpi.on（強調色の枠と数字）。
+   <div class="kpis"><div class="kpi on"><span class="kl">名前</span><b class="kv">3,200<small>人</small></b><span class="kd o">前年比 +18%</span></div>…</div>。
+   差の色は意味で選ぶ: よい変化は .kd.o（強調色）、悪い変化は .kd.ng（赤）、どちらでもなければ付けない（灰色） */
+.kpis{display:flex;gap:var(--gap-l);flex:none;width:100%}
+.kpi{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--gap-s);padding:28px 20px 30px;background:var(--card-bg);border:var(--bw) solid var(--line);box-shadow:var(--sh);text-align:center}
+.kpi.on{border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent)}
+.kpi .kl{font-size:var(--fs-h);font-weight:700;line-height:1.35}
+.kpi .kv{font-size:calc(var(--fs-big) * 1.5);font-weight:700;line-height:1.1;white-space:nowrap}
+.kpi .kv small{margin-left:6px;font-size:var(--fs-h)}
+.kpi.on .kv{color:var(--accent)}
+.kpi .kd{min-width:60%;padding-top:var(--gap-s);border-top:var(--bw) solid var(--line);font-size:var(--fs-body);font-weight:700;color:var(--text-sub);white-space:nowrap}
+.kpi .kd.o{color:var(--accent)}
+.kpi .kd.ng{color:var(--alert)}
+
+/* ===== スイムレーン（S6）=====
+   担当ごとの横の行（レーン）に手順の箱を流れの順に置き、矢印でつなぐ。読み手の担当の行は .sln.on（強調色の面と見出し）。
+   <div class="swim" style="--c:5"> の中に、レーン .sln（中の .slb が担当の名前）、矢印の svg、手順 .sst（style="--r:行;--k:列"。1始まり）の順に置く。
+   大きさは変数で決める: 見出しの列の幅 --lw（150px）、1列の幅 --cw（200px）、レーンの高さ --lh（110px）、箱の幅と最小の高さ --stw（170px）、--sth（60px）。
+   列は5まで（6列で本文の幅を超える）。箱の文は8字×2行まで（長いと箱が中心を保って上下に伸び、3行でレーンからはみ出す）。
+   箱の中央は x = lw + (k - 0.5) × cw、y = (r - 0.5) × lh。矢印の座標はこの式で決める（既定なら x = 150 + (k - 0.5) × 200、y = (r - 0.5) × 110）。
+   矢印は path.swl（灰色）、強調は path.swl.o。矢じりの marker の色は style="fill:var(--dim)" のように変数で書き、id はスライドの中で重ならない名前にする */
+.swim{--lw:150px;--cw:200px;--lh:110px;--stw:170px;--sth:60px;position:relative;flex:none;align-self:center;display:flex;flex-direction:column;width:calc(var(--lw) + var(--c,5) * var(--cw));border-top:var(--bw) solid var(--line)}
+.sln{display:flex;height:var(--lh);border-bottom:var(--bw) solid var(--line)}
+.slb{flex:none;width:var(--lw);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 var(--gap-s);background:var(--surface);font-size:var(--fs-body);font-weight:700;line-height:1.35;color:var(--text-sub)}
+.sln.on{background:var(--accent-soft)}
+.sln.on>.slb{background:var(--accent);color:var(--on-accent)}
+.swim>svg{position:absolute;left:0;top:0;overflow:visible}
+.swl{fill:none;stroke:var(--dim);stroke-width:2}
+.swl.o{stroke:var(--accent);stroke-width:3}
+.sst{position:absolute;left:calc(var(--lw) + (var(--k) - .5) * var(--cw));top:calc((var(--r) - .5) * var(--lh));transform:translate(-50%,-50%);width:var(--stw);min-height:var(--sth);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:2px var(--gap-s);background:var(--card-bg);border:var(--bw) solid var(--line);box-shadow:var(--sh);font-size:var(--fs-sub);font-weight:700;line-height:1.35}
+.sst.on{border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent)}
+
+/* ===== 中心と周辺（L7）=====
+   1つの対象（中心）の周りに、関わる要素（周辺）を4〜6個置き、中心から線でつなぐ。中心は強調色の面と枠。
+   <div class="hub" style="width:1000px;height:420px"> の中に、線の svg（同じ大きさ）、中心 .hbc、周辺 .hbn の順に置く。
+   箱の位置は中心の座標で書く: style="--x:150px;--y:70px"。箱の大きさは幅 --nw と最小の高さ --nh（中心は --cw、--ch。.hub に書けば全部に効く）。
+   文が長いと箱は中心を保ったまま上下に伸びる。周辺の名前は9字、補足は12字×1行まで（それより長いと隣の箱に当たる）。
+   線は箱の中心どうしを line.hbl で結ぶ（箱の下に隠れる）。周辺どうしをつなぐ、線に言葉を添えるなら関係図（.relmap）にする */
+.hub{--nw:220px;--nh:76px;--cw:280px;--ch:110px;position:relative;flex:none;align-self:center}
+.hub>svg{position:absolute;left:0;top:0;overflow:visible}
+.hbl{stroke:var(--border);stroke-width:3}
+.hbn,.hbc{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:var(--gap-xs) var(--gap-s);line-height:1.35}
+.hbn{width:var(--nw);min-height:var(--nh);background:var(--card-bg);border:var(--bw) solid var(--line);border-radius:var(--r-s);box-shadow:var(--sh);font-size:var(--fs-body);font-weight:700}
+.hbn small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+.hbc{width:var(--cw);min-height:var(--ch);background:var(--accent-soft);border:var(--bw-main) solid var(--accent);border-radius:var(--r-m);box-shadow:var(--sh-accent);font-size:var(--fs-h);font-weight:700;color:var(--accent)}
+.hbc small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+
+/* ===== 線の上の位置（スペクトラム。M3）=====
+   1本の軸の上に、現在地（灰色）と目標（強調色）を置き、あいだを矢印で示す。軸の両端に何から何への軸かを書き、途中に目盛りの言葉を2〜3個置く。
+   <div class="spec"><div class="spt"><i class="spa" style="left:30%;width:45%"></i></div>
+     <div class="spm" style="left:30%"><b>現在地</b><small>説明</small></div><div class="spm on" style="left:75%">…</div>
+     <span class="spk" style="left:50%">目盛り</span>…<span class="spe">左端</span><span class="spe r">右端</span></div>。
+   位置は軸の左端からの割合。矢印 .spa は現在地から目標まで（left が現在地、width が差。矢じりは目標の点の手前で止まる）。左向きなら .spa.l（left が目標）。印の札は幅 --mw（200px）で中心に置く */
+.spectrum{--mw:200px;position:relative;flex:none;align-self:center;width:100%;height:310px}
+.spt{position:absolute;left:0;right:0;top:170px;height:14px;background:var(--gray-3);border-radius:var(--r-pill)}
+.spa{position:absolute;top:0;height:14px;background:var(--accent-line)}
+.spa::after{content:"";position:absolute;right:14px;top:-9px;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:22px solid var(--accent)}
+.spa.l::after{right:auto;left:14px;border-left:0;border-right:22px solid var(--accent)}
+.spm{position:absolute;top:30px;width:var(--mw);margin-left:calc(var(--mw) / -2);height:154px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.spm>b{padding:6px 18px;background:var(--card-bg);border:var(--bw-main) solid var(--dim);border-radius:var(--r-s);font-size:var(--fs-body);line-height:1.35;color:var(--text-sub);white-space:nowrap}
+.spm>small{margin-top:4px;font-size:var(--fs-note);line-height:1.4;color:var(--text-sub)}
+.spm::before{content:"";flex:1;width:0;margin-top:6px;border-left:var(--bw-main) solid var(--dim)}
+.spm>b,.spm>small{order:-1}
+.spm::after{content:"";flex:none;width:26px;height:26px;margin-bottom:-6px;border-radius:50%;background:var(--dim);border:4px solid var(--page-bg)}
+.spm.on>b{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.spm.on>small{color:var(--accent);font-weight:700}
+.spm.on::before{border-left-color:var(--accent)}
+.spm.on::after{background:var(--accent)}
+.spk{position:absolute;top:202px;width:160px;margin-left:-80px;text-align:center;font-size:var(--fs-note);line-height:1.4;color:var(--text-sub)}
+.spk::before{content:"";position:absolute;left:50%;top:-18px;height:10px;border-left:var(--bw-main) solid var(--gray-5)}
+.spe{position:absolute;left:0;top:244px;font-size:var(--fs-h);font-weight:700;line-height:1.35}
+.spe.r{left:auto;right:0}
+
+/* ===== 振り分け（S5）=====
+   1つの入力を、基準（札）で2〜3の行き先に分ける。分かれる線の上に値の言葉（em）を添える。推す行き先は .rti.on（線と箱が強調色）。
+   <div class="route"><div class="rin">入力<small>補足</small></div><div class="rcr"><span>基準</span></div>
+     <div class="rto"><div class="rti"><em>値</em><div class="rbx">行き先<small>補足</small></div></div>…</div></div>。
+   幅は 入力 --riw（220px）、基準の線 --rcw（170px）、分かれる線 --rbw（230px）で、行き先の箱が残りに広がる */
+.route{--riw:220px;--rcw:170px;--rbw:230px;display:flex;align-items:center;flex:none;width:100%}
+.rin{flex:none;width:var(--riw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:120px;padding:var(--gap-s);background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--r-s);text-align:center;font-size:var(--fs-h);font-weight:700;line-height:1.35}
+.rin small,.rbx small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+.rcr{flex:none;width:var(--rcw);position:relative;display:flex;justify-content:center;align-items:center;height:40px}
+.rcr::before{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-1px;border-top:var(--bw-main) solid var(--dim)}
+.rcr>span{position:relative;padding:3px 14px;background:var(--card-bg);border:var(--bw-main) solid var(--dim);border-radius:var(--r-pill);font-size:var(--fs-note);font-weight:700;line-height:1.4;color:var(--text);white-space:nowrap}
+.rto{flex:1;min-width:0;display:flex;flex-direction:column}
+.rti{position:relative;display:flex;align-items:center;padding:8px 0 8px var(--rbw)}
+.rti::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--rbw) - 14px);margin-top:-1px;border-top:var(--bw-main) solid var(--dim)}
+.rti::after{content:"";position:absolute;left:0;top:0;bottom:0;margin-left:-1px;border-left:var(--bw-main) solid var(--dim)}
+.rti:first-child::after{top:50%}
+.rti:last-child::after{bottom:50%}
+.rti>em{position:absolute;left:24px;bottom:50%;width:calc(var(--rbw) - 48px);padding-bottom:4px;text-align:center;font-style:normal;font-size:var(--fs-note);font-weight:700;line-height:1.35;color:var(--text-sub)}
+.rbx{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:6px var(--gap-m);background:var(--card-bg);border:var(--bw) solid var(--line);box-shadow:var(--sh);font-size:var(--fs-body);font-weight:700;line-height:1.35}
+.rbx::before{content:"";position:absolute;left:-16px;top:50%;margin-top:-9px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid var(--dim)}
+.rti.on::before{border-top-color:var(--accent)}
+.rti.on>em{color:var(--accent)}
+.rti.on>.rbx{border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent);color:var(--accent)}
+.rti.on>.rbx::before{border-left-color:var(--accent)}
+
+/* ===== 条件で分かれる結果（R5）=====
+   「条件 → 結果」を2〜3行に並べ、推す分岐を強調色、問題のある結果を赤で示す。上の見出しの行（.cdh）は要らなければ外す。
+   <div class="cond"><div class="cdh"><span>条件の見出し</span><span>結果の見出し</span></div>
+     <div class="cdr on"><div class="cdc">条件<b class="cdb">推奨</b></div><i class="arw ar-r o"></i><div class="cdx">結果<small>補足</small></div></div>…</div>。
+   推す行は .cdr.on（矢印も .o）、問題のある結果は .cdr.ng（結果の箱が赤）。条件が4つ以上ならフローチャート（.fcw）か表にする */
+.cond{display:flex;flex-direction:column;gap:var(--gap-m);flex:none;width:100%}
+.cdh,.cdr{display:grid;grid-template-columns:var(--cdw,380px) 90px 1fr;align-items:center}
+.cdh>span{font-size:var(--fs-sub);font-weight:700;color:var(--text-sub);padding:0 var(--gap-m)}
+.cdh>span:last-child{grid-column:3}
+.cdr>.arw{justify-self:center}
+.cdc{position:relative;display:flex;align-items:center;min-height:80px;padding:6px var(--gap-m);background:var(--surface);border-radius:var(--r-s);font-size:var(--fs-body);font-weight:700;line-height:1.4}
+.cdb{position:absolute;right:-12px;top:-12px;padding:1px 10px;background:var(--accent);border-radius:var(--r-pill);font-size:var(--fs-note);line-height:1.4;color:var(--on-accent);white-space:nowrap}
+.cdx{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:80px;padding:6px var(--gap-l);background:var(--card-bg);border:var(--bw) solid var(--line);box-shadow:var(--sh);font-size:var(--fs-body);font-weight:700;line-height:1.4}
+.cdx small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+.cdr.on>.cdc{background:var(--accent-soft);color:var(--accent)}
+.cdr.on>.cdx{border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent);color:var(--accent)}
+.cdr.ng>.cdx{background:var(--alert-soft);border:var(--bw-main) solid var(--alert);box-shadow:none;color:var(--alert)}
+
+/* ===== 関係図（M4）=====
+   関係者（主体）を4〜6個置き、つながりを線と言葉で示す。中心の主体は .rnd.on（強調色の面と枠）、中心につながる線は .rll.o。
+   <div class="rel" style="width:1060px;height:420px"> の中に、線の svg（同じ大きさ）、主体 .rnd（style="--x;--y" に箱の中心）、線の言葉 .rlb（left、top）の順に置く。
+   線は箱の辺から辺へ引く（向きがあれば marker の矢じり。矢じりの色は style="fill:var(--dim)" のように変数で書き、id はスライドの中で重ならない名前にする）。
+   箱の大きさは --nw、--nh（.relmap に書けば全部に効く）。線の言葉は幅 --lw（140px）で、left を線の中点 − 70px にする。
+   線が交差するなら置き方を変える。周辺どうしのつながりがなく、言葉も要らないなら中心と周辺（.hub）にする */
+.relmap{--nw:200px;--nh:72px;--lw:140px;position:relative;flex:none;align-self:center}
+.relmap>svg{position:absolute;left:0;top:0;overflow:visible}
+.rll{fill:none;stroke:var(--dim);stroke-width:2}
+.rll.o{stroke:var(--accent);stroke-width:3}
+.rnd{position:absolute;left:calc(var(--x) - var(--nw) / 2);top:calc(var(--y) - var(--nh) / 2);width:var(--nw);height:var(--nh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;background:var(--card-bg);border:var(--bw) solid var(--line);border-radius:var(--r-s);box-shadow:var(--sh);font-size:var(--fs-body);font-weight:700;line-height:1.35}
+.rnd small{font-size:var(--fs-note);font-weight:400;color:var(--text-sub)}
+.rnd.on{background:var(--accent-soft);border:var(--bw-main) solid var(--accent);box-shadow:var(--sh-accent);color:var(--accent);font-size:var(--fs-h)}
+.rlb{position:absolute;width:var(--lw);text-align:center;font-size:var(--fs-note);font-weight:700;line-height:1.35;color:var(--text-sub)}
+.rlb>span{padding:1px 6px;background:var(--card-bg)}
+.rlb.o{color:var(--accent)}
+
+/* ===== データから描く図（library/charts.js）=====
+   <div class="chart" data-chart="<型>" style="width:..px;height:..px"><script type="application/json">{データ}</script></div>。
+   座標は charts.js が計算し、色と文字の大きさはここで決める。強調は .on（強調色）、合計は濃い青、目標は強調の薄い面。
+   データの JSON を読めないときは、箱に data-chart-error が付き、赤い枠で知らせる */
+.chart{position:relative;flex:none;align-self:center}
+.chart>svg{display:block;overflow:visible}
+.chart[data-chart-error]{outline:2px dashed var(--alert)}
+.chart text{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-hd{font-size:var(--fs-note);font-weight:700;fill:var(--text)}   /* 見出しは黒い文字と黒い下線（core/見せ方.md の図8 の .oh.line と同じ） */
+.chart .c-hdl{stroke:var(--gray-8);stroke-width:2}
+.chart .c-rl{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-rlt{font-weight:700;fill:var(--accent-ink)}
+.chart .c-rlu,.chart .c-tick{font-size:var(--fs-code)}
+.chart .c-gd{stroke:var(--border);stroke-width:1}
+.chart .c-ax{stroke:var(--text-sub);stroke-width:1.5}
+.chart .c-con{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-bar{fill:var(--dim)}
+.chart .c-bar.on{fill:var(--accent)}
+.chart .c-bar.neg{fill:var(--gray-3);stroke:var(--gray-5);stroke-width:1}
+.chart .c-bar.on.neg{fill:var(--alert);stroke:none}   /* 強調した減少は課題の赤（意1） */
+.chart .c-tot{fill:var(--accent-ink)}
+.chart .c-tgt{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.chart .c-in{fill:var(--on-accent);font-weight:700}
+.chart .c-in.k{fill:var(--on-dark)}   /* 灰色や --accent-ink の濃い面の上 */
+.chart .c-in.dk{fill:var(--text)}
+.chart .c-tgin{fill:var(--accent-ink);font-weight:700}
+.chart .c-val{font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-tl{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-gap{stroke:var(--accent);stroke-width:3}
+.chart .c-gap.ng{stroke:var(--alert)}
+.chart .c-dif{font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-dif.ng{fill:var(--alert)}
+/* 面積図（mekko）: 区分は灰色の濃淡（c-m1 明るい 〜 c-m5 濃い）、強調する区分は強調色。処置の濃さは c-mk（strong 濃い青、mid 薄い青、none 白） */
+.chart .c-m{stroke:var(--page-bg);stroke-width:2}
+.chart .c-m.c-m1{fill:var(--gray-2)} .chart .c-m.c-m2{fill:var(--gray-3)} .chart .c-m.c-m3{fill:var(--gray-4)} .chart .c-m.c-m4{fill:var(--gray-5)} .chart .c-m.c-m5{fill:var(--gray-6)} .chart .c-m.c-m6{fill:var(--gray-7)}
+.chart .c-m.on{fill:var(--accent)}
+.chart .c-m.pr{fill:var(--accent-2)}
+.chart .c-mk{stroke:var(--accent-ink);stroke-width:1}
+.chart .c-mk.strong{fill:var(--accent-ink)} .chart .c-mk.mid{fill:var(--accent-line)} .chart .c-mk.none{fill:var(--card-bg)}
+.chart .c-sn{font-weight:700;fill:var(--text)} .chart .c-sn.on{fill:var(--accent)}
+.chart .c-cn{font-weight:700;fill:var(--text)}
+.chart .c-ghost{fill:none;stroke:var(--text-sub);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .c-brace{fill:none;stroke:var(--text-sub);stroke-width:1.2}
+/* 散布図（scatter）: 点は灰色、強調は強調色。軌跡は線、目安の線は強調色。線分は始まり●と終わり◆ */
+.chart .c-dot{fill:var(--gray-7)} .chart .c-dot.on{fill:var(--accent)}
+.chart .c-path{fill:none;stroke:var(--dim);stroke-width:2.5;stroke-linejoin:round} .chart .c-path.on{stroke:var(--accent);stroke-width:3.5}
+.chart .c-curve{fill:none;stroke:var(--accent);stroke-width:3}
+.chart .c-curvet{font-size:var(--fs-code);font-weight:700;fill:var(--accent)}
+.chart .c-seg{stroke:var(--gray-7);stroke-width:2} .chart .c-seg.on{stroke:var(--accent)}
+.chart .c-axl{font-size:var(--fs-code);font-weight:700;fill:var(--text)}
+.chart .c-yr{font-size:var(--fs-code)} .chart .c-yr.on{fill:var(--accent);font-weight:700}
+.chart .c-pl{font-size:var(--fs-code);font-weight:700;fill:var(--text)} .chart .c-pl.on{fill:var(--accent)}
+.chart .c-note{fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round} .chart .c-note.on{fill:var(--accent);font-weight:700}
+.chart .c-tag{fill:var(--card-bg);stroke:var(--accent);stroke-width:1.5}
+.chart .c-tagt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+/* 積み上げ面（area）: 区分は灰色の濃淡、強調する区分は強調色。予測の側（.fc）は薄く。境目は縦の破線 */
+.chart .c-ar{stroke:var(--page-bg);stroke-width:1} .chart .c-ar.c-m1{fill:var(--gray-2)} .chart .c-ar.c-m2{fill:var(--gray-3)} .chart .c-ar.c-m3{fill:var(--gray-4)} .chart .c-ar.c-m4{fill:var(--gray-5)} .chart .c-ar.c-m5{fill:var(--gray-6)} .chart .c-ar.on{fill:var(--accent)}
+.chart .c-ar.fc{opacity:.5}
+.chart .c-ln{fill:none;stroke:var(--dim);stroke-width:3;stroke-linejoin:round} .chart .c-ln.on{stroke:var(--accent);stroke-width:4} .chart .c-ln.fc{stroke-dasharray:7 5}
+.chart .c-cut{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 5}
+.chart .c-cl{font-weight:700;fill:var(--text)}
+/* 並べた小さなグラフ（multiples）: 項目の矢羽、行の名前の楕円、減り幅の矢印と札（赤）、吹き出し（注目の黄色）、右の大きな矢印 */
+.chart .c-chev{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-chevt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-ov{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-ovt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-drop{stroke:var(--alert);stroke-width:1.5} .chart .c-droph{fill:var(--alert)}
+.chart .c-badge{fill:var(--alert)} .chart .c-badget{font-size:var(--fs-code);font-weight:700;fill:var(--on-accent)}
+.chart .c-bb{fill:var(--highlight);stroke:var(--marker-line);stroke-width:1} .chart .c-bb.tail{stroke:none}
+.chart .c-bbt{font-size:var(--fs-code);fill:var(--text)}
+.chart .c-bigarr{fill:var(--accent-line)}
+.chart .c-act{font-size:var(--fs-code);fill:var(--text)}
+/* 棒、割合、折れ線: 棒は c-bar（強調は .on）。割合の区分は面積図と同じ c-m の灰の濃淡。折れ線は灰、強調する系列だけ強調色で太く */
+.chart .c-un{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-nm{font-size:var(--fs-note);fill:var(--text)} .chart .c-nm.on{font-weight:700;fill:var(--accent)}
+.chart .c-sgm,.chart .c-pie{stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-li{fill:none;stroke:var(--gray-5);stroke-width:2;stroke-linejoin:round} .chart .c-li.on{stroke:var(--accent);stroke-width:3}
+.chart .c-lp.on{fill:var(--accent);stroke:var(--page-bg);stroke-width:1.5}
+
+/* ツリーと演算記号、右に表（R3 の拡張）
+   分かれ目の演算記号: 子の並び .ltk の中に <i class="ltop">×</i> を置くと、子をつなぐ縦の線の真ん中に丸で出る（分かれ目ごとに1つ）。
+   右に表: .ltree に .rows を付けると、葉の行の高さが --lt-rh にそろう。葉の .lti の中に、箱 .ltn の後ろへ表の列 .ltc を並べる（行の境目は破線）。
+   行をまたいでまとめる列は、.ltree の右に .lt-side（grid。列の幅は style の grid-template-columns）を置き、中の .ltm に grid-row:span N を書く。
+   見出しは .lt-head（左に空き --lt-hl、列は .lt-side と同じ幅）。.optree で全体を包む */
+.ltop{position:absolute;left:var(--lt-l);top:50%;transform:translate(-50%,-50%);z-index:1;width:22px;height:22px;border-radius:50%;background:var(--card-bg);border:var(--bw-main) solid var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;font-size:var(--fs-note);line-height:1;display:flex;align-items:center;justify-content:center}
+.optree{display:flex;flex-direction:column;flex:none;width:100%}
+.optree .lt-main{display:flex;align-items:stretch}
+.optree .lt-main>.ltree{flex:1;min-width:0;width:auto}
+.ltree.rows .lti{padding-top:0;padding-bottom:0}   /* 行の高さを葉の行だけで決め、右の列（.lt-side）とそろえる */
+.ltree.rows .lti:not(:has(.ltk)){height:var(--lt-rh,72px)}
+.ltree.rows .ltn{padding:6px 10px}
+.ltree.rows .lti:not(:has(.ltk))>.ltn{flex:none;width:var(--w2,120px);align-self:stretch;margin:4px 0;align-items:center;text-align:center;font-weight:700}
+.ltc{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:4px 14px;font-size:var(--fs-note);line-height:1.45;border-bottom:var(--bw) dashed var(--gray-5)}
+.lti:first-of-type>.ltc{border-top:var(--bw) dashed var(--gray-5)}
+.ltc.on{color:var(--accent);font-weight:700}
+.lt-side{display:grid;grid-auto-rows:var(--lt-rh,72px);column-gap:var(--gap-s);padding-left:var(--gap-s);align-self:flex-end}
+.ltm{display:flex;flex-direction:column;justify-content:center;padding:6px 10px;margin:4px 0;border:var(--bw) solid var(--gray-6);background:var(--card-bg);font-size:var(--fs-note);line-height:1.45}
+.ltm b{font-size:var(--fs-sub)}
+.lt-head{display:flex;align-items:flex-end;padding-left:var(--lt-hl,0);margin-bottom:var(--gap-xs)}
+.lt-head>span{flex:none;text-align:center;font-size:var(--fs-sub);font-weight:700;padding-bottom:6px;border-bottom:var(--bw-main) solid var(--gray-8);margin-left:var(--gap-s)}
+.lt-head>span.fill{flex:1}
+
+/* 段を縦軸にしたスケジュール（schedule）: 段は下向きの矢羽（強調の薄い面）、段の境目は破線。活動は矢印か矢羽の帯。未定は破線、強調は強調色 */
+.chart .c-yh{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1} .chart .c-yht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-qh{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1} .chart .c-qht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-vl{stroke:var(--gray-4);stroke-width:1} .chart .c-frame{fill:none;stroke:var(--gray-6);stroke-width:1.2}
+.chart .c-vd{stroke:var(--gray-5);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-step{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2} .chart .c-stept{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-sep{stroke:var(--gray-6);stroke-width:1.2;stroke-dasharray:6 4}
+.chart .c-act2{stroke:var(--gray-7);stroke-width:1.5} .chart .c-act2.dash{stroke-dasharray:5 4} .chart .c-act2.on{stroke:var(--accent);stroke-width:2.5}
+.chart .c-acth{fill:var(--gray-7)} .chart .c-acth.on{fill:var(--accent)}
+.chart .c-actt{font-size:var(--fs-code);fill:var(--text)} .chart .c-actt.on{fill:var(--accent);font-weight:700}
+.chart .c-pent{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2} .chart .c-pent.dash{fill:var(--card-bg);stroke:var(--accent);stroke-dasharray:5 3} .chart .c-pent.on{fill:var(--accent);stroke:var(--accent)}
+.chart .c-pentt{font-size:var(--fs-code);fill:var(--text)} .chart .c-pentt.on{fill:var(--on-accent);font-weight:700}

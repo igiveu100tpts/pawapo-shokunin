@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>コンサル・フォーマル・グリーン 部品</title>
+<link rel="stylesheet" href="/_assets/deck.css">
+<style data-parts="コンサル・フォーマル・グリーン" data-kit="2">
+/* ラフと図の当たり、アイコン、データの図の写し（scripts/embed_parts.py が書く。テーマ「コンサル・フォーマル・グリーン」）。手で直さない。旧部品（library/parts.css）は入れていない。見た目はテーマのスタイル（.sh、.m-*、.tb）と、スライド全体や個別のページの style 要素で書く */
+/* ---- ラフと図の当たり（library/sketches.css） ---- */
+/* 構図のラフ（.area）と図の当たり（.sk）。どのデザインテーマでも使う汎用のライブラリ。色や大きさはテーマの変数で書く。
+   画面が自動で読み込む。足すときは、ここに sk- で始まるクラスで書く（1本のスライドの中だけで使うものは、その HTML の ＜style> に書く） */
+/* 領域: ＜div class="area">背景＜/div>。主役は .area.main。並べるときは .row / .col、自由な位置は .area.abs と style */
+.area{border:2px dashed #C9C2B8;border-radius:10px;background:#FAF8F5;color:#8A847C;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;text-align:center;padding:14px;font-size:22px;min-height:60px}
+.area.main{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.area.abs{position:absolute}
+/* 図の当たり（ラフのステップで、箱の中に図の形だけを描く。中身は入れない）。主役の箱の中では強調色の薄い色になる。
+   ここにあるのは出発点。ないものはスライドの ＜style> に sk- で始まるクラスで描き、灰色の面と点線の見た目にそろえる */
+.sk{width:100%}
+/* 図の当たりを置いた箱: 図を清書のときと同じ大きさで箱いっぱいに描き、仮の単語（.lbl）と部品のメモ（.note）は図に重ねて左上に置く */
+.area:has(> .sk){display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;justify-items:start;align-items:start;
+  text-align:left;padding:12px 16px}
+.area:has(> .sk) > .sk{grid-row:1/-1;grid-column:1;justify-self:stretch;align-self:stretch;min-height:0}
+.area:has(> .sk) > .lbl{grid-row:1;grid-column:1;z-index:1;font-size:18px;line-height:1.4;padding:2px 8px;border-radius:6px;
+  background:rgba(255,255,255,.82)}
+.area:has(> .sk) > .note{grid-row:2;grid-column:1;z-index:1;margin-top:4px}
+/* 矢羽: ＜div class="sk sk-chevs" style="--max:7">＜div class="sk-chev">＜b>ラベル＜/b>＜i>＜/i>＜i>＜/i>…＜/div>…＜/div>
+   ＜i> 1つが1段。--max に一番多い段の数を書くと、段の幅がそろい、行の長さで段の数の違いが見える */
+.sk-chevs{display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4px}
+.sk-chev{display:flex;align-items:center;gap:6px}
+.sk-chev b{flex:0 0 88px;font-size:18px;font-weight:400;text-align:left}
+.sk-chev i{flex:0 0 auto;width:calc((100% - 94px) / var(--max,6) - 6px);height:64px;background:#E3DDD4;
+  clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,18% 50%)}
+.sk-chev i:first-of-type{clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.area.main .sk-chev i{background:var(--accent-line)}
+/* 図解の小さな当たり: よく使う図解8種の形だけを小さく描く。
+   ラフの箱（.area）に ＜div class="sk sk-cmp">…＜/div> のように置くか、図解の一覧や選択肢のカードに小さく置く。中の i が1つの面で、灰色。
+   i.on は強調色、i.sf は薄い強調色（主役の箱 .area.main の中でもそのまま）。大きさは親に合わせて伸びる（高さは親か style で決める）
+   比較 .sk-cmp（3列2段の表。i を6つ）、順序 .sk-seq（矢羽。i を並べる）、推移 .sk-line（svg の polyline。軸は枠の左と下）、
+   因果 .sk-cause（i、矢印の u、i）、構成 .sk-tree（上に i、下の div に i を並べる）、位置づけ .sk-quad（2×2。i を4つ）、
+   関係 .sk-venn（重なる楕円。i を2つ）、量の大小 .sk-bars（横棒。i に style="width:…%"） */
+.sk-cmp i,.sk-seq i,.sk-cause i,.sk-tree i,.sk-quad i,.sk-venn i,.sk-bars i{display:block;background:var(--border);font-style:normal}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.on{background:var(--accent)}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.sf{background:var(--accent-line)}
+.sk-cmp{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.sk-seq{display:flex;align-items:center;gap:3px}
+.sk-seq i{flex:1;height:46%;clip-path:polygon(0 0,78% 0,100% 50%,78% 100%,0 100%,22% 50%)}
+.sk-line{display:block;border-left:2px solid var(--border);border-bottom:2px solid var(--border)}
+.sk-line polyline{fill:none;stroke:var(--accent);stroke-width:3.5;vector-effect:non-scaling-stroke}
+.sk-cause{display:flex;align-items:center}
+.sk-cause i{flex:1;height:52%;border-radius:4px}
+.sk-cause u{position:relative;width:30px;border-top:2.5px solid var(--dim)}
+.sk-cause u::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--dim)}
+.sk-tree{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sk-tree>i{width:32%;height:30%}
+.sk-tree>div{display:flex;gap:6px;width:100%;flex:1}
+.sk-tree>div i{flex:1;height:72%}
+.sk-quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1/1;width:auto;max-width:100%;justify-self:center;margin:0 auto}
+.sk-venn{position:relative}
+.sk-venn i{position:absolute;top:6%;width:50%;height:88%;border-radius:50%;opacity:.75}
+.sk-venn i:first-child{left:14%}
+.sk-venn i:last-child{right:14%}
+.sk-bars{display:flex;flex-direction:column;justify-content:space-around;border-left:2px solid var(--border)}
+.sk-bars i{height:15%}
+/* ---- アイコンとデータの図（library/kit.css） ---- */
+/* スライドに埋め込む見た目。アイコンと、データから描く図（library/charts.js）。
+   scripts/embed_parts.py が、ラフと図の当たり（sketches.css）と一緒に、スライドの ＜style data-parts data-kit> に写す。
+   図形、線、表の見た目は assets/deck.css の「スタイル」にある。 */
+/* ===== アイコン（Fluent UI System Icons） =====
+   ＜svg class="ic" data-icon="person">＜/svg> と書き、scripts/embed_icons.py で中身を埋め込む。
+   大きさは Fluent の枠（余白込み）で指定する。色は color で変える */
+.ic{width:48px;height:48px;flex:none;fill:currentColor;color:var(--dim);display:block}
+.ic.s{width:32px;height:32px}
+.ic.l{width:72px;height:72px}
+.ic.xl{width:110px;height:110px}
+.ic.o{color:var(--accent)}
+.ic.r{color:var(--alert)}
+.ic.k{color:var(--ink)}
+.ic.w{color:var(--on-accent)}
+
+/* ===== データから描く図（library/charts.js）=====
+   ＜div class="chart" data-chart="＜型>" style="width:..px;height:..px">＜script type="application/json">{データ}＜/script>＜/div>。
+   座標は charts.js が計算し、色と文字の大きさはここで決める。強調は .on（強調色）、合計は濃い青、目標は強調の薄い面。
+   データの JSON を読めないときは、箱に data-chart-error が付き、赤い枠で知らせる */
+.chart{position:relative;flex:none;align-self:center}
+.chart>svg{display:block;overflow:visible}
+.chart[data-chart-error]{outline:2px dashed var(--alert)}
+.chart text{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-hd{font-size:var(--fs-note);font-weight:700;fill:var(--text)}   /* 見出しは黒い文字と黒い下線 */
+.chart .c-hdl{stroke:var(--gray-8);stroke-width:2}
+.chart .c-rl{fill:var(--gray-7)}
+.chart .c-rlt{font-weight:700;fill:var(--on-dark)}
+.chart .c-rlu,.chart .c-tick{font-size:var(--fs-code)}
+.chart .c-rlu{fill:var(--on-dark)}
+.chart .c-gd{stroke:var(--border);stroke-width:1}
+.chart .c-ax{stroke:var(--text-sub);stroke-width:1.5}
+.chart .c-con{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-bar{fill:var(--chart-base,var(--dim))}
+.chart .c-bar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-bar.neg{fill:var(--gray-3);stroke:var(--gray-5);stroke-width:1}
+.chart .c-bar.on.neg{fill:var(--alert);stroke:none}   /* 強調した減少は課題の赤（意1） */
+.chart .c-tot{fill:var(--gray-7)}
+.chart .c-tgt{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.chart .c-in{fill:var(--on-accent);font-weight:700}
+.chart .c-in.k{fill:var(--on-dark)}   /* 灰色や --accent-ink の濃い面の上 */
+.chart .c-in.dk{fill:var(--text)}
+.chart .c-tgin{fill:var(--accent-ink);font-weight:700}
+.chart .c-val{font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-tl{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-gap{stroke:var(--accent);stroke-width:3}
+.chart .c-gap.ng{stroke:var(--alert)}
+.chart .c-dif{font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-dif.ng{fill:var(--alert)}
+/* 面積図（mekko）: 区分は灰色の濃淡（c-m1 明るい 〜 c-m5 濃い）、強調する区分は強調色。処置の濃さは c-mk（strong 濃い青、mid 薄い青、none 白） */
+.chart .c-m{stroke:var(--page-bg);stroke-width:2}
+.chart .c-m.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-m.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-m.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-m.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-m.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-m.c-m6{fill:var(--chart-6,var(--gray-7))}
+.chart .c-m.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-m.pr{fill:var(--accent-2)}
+.chart .c-mk{stroke:var(--accent-ink);stroke-width:1}
+.chart .c-mk.strong{fill:var(--accent-ink)} .chart .c-mk.mid{fill:var(--accent-line)} .chart .c-mk.none{fill:var(--card-bg)}
+.chart .c-sn{font-weight:700;fill:var(--text)} .chart .c-sn.on{fill:var(--accent)}
+.chart .c-cn{font-weight:700;fill:var(--text)}
+.chart .c-ghost{fill:none;stroke:var(--text-sub);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .c-brace{fill:none;stroke:var(--text-sub);stroke-width:1.2}
+/* 散布図（scatter）: 点は灰色、強調は強調色。軌跡は線、目安の線は強調色。線分は始まり●と終わり◆ */
+.chart .c-dot{fill:var(--chart-base,var(--gray-7))} .chart .c-dot.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-path{fill:none;stroke:var(--dim);stroke-width:2.5;stroke-linejoin:round} .chart .c-path.on{stroke:var(--accent);stroke-width:3.5}
+.chart .c-curve{fill:none;stroke:var(--accent);stroke-width:3}
+.chart .c-curvet{font-size:var(--fs-code);font-weight:700;fill:var(--accent)}
+.chart .c-seg{stroke:var(--gray-7);stroke-width:2} .chart .c-seg.on{stroke:var(--accent)}
+.chart .c-axl{font-size:var(--fs-code);font-weight:700;fill:var(--text)}
+.chart .c-yr{font-size:var(--fs-code)} .chart .c-yr.on{fill:var(--accent);font-weight:700}
+.chart .c-pl{font-size:var(--fs-code);font-weight:700;fill:var(--text)} .chart .c-pl.on{fill:var(--accent)}
+.chart .c-note{fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round} .chart .c-note.on{fill:var(--accent);font-weight:700}
+.chart .c-tag{fill:var(--card-bg);stroke:var(--accent);stroke-width:1.5}
+.chart .c-tagt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+/* 積み上げ面（area）: 区分は灰色の濃淡、強調する区分は強調色。予測の側（.fc）は薄く。境目は縦の破線 */
+.chart .c-ar{stroke:var(--page-bg);stroke-width:1} .chart .c-ar.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-ar.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-ar.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-ar.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-ar.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-ar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-ar.fc{opacity:.5}
+.chart .c-ln{fill:none;stroke:var(--chart-base,var(--dim));stroke-width:3;stroke-linejoin:round} .chart .c-ln.on{stroke:var(--chart-focus,var(--accent));stroke-width:4} .chart .c-ln.fc{stroke-dasharray:7 5} .chart .c-ln.on[class]{stroke:var(--chart-focus,var(--accent))}
+.chart .c-cut{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 5}
+.chart text.c-cl{font-weight:700;fill:var(--text);stroke:none}
+/* 並べた小さなグラフ（multiples）: 項目の矢羽、行の名前の楕円、減り幅の矢印と札（赤）、吹き出し（注目の黄色）、右の大きな矢印 */
+.chart .c-chev{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-chevt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-ov{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-ovt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-drop{stroke:var(--alert);stroke-width:1.5} .chart .c-droph{fill:var(--alert)}
+.chart .c-badge{fill:var(--alert)} .chart .c-badget{font-size:var(--fs-code);font-weight:700;fill:var(--on-accent)}
+.chart .c-bb{fill:var(--highlight);stroke:var(--marker-line);stroke-width:1} .chart .c-bb.tail{stroke:none}
+.chart .c-bbt{font-size:var(--fs-code);fill:var(--text)}
+.chart .c-bigarr{fill:var(--accent-line)}
+.chart .c-act{font-size:var(--fs-code);fill:var(--text)}
+/* 段を縦軸にしたスケジュール（schedule）: 段は下向きの矢羽（強調の薄い面）、段の境目は破線。活動は矢印か矢羽の帯。未定は破線、強調は強調色 */
+.chart .c-yh{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1} .chart .c-yht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-qh{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1} .chart .c-qht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-vl{stroke:var(--gray-4);stroke-width:1} .chart .c-frame{fill:none;stroke:var(--gray-6);stroke-width:1.2}
+.chart .c-vd{stroke:var(--gray-5);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-step{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2} .chart .c-stept{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-sep{stroke:var(--gray-6);stroke-width:1.2;stroke-dasharray:6 4}
+.chart .c-act2{stroke:var(--gray-7);stroke-width:1.5} .chart .c-act2.dash{stroke-dasharray:5 4} .chart .c-act2.on{stroke:var(--accent);stroke-width:2.5}
+.chart .c-acth{fill:var(--gray-7)} .chart .c-acth.on{fill:var(--accent)}
+.chart .c-actt{font-size:var(--fs-code);fill:var(--text)} .chart .c-actt.on{fill:var(--accent);font-weight:700}
+.chart .c-pent{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2} .chart .c-pent.dash{fill:var(--card-bg);stroke:var(--accent);stroke-dasharray:5 3} .chart .c-pent.on{fill:var(--accent);stroke:var(--accent)}
+.chart .c-pentt{font-size:var(--fs-code);fill:var(--text)} .chart .c-pentt.on{fill:var(--on-accent);font-weight:700}
+
+/* 系列の色。既定は、灰の濃淡と、強調する1つだけ強調色。変数で変えられる。
+   --chart-1 〜 --chart-6: 区分の色（割合、面積図、積み上げ面。1 が明るい、6 が濃い）
+   --chart-s1 〜 --chart-s6: 折れ線の系列ごとの色（書かなければ、どの系列も --chart-base）
+   --chart-base: 棒、点、折れ線の色。--chart-focus: 強調する1つの色
+   変える場所: テーマの tokens.css の :root（スライド内の全グラフ）、スライドの ＜style>、グラフの箱の style（そのグラフだけ）。
+   値は #RRGGBB か rgb() で書く（color-mix() などは、PPTX の書き出しが読めない）。
+   決まった組み合わせ: ＜div class="chart" data-palette="accent"> は、テーマの --chart-accent-1 〜 6（強調色の濃淡）を当てる。
+   data-palette="gray" は、テーマが色を決めていても、灰の濃淡に戻す */
+.chart[data-palette="accent"]{--chart-1:var(--chart-accent-1,var(--gray-2));--chart-2:var(--chart-accent-2,var(--gray-3));--chart-3:var(--chart-accent-3,var(--gray-4));--chart-4:var(--chart-accent-4,var(--gray-5));--chart-5:var(--chart-accent-5,var(--gray-6));--chart-6:var(--chart-accent-6,var(--gray-7));--chart-s1:var(--chart-accent-6,var(--gray-7));--chart-s2:var(--chart-accent-5,var(--gray-6));--chart-s3:var(--chart-accent-4,var(--gray-5));--chart-s4:var(--chart-accent-3,var(--gray-4));--chart-s5:var(--chart-accent-2,var(--gray-3));--chart-s6:var(--chart-accent-1,var(--gray-2));--chart-base:var(--chart-accent-4,var(--dim))}
+.chart[data-palette="gray"]{--chart-1:var(--gray-2);--chart-2:var(--gray-3);--chart-3:var(--gray-4);--chart-4:var(--gray-5);--chart-5:var(--gray-6);--chart-6:var(--gray-7);--chart-s1:var(--gray-5);--chart-s2:var(--gray-5);--chart-s3:var(--gray-5);--chart-s4:var(--gray-5);--chart-s5:var(--gray-5);--chart-s6:var(--gray-5);--chart-base:var(--dim);--chart-focus:var(--accent)}
+/* 棒、割合、折れ線: 棒は c-bar（強調は .on）。割合の区分は面積図と同じ c-m の灰の濃淡。折れ線は灰、強調する系列だけ強調色で太く */
+.chart .c-un{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-nm{font-size:var(--fs-note);fill:var(--text)} .chart .c-nm.on{font-weight:700;fill:var(--accent)}
+.chart .c-sgm,.chart .c-pie{stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-li{fill:none;stroke:var(--chart-base,var(--gray-5));stroke-width:2;stroke-linejoin:round}
+.chart .c-li.c-s1,.chart .c-ln.c-s1{stroke:var(--chart-s1,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s2,.chart .c-ln.c-s2{stroke:var(--chart-s2,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s3,.chart .c-ln.c-s3{stroke:var(--chart-s3,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s4,.chart .c-ln.c-s4{stroke:var(--chart-s4,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s5,.chart .c-ln.c-s5{stroke:var(--chart-s5,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s6,.chart .c-ln.c-s6{stroke:var(--chart-s6,var(--chart-base,var(--gray-5)))}
+.chart .c-li.on{stroke:var(--chart-focus,var(--accent));stroke-width:3}
+/* 棒と折れ線を1つに（combo）: 棒は c-cb1〜3、折れ線は c-cl。変数で変えられる */
+.chart .c-cb1{fill:var(--chart-c1,var(--gray-4))} .chart .c-cb2{fill:var(--chart-c2,var(--accent))} .chart .c-cb3{fill:var(--chart-c3,var(--accent-line))}
+.chart .c-cl{fill:none;stroke:var(--chart-cl,var(--gray-7));stroke-width:2;stroke-linejoin:round}
+.chart .c-clp{fill:var(--chart-cl,var(--gray-7));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp{fill:var(--chart-base,var(--gray-5));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp.on{fill:var(--chart-focus,var(--accent));stroke:var(--page-bg);stroke-width:1.5}
+/* 実績と予測の境目（split）: 予測の側の棒を薄く、線を破線にする */
+.chart .c-bar.fc,.chart .c-cb1.fc,.chart .c-cb2.fc,.chart .c-cb3.fc{fill-opacity:.55} .chart .c-li.fc,.chart polyline.c-cl.fc{stroke-dasharray:7 5}
+</style>
+<style>
+/* スライド全体で使う見た目。1ページだけで使う見た目は、そのページの <section> の中に <style> を置き、ページの id で絞って書く（#cover .x{…}） */
+</style>
+</head>
+<body>
+
+<div class="open-hint" style="margin:16px;padding:12px 16px;border:2px solid #262626;border-radius:8px;background:#F5F5F5;font:16px/1.6 sans-serif">
+  このファイルは確認用のサーバーから開く: <code>python3 &lt;pawapo-shokunin スキル&gt;/scripts/open_viewer.py このファイル</code> を動かす。
+</div>
+
+
+<section class="deck-info">
+  <h1 class="deck-name">コンサル・フォーマル・グリーン 部品</h1>
+  <dl>
+    <dt>伝え方</dt><dd>基本</dd>
+    <dt>テーマ</dt><dd>コンサル・フォーマル・グリーン</dd>
+    <dt>目的</dt><dd>このテーマ固有の形の見本（ページの枠、要点の強調、順序、行の比較、枝分かれ、表、文章、並列、集約、グラフ、囲みと区切り）。写して使う</dd>
+    <dt>読み手・場面</dt><dd></dd>
+    <dt>ストーリーライン</dt><dd></dd>
+    <dt>制約</dt><dd></dd>
+    <dt>プロジェクト</dt><dd></dd>
+    <dt>手本</dt><dd></dd>
+  </dl>
+  <div class="notes">
+    <h2>スライドの決まり</h2>
+    <ul><li>どのページも、タイトルの上に「部品｜分類」の現在地、タイトルに部品の名前と使い方を2行で書く</li><li>題材は架空。数値も架空</li></ul>
+    <h2>未定</h2>
+    <h2>経緯と資料</h2>
+  </div>
+</section>
+
+<main class="deck">
+<section class="slide cover" id="cover" data-stage="作り込み" data-chapter="表紙">
+<div class="ct"><div class="to">コンサル・フォーマル・グリーン</div><div class="m">部品</div><hr><div class="s">このテーマ固有の形の見本<br>写して使う</div></div>
+</section>
+<section class="slide nolead" id="waku" data-stage="作り込み" data-chapter="ページの枠">
+<style>#waku .w{display:flex;flex-direction:column;align-items:center;gap:var(--gap-s);width:100%;height:100%;justify-content:center}#waku table.tb{--tb-fs:var(--fs-sub)}#waku table.tb tbody tr{height:74px}#waku table.tb tbody th{width:150px}#waku table.tb td:nth-child(2){width:170px}#waku code{font-family:var(--font-mono);font-size:var(--fs-sub);color:var(--accent-ink)}</style>
+<div class="crumb">部品<i>｜</i>ページの枠</div>
+<h2 class="title">ページの枠: タイトルの上に現在地、下に罫線、<br>図の上に見出し、ページの下に注記と出典を置く</h2>
+<div class="body"><div class="w"><div class="figcap">ページの枠を作る5つの部位</div><table class="tb"><thead><tr><th>部位</th><th>置き場所</th><th>書き方</th><th>例</th></tr></thead><tbody><tr><th>現在地</th><td>タイトルの上</td><td class="l"><code>div.crumb</code>。「章｜節」、章のないページは節だけ</td><td class="l">1．現状と課題｜受発注の業務フロー</td></tr><tr><th>主張のタイトル</th><td>上端から2行まで</td><td class="l"><code>h2.title</code>。言い切りの文。2行は切れ目に <code>&lt;br&gt;</code></td><td class="l">〜のため、〜を導入し、〜を削減する</td></tr><tr><th>罫線</th><td>タイトルの下</td><td class="l">テーマの飾り。書かない（PPTX はテンプレートの線）</td><td class="l">―</td></tr><tr><th>図の見出し</th><td>図や表の上の中央</td><td class="l"><code>div.figcap</code>。何の図か、単位</td><td class="l">受発注5工程の現状と改善後（件）</td></tr><tr><th>注記と出典</th><td>ページの下</td><td class="l"><code>div.src</code>。注記の後に出典。10pt</td><td class="l">注：数値は当社試算<br>出典：〇〇調査（2026年）</td></tr></tbody></table></div></div>
+<div class="src">注：このページの下の2行が、注記と出典の置き方の例<br>出典：〇〇（資料名を記入）</div>
+<aside class="aim">ページの枠の5つの部位と書き方が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>どのページも同じ枠にする。現在地と注記の位置はページをまたいで動かさない</li><li>タイトルは主張の文。1行で済むときも、上端からそろえる</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="key" data-stage="作り込み" data-chapter="強調">
+<style>#key .g{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;width:100%;height:100%;align-content:center}#key .p{display:flex;flex-direction:column;align-items:center;gap:var(--gap-s);position:relative}#key table.tb{--tb-fs:var(--fs-body)}#key table.tb tbody tr{height:72px}#key table.tb td{text-align:center}#key .ev{font-size:var(--fs-h);font-weight:700}#key .tg{align-self:flex-end}#key .cols{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:36px repeat(3,72px) 30px;gap:6px;width:100%;position:relative}#key .cols .hd{display:flex;align-items:center;justify-content:center;background:var(--gray-6);color:#fff;font-size:var(--fs-sub);font-weight:700}#key .cols .c{display:flex;align-items:center;justify-content:center;font-size:var(--fs-sub)}#key .cols .key-frame{grid-column:2;grid-row:1/5;margin:-4px}#key .cols .key-tag{grid-column:2;grid-row:5}</style>
+<div class="crumb">部品<i>｜</i>要点の強調</div>
+<h2 class="title">要点の赤い枠と札: 見てほしい行、列、箱を赤い枠で囲み、<br>何を見るかを短い札で添える。1ページに1〜2か所まで</h2>
+<div class="body"><div class="g"><div class="p"><div class="figcap">行を囲む（表の推奨の行）</div><table class="tb"><thead><tr><th>候補</th><th>適合率（%）</th><th>初期費用（百万円）</th><th>回収期間</th><th>評価</th></tr></thead><tbody><tr class=t-pick><th>A社</th><td class="n">42</td><td class="n">18</td><td>1.6年</td><td class="ev">◎</td></tr><tr><th>B社</th><td class="n">35</td><td class="n">24</td><td>2.4年</td><td class="ev">○</td></tr><tr><th>C社</th><td class="n">51</td><td class="n">12</td><td>3.1年</td><td class="ev">△</td></tr></tbody></table><div class="key-tag tg">回収期間が最短</div></div><div class="p"><div class="figcap">列を囲む（共通の原因）</div><div class="cols"><div class="hd" style="grid-column:1;grid-row:1">課題</div><div class="hd" style="grid-column:2;grid-row:1">原因</div><div class="hd" style="grid-column:3;grid-row:1">施策</div><div class="sh m-base c" style="grid-column:1;grid-row:2">誤入力</div><div class="sh m-base c" style="grid-column:2;grid-row:2">手作業での転記</div><div class="sh m-main c" style="grid-column:3;grid-row:2">直接入力</div><div class="sh m-base c" style="grid-column:1;grid-row:3">確認待ち</div><div class="sh m-base c" style="grid-column:2;grid-row:3">倉庫内の在庫管理</div><div class="sh m-main c" style="grid-column:3;grid-row:3">自動引当</div><div class="sh m-base c" style="grid-column:1;grid-row:4">請求漏れ</div><div class="sh m-base c" style="grid-column:2;grid-row:4">個別のデータ管理</div><div class="sh m-main c" style="grid-column:3;grid-row:4">自動作成</div><div class="key-tag">共通の原因：情報分断</div><div class="key-frame" data-check="off"></div></div></div></div></div>
+
+<aside class="aim">要点の囲み方が、表の行と、図の列の2通りで分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>表の行は tr.t-pick（赤い枠と薄い緑の面）。札は表の外の右下に置く</li><li>図の列は、格子に div.key-frame を重ね、札は枠の下の段に置く</li><li>赤は課題と要点だけに使う</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="junjo" data-stage="作り込み" data-chapter="順序">
+<style>#junjo .g{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;grid-template-rows:auto 52px 230px 48px;gap:8px 4px;width:100%;height:100%;align-content:center}#junjo .figcap{grid-column:1/-1}#junjo .hd{grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gray-6);color:#fff;font-size:var(--fs-body);font-weight:700;line-height:1.2}#junjo .hd small{font-size:var(--fs-sub);font-weight:400}#junjo .hd.a{background:var(--accent)}#junjo .x{grid-row:3;padding:14px 12px;font-size:var(--fs-body);line-height:1.6}#junjo .o{grid-row:4;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sub);font-weight:700}#junjo .ar{grid-row:2/5;display:flex;align-items:center;justify-content:center}</style>
+<div class="crumb">部品<i>｜</i>順序</div>
+<h2 class="title">順序: 段階を列にし、列のあいだを太い灰の矢印でつなぐ。<br>各列は見出し、作業の箇条、成果物を同じ順で積む</h2>
+<div class="body"><div class="g"><div class="figcap">業務改革の進め方（全8週間）</div><div class="hd" style="grid-column:1">現状把握<small>2週間</small></div><div class="sh m-base x" style="grid-column:1"><ul class="bl"><li>業務の流れと量を聞き取る</li><li>システムとデータの持ち方を調べる</li><li>手戻りの件数を数える</li></ul></div><div class="sh st-gray o" style="grid-column:1">成果物：業務フロー図</div><div class="ar" style="grid-column:2"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="hd" style="grid-column:3">課題定義<small>2週間</small></div><div class="sh m-base x" style="grid-column:3"><ul class="bl"><li>手戻りの原因を工程ごとに整理する</li><li>影響の大きさで優先度を付ける</li><li>経営層と課題を合意する</li></ul></div><div class="sh st-gray o" style="grid-column:3">成果物：課題一覧</div><div class="ar" style="grid-column:4"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="hd" style="grid-column:5">施策立案<small>3週間</small></div><div class="sh m-base x" style="grid-column:5"><ul class="bl"><li>施策案を3つ作る</li><li>費用と効果を試算する</li><li>現場負荷を評価する</li></ul></div><div class="sh st-gray o" style="grid-column:5">成果物：施策の比較表</div><div class="ar" style="grid-column:6"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="hd a" style="grid-column:7">実行計画<small>1週間</small></div><div class="sh m-base x" style="grid-column:7"><ul class="bl"><li>スケジュールと体制を組む</li><li>承認事項を整理する</li><li>経営会議に諮る</li></ul></div><div class="sh m-rec o" style="grid-column:7">成果物：実行計画書</div></div></div>
+
+<aside class="aim">段階の順序と、段階ごとの作業と成果物が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>列は3〜5。最後の段階（いちばん見せたい所）だけ見出しを緑にする</li><li>矢印は列のあいだの細い列に置き、見出しから成果物までの高さの中央に1つ</li><li>成果物の行は薄い面で、列の下にそろえる</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="gyo" data-stage="作り込み" data-chapter="行の比較">
+<style>#gyo .g{display:grid;grid-template-columns:96px 1fr 120px 180px 26px 1fr 110px;grid-template-rows:auto 32px repeat(3,96px);gap:7px 6px;width:100%;height:100%;align-content:center}#gyo .figcap{grid-column:1/-1}#gyo .hd{grid-row:2;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sub);font-weight:700;color:#fff;background:var(--gray-6)}#gyo .hd.i{background:var(--alert)}#gyo .hd.a{background:var(--accent)}#gyo .st{grid-column:1;display:flex;align-items:center;justify-content:center;background:var(--gray-7);color:#fff;font-size:var(--fs-body);font-weight:700}#gyo .c{display:flex;align-items:center;padding:0 12px;font-size:var(--fs-sub);line-height:1.4}#gyo .c.af{border:1px solid var(--accent-line);background:var(--accent-faint)}#gyo .is,#gyo .ef{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}#gyo .is{background:var(--gray-2)}#gyo .ef{background:var(--accent-soft)}#gyo .is span,#gyo .ef span{font-size:var(--fs-sub);color:var(--text-sub)}#gyo .is b,#gyo .ef b{font-size:var(--fs-body)}#gyo .is b{color:var(--alert)}#gyo .ef b{color:var(--accent)}#gyo .ar{display:flex;align-items:center;justify-content:center}</style>
+<div class="crumb">部品<i>｜</i>行の比較</div>
+<h2 class="title">行の比較: 行に対象、列に観点を置き、現状から改善後へ<br>太い矢印で移す。課題の列だけ見出しを赤にする</h2>
+<div class="body"><div class="g"><div class="figcap">工程ごとの現状、課題、原因と改善後</div><div class="hd" style="grid-column:1">工程</div><div class="hd" style="grid-column:2">現状</div><div class="hd i" style="grid-column:3">課題</div><div class="hd" style="grid-column:4">原因</div><div class="hd a" style="grid-column:6">改善後</div><div class="hd a" style="grid-column:7">効果</div><div class="st" style="grid-row:3">受注</div><div class="sh m-base c" style="grid-column:2;grid-row:3">FAX・メールの注文を手入力</div><div class="is" style="grid-column:3;grid-row:3"><span>誤入力</span><b>月40件</b></div><div class="sh m-base c" style="grid-column:4;grid-row:3">手作業での転記</div><div class="ar" style="grid-column:5;grid-row:3"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="c af" style="grid-column:6;grid-row:3">注文サイトに顧客が直接入力</div><div class="ef" style="grid-column:7;grid-row:3"><span>誤入力</span><b>月5件以下</b></div><div class="st" style="grid-row:4">在庫確認</div><div class="sh m-base c" style="grid-column:2;grid-row:4">倉庫へ電話で在庫を確認</div><div class="is" style="grid-column:3;grid-row:4"><span>確認待ち</span><b>平均2時間</b></div><div class="sh m-base c" style="grid-column:4;grid-row:4">倉庫内の在庫管理</div><div class="ar" style="grid-column:5;grid-row:4"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="c af" style="grid-column:6;grid-row:4">受注と同時に在庫を自動引当</div><div class="ef" style="grid-column:7;grid-row:4"><span>確認待ち</span><b>解消</b></div><div class="st" style="grid-row:5">請求</div><div class="sh m-base c" style="grid-column:2;grid-row:5">出荷実績から請求書を手動作成</div><div class="is" style="grid-column:3;grid-row:5"><span>請求漏れ</span><b>月3件</b></div><div class="sh m-base c" style="grid-column:4;grid-row:5">出荷と請求の個別管理</div><div class="ar" style="grid-column:5;grid-row:5"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="c af" style="grid-column:6;grid-row:5">出荷実績から請求書を自動作成</div><div class="ef" style="grid-column:7;grid-row:5"><span>請求漏れ</span><b>解消</b></div></div></div>
+
+<aside class="aim">対象ごとに、現状、課題、原因、改善後、効果を横に読める</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>列の見出しは、現状と原因を灰、課題を赤、改善後と効果を緑にする</li><li>課題と効果は「指標名と数値」の2段にそろえ、数値を太字にする</li><li>行の見出しは濃い灰の塗り。行は3〜6</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="eda" data-stage="作り込み" data-chapter="枝分かれ">
+<style>#eda .g{display:grid;grid-template-columns:150px 34px 96px 150px 26px 1fr 26px 1fr;grid-template-rows:auto 30px repeat(3,118px);gap:8px 6px;width:100%;height:100%;align-content:center}#eda .figcap{grid-column:1/-1}#eda .hd{grid-row:2;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sub);font-weight:700;color:#fff;background:var(--gray-6)}#eda .hd.i{background:var(--alert)}#eda .hd.a{background:var(--accent)}#eda .root,#eda .pr,#eda .tx{display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-body);line-height:1.45}#eda .root,#eda .pr{font-weight:700}#eda .tx{padding:0 14px}#eda .is{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gray-2);line-height:1.25}#eda .is span{font-size:var(--fs-sub);color:var(--text-sub)}#eda .is b{font-size:var(--fs-h);color:var(--alert)}#eda .br{grid-column:2;grid-row:3/6;align-self:center}#eda .br path{fill:none;stroke:var(--ln-c);stroke-width:var(--ln-w)}#eda .br polygon{fill:var(--ln-c)}#eda .ar{display:flex;align-items:center;justify-content:center}</style>
+<div class="crumb">部品<i>｜</i>枝分かれ</div>
+<h2 class="title">枝分かれ: 全体の問題から要因へ細い線で枝を分け、<br>要因から原因、施策へは太い矢印でつなぐ</h2>
+<div class="body"><div class="g"><div class="figcap">粗利率の低下の要因、原因と施策</div><div class="hd" style="grid-column:1/3">全体の問題</div><div class="hd" style="grid-column:3">要因</div><div class="hd i" style="grid-column:4">指標</div><div class="hd" style="grid-column:6">原因</div><div class="hd a" style="grid-column:8">施策</div><div class="sh st-dark root" style="grid-column:1;grid-row:3/6">粗利率が<br>3年で<br>4pt低下</div><svg class="br" viewBox="0 0 34 370" width="34" height="370" aria-hidden="true"><path d="M0 185H13M13 59V311M13 59H24M13 185H24M13 311H24"/><polygon points="23,53 34,59 23,65"/><polygon points="23,179 34,185 23,191"/><polygon points="23,305 34,311 23,317"/></svg><div class="sh st-dark pr" style="grid-column:3;grid-row:3">価格</div><div class="is" style="grid-column:4;grid-row:3"><span>値引き率</span><b>平均8%</b></div><div class="ar" style="grid-column:5;grid-row:3"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="sh m-base tx" style="grid-column:6;grid-row:3">営業の裁量で値引きを決める</div><div class="ar" style="grid-column:7;grid-row:3"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="sh m-main tx" style="grid-column:8;grid-row:3">値引きの承認基準の設定</div><div class="sh st-dark pr" style="grid-column:3;grid-row:4">原価</div><div class="is" style="grid-column:4;grid-row:4"><span>材料費率（前年比）</span><b>+3pt</b></div><div class="ar" style="grid-column:5;grid-row:4"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="sh m-base tx" style="grid-column:6;grid-row:4">調達先が2社に偏る</div><div class="ar" style="grid-column:7;grid-row:4"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="sh m-main tx" style="grid-column:8;grid-row:4">調達先の追加と相見積</div><div class="sh st-dark pr" style="grid-column:3;grid-row:5">構成</div><div class="is" style="grid-column:4;grid-row:5"><span>低粗利品の比率</span><b>42%</b></div><div class="ar" style="grid-column:5;grid-row:5"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="sh m-base tx" style="grid-column:6;grid-row:5">売りやすい定番品に営業が集中する</div><div class="ar" style="grid-column:7;grid-row:5"><svg class="blk-ar" viewBox="0 0 36 40" aria-hidden="true"><polygon points="0,11 18,11 18,0 36,20 18,40 18,29 0,29"/></svg></div><div class="sh m-main tx" style="grid-column:8;grid-row:5">高粗利品の販売目標の設定</div></div></div>
+
+<aside class="aim">全体の問題が、どの要因と原因から来て、どの施策で打つかが分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>枝は細い線と小さな矢じり（--ln-c）。要因から右は太い灰の矢印</li><li>要因は濃い灰、指標は薄い灰の面に赤い数値、原因は白地の枠、施策は緑の塗り</li><li>枝の数は2〜5。高さは枝の数で決める</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="hyo" data-stage="作り込み" data-chapter="表">
+<style>#hyo .w{display:flex;flex-direction:column;align-items:center;gap:var(--gap-s);width:100%;height:100%;justify-content:center}#hyo table.tb{--tb-fs:var(--fs-body)}#hyo table.tb tbody tr{height:84px}#hyo table.tb tbody th{font-weight:400}#hyo table.tb tbody th b{font-size:var(--fs-body)}#hyo table.tb tbody th span{font-size:var(--fs-sub);color:var(--text-sub)}#hyo .ev{font-size:var(--fs-h);font-weight:700}#hyo tr.t-pick .ev{color:var(--accent)}#hyo td.l{width:340px;font-size:var(--fs-sub);line-height:1.5}#hyo .lg{align-self:flex-end;margin:0;font-size:var(--fs-code);color:var(--text-sub)}</style>
+<div class="crumb">部品<i>｜</i>密な比較表</div>
+<h2 class="title">密な比較表: 見出しは緑の塗り、罫線は横だけ。<br>推奨の行を赤い枠で囲み、評価の理由を箇条で添える</h2>
+<div class="body"><div class="w"><div class="figcap">受発注パッケージ4製品の比較（金額の単位：万円）</div><table class="tb"><thead><tr><th>製品</th><th>機能<br>適合</th><th>操作性</th><th>初期<br>費用</th><th>年間<br>運用費</th><th>導入<br>期間</th><th>評価の要点</th></tr></thead><tbody><tr class="t-pick"><th><b>A社</b><br><span>クラウド型</span></th><td class="ev">◎</td><td class="ev">○</td><td class="n">1,800</td><td class="n">240</td><td>4か月</td><td class="l"><ul class="bl"><li>標準機能で要件の9割を満たす</li><li>導入事例が同業で12社</li></ul></td></tr><tr class=""><th><b>B社</b><br><span>クラウド型</span></th><td class="ev">○</td><td class="ev">◎</td><td class="n">1,200</td><td class="n">360</td><td>3か月</td><td class="l"><ul class="bl"><li>初期費用は最小</li><li>帳票の改修に追加費用が出る</li></ul></td></tr><tr class=""><th><b>C社</b><br><span>オンプレミス型</span></th><td class="ev">◎</td><td class="ev">△</td><td class="n">4,500</td><td class="n">300</td><td>9か月</td><td class="l"><ul class="bl"><li>個別の作り込みに強い</li><li>保守の担当者が必要</li></ul></td></tr><tr class=""><th><b>D社</b><br><span>クラウド型</span></th><td class="ev">△</td><td class="ev">○</td><td class="n">900</td><td class="n">420</td><td>2か月</td><td class="l"><ul class="bl"><li>小規模向け。拠点数の上限が5</li></ul></td></tr></tbody></table><p class="lg">機能適合、操作性：◎ 高い　○ 標準　△ 低い</p></div></div>
+<div class="src">注：金額は各社の見積もり（税抜）<br>出典：〇〇（資料名を記入）</div>
+<aside class="aim">候補を多くの観点で一度に比べ、推奨の行が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>数字は右寄せ（td.n）、記号は中央。記号の意味は表の右下に凡例で書く</li><li>評価の要点は箇条2行まで。PPTX で折り返すと字下げが消えるので、1項目を1行に収める</li><li>推奨の行は tr.t-pick。悪い数値だけ .t-alert で赤くする</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="bunsho" data-stage="作り込み" data-chapter="文章">
+<style>#bunsho .w{display:flex;flex-direction:column;justify-content:center;gap:30px;width:100%;height:100%;padding-top:16px;font-size:var(--fs-body)}</style>
+<div class="crumb">部品<i>｜</i>文章の囲み</div>
+<h2 class="title">文章の囲み: 見出しの札を付けた囲みに、四角の箇条で<br>1〜2行の文を並べる。補足は箇条の下に小さく添える</h2>
+<div class="body"><div class="w"><div class="sec"><div class="sec-h">背景</div><ul class="sq"><li>国内の受発注業務では、FAX とメールでの受注が今も多く、手入力による誤りと確認の待ちが続いている。</li><li>人手不足が進むなか、事務の負担を減らし、営業が顧客対応に使える時間を増やすことが求められている。<span class="ref">※ 詳細は「現状と課題」を参照</span></li></ul></div><div class="sec"><div class="sec-h">本調査の目的</div><ul class="sq"><li>本調査では、受注から請求までの5工程について、作業の量、誤りの件数、待ちの時間を測る。</li><li>測った結果から課題の大きい工程を特定し、費用対効果の高い施策を3案に絞って比較する。</li><li>比較の結果をもとに、2027年度に着手する施策と、その実行計画を提案する。</li></ul></div></div></div>
+
+<aside class="aim">表や図のない、文章で読ませるページの組み方が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>囲みは2〜3。見出しの札は緑の塗りで、囲みの左上の線に重ねる</li><li>箇条は■の印で、1〜2行の文。3行を超えたら分ける</li><li>補足や参照は span.ref で箇条の下に 10pt で添える</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="heiretsu" data-stage="作り込み" data-chapter="並列">
+<style>#heiretsu .w{display:flex;flex-direction:column;gap:var(--gap-m);width:100%;height:100%;justify-content:center}#heiretsu .figcap{align-self:center}#heiretsu .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-l)}#heiretsu .col{display:flex;flex-direction:column;gap:6px}#heiretsu .hd{height:40px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:var(--fs-h);font-weight:700}#heiretsu .kp{display:flex;flex-direction:column;align-items:center;justify-content:center;height:92px;background:var(--accent-soft);line-height:1.2}#heiretsu .kp span{font-size:var(--fs-sub);color:var(--text-sub)}#heiretsu .kp b{font-size:var(--fs-num);color:var(--accent)}#heiretsu .kp small{font-size:var(--fs-body);margin-left:2px}#heiretsu .x{height:150px;padding:16px 14px;font-size:var(--fs-body);line-height:1.6}#heiretsu .sum{height:48px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-body);font-weight:700}</style>
+<div class="crumb">部品<i>｜</i>並列</div>
+<h2 class="title">並列: 列ごとに見出しの帯、効果の数値、施策の箇条を<br>同じ順で積み、最後に全体のまとめの帯を置く</h2>
+<div class="body"><div class="w"><div class="figcap">業務改革の3つの柱と効果</div><div class="cs"><div class="col"><div class="hd">コスト削減</div><div class="kp"><span>効果の目安</span><b>年間 4,500<small>万円</small></b></div><div class="sh m-base x"><ul class="bl"><li>請求書の入力を自動化する</li><li>締め処理を月中へ前倒しする</li><li>外部委託の範囲を見直す</li></ul></div></div><div class="col"><div class="hd">品質向上</div><div class="kp"><span>効果の目安</span><b>誤入力 −88<small>%</small></b></div><div class="sh m-base x"><ul class="bl"><li>注文サイトで顧客が直接入力する</li><li>在庫を受注と同時に引き当てる</li><li>請求書を出荷実績から作る</li></ul></div></div><div class="col"><div class="hd">スピード</div><div class="kp"><span>効果の目安</span><b>納期回答 即時<small></small></b></div><div class="sh m-base x"><ul class="bl"><li>在庫を注文サイトに表示する</li><li>承認を上長1人にする</li><li>月次決算を5営業日にする</li></ul></div></div></div><div class="sh m-rec sum">3つの柱を同時に進め、2027年度中に効果を出す</div></div></div>
+
+<aside class="aim">同じ重さの柱が、効果の数値と施策で並んで読める</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>列は2〜4。見出し、数値、箇条の高さを列でそろえる</li><li>数値は薄い緑の面に大きく。単位は小さく添える</li><li>まとめの帯（m-rec）は、列の下に全幅で1本だけ</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="shuyaku" data-stage="作り込み" data-chapter="集約">
+<style>#shuyaku .g{display:grid;grid-template-columns:1fr 60px 380px;column-gap:10px;width:100%;height:100%;align-content:center;align-items:center}#shuyaku .figcap{grid-column:1/-1;margin-bottom:var(--gap-m)}#shuyaku .fl{display:flex;flex-direction:column;gap:12px}#shuyaku .f{padding:12px 16px;font-size:var(--fs-sub);line-height:1.5}#shuyaku .fh{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}#shuyaku .fh b{font-size:var(--fs-body);color:var(--accent)}#shuyaku .fh span{font-size:var(--fs-sub);color:var(--text-sub)}#shuyaku .big{width:52px;height:120px;justify-self:center;fill:var(--gray-4)}#shuyaku .ins{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px;border:2.5px solid var(--alert)}#shuyaku .ins .key-tag{align-self:flex-start;padding:2px 10px}#shuyaku .ins p{margin:0;font-size:var(--fs-h);font-weight:700;line-height:1.5;color:var(--accent)}#shuyaku .ins small{font-size:var(--fs-sub);line-height:1.5}</style>
+<div class="crumb">部品<i>｜</i>集約</div>
+<h2 class="title">集約: 複数の調査結果を太い矢印で1つの示唆にまとめ、<br>示唆を赤い枠で囲む</h2>
+<div class="body"><div class="g"><div class="figcap">3つの調査から得た示唆</div><div class="fl"><div class="sh m-base f"><div class="fh"><b>顧客調査</b><span>回答 120社</span></div><ul class="bl"><li>納期回答の遅さへの不満が最多</li><li>FAX 注文の継続を望む声は2割</li></ul></div><div class="sh m-base f"><div class="fh"><b>業務量の測定</b><span>5工程、4週間</span></div><ul class="bl"><li>在庫確認の待ちが平均2時間</li><li>誤入力の訂正に月40時間</li></ul></div><div class="sh m-base f"><div class="fh"><b>他社事例</b><span>同業 6社</span></div><ul class="bl"><li>注文サイトの導入で誤入力が9割減</li><li>基幹システムの刷新は回収5年超</li></ul></div></div><svg class="big" viewBox="0 0 52 120" aria-hidden="true"><polygon points="0,40 24,40 24,0 52,60 24,120 24,80 0,80"/></svg><div class="ins"><div class="key-tag">示唆</div><p>誤入力と待ちは、受注の入口と在庫の見える化で大半を解消できる</p><small>基幹システムの刷新までは要らず、受発注の4工程を連携する範囲で効果が出る</small></div></div></div>
+<div class="src">出典：〇〇（資料名を記入）</div>
+<aside class="aim">別々の調査の結果から、1つの示唆が導かれたことが分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>左に調査結果を縦に積み、見出しに調査名と規模を書く</li><li>矢印は大きな1本。右の示唆は赤い枠で囲み、札を付ける</li><li>示唆は1〜2文。補足は小さく添える</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="graph-bar" data-stage="作り込み" data-chapter="グラフ">
+<style>#graph-bar .g{display:grid;grid-template-columns:450px 1fr 250px;column-gap:24px;width:100%;height:100%;align-content:center}#graph-bar .p{display:flex;flex-direction:column;gap:var(--gap-s);position:relative}#graph-bar .figcap{align-self:center}#graph-bar .chart{align-self:flex-start}#graph-bar table.tb{--tb-fs:var(--fs-sub)}#graph-bar table.tb th,#graph-bar table.tb td{padding:5px 8px}#graph-bar table.tb tbody th{font-weight:400}#graph-bar .key-frame,#graph-bar .key-tag{position:absolute}#graph-bar .key-tag{height:28px;padding:0 8px;white-space:nowrap}</style>
+<div class="crumb">部品<i>｜</i>グラフ①</div>
+<h2 class="title">グラフ①: 縦軸の目盛りと棒の数値を両方出し、見てほしい<br>棒だけ緑にして赤い枠と札で囲む。横に前提の表を添える</h2>
+<div class="body"><div class="g"><div class="p"><div class="figcap">1件あたりの処理時間（分）</div><div class="chart" data-chart="bar" style="width:450px;height:440px"><script type="application/json">{"names":["25/1Q","2Q","3Q","4Q","26/1Q","2Q","3Q","4Q"],"values":[18,19,18,20,14,10,8,6],"focus":7,"split":4,"splitLabels":["実績","見込み"]}</script></div><div class="key-frame" data-check="off" style="left:400px;top:316px;width:50px;height:142px"></div><div class="key-tag" style="left:306px;top:206px">20分から6分へ</div></div><div class="p"><div class="figcap">工程別の待ち時間（時間/件）</div><div class="chart" data-chart="bar" style="width:100%;height:440px"><script type="application/json">{"names":["在庫確認","納期回答","受注","請求","出荷指示"],"values":[2.0,1.2,0.6,0.4,0.1],"dir":"h","focus":0,"digits":1}</script></div><div class="key-frame" data-check="off" style="left:0;top:60px;width:100%;height:70px"></div></div><div class="p"><div class="figcap">試算の前提</div><table class="tb"><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><th>対象の件数</th><td class="n">月 2,400件</td></tr><tr><th>対象の工程</th><td class="n">5工程</td></tr><tr><th>測定の期間</th><td class="n">4週間</td></tr><tr><th>測定の方法</th><td class="n">作業ログ</td></tr></tbody></table></div></div></div>
+<div class="src">注：26/1Q 以降は見込み<br>出典：〇〇（資料名を記入）</div>
+<aside class="aim">棒グラフの強調と、添える前提の置き方が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>補助線は出さず、縦軸の目盛りと棒の数値を出す。見てほしい棒だけ focus</li><li>赤い枠と札は .p の中で絶対位置で置く。グラフの大きさを変えたら位置を直す</li><li>予測は split で分け、境目の名前を書く</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="graph-share" data-stage="作り込み" data-chapter="グラフ">
+<style>#graph-share .g{display:grid;grid-template-columns:1fr 290px;column-gap:28px;width:100%;height:100%;align-content:center}#graph-share .p{display:flex;flex-direction:column;gap:var(--gap-s);position:relative}#graph-share .figcap{align-self:center}#graph-share .key-frame,#graph-share .key-tag{position:absolute}#graph-share .key-tag{height:28px;padding:0 8px;white-space:nowrap}#graph-share .pt{padding:14px 16px;border:1px solid var(--gray-4);font-size:var(--fs-body);line-height:1.6}#graph-share .pt b{display:block;margin-bottom:6px}</style>
+<div class="crumb">部品<i>｜</i>グラフ②</div>
+<h2 class="title">グラフ②: 割合の帯を行ごとに並べて比べ、比べたい行を<br>赤い枠で囲む。右に要点を箇条で添える</h2>
+<div class="body"><div class="g"><div class="p"><div class="figcap">拠点別の受注手段の内訳（%）</div><div class="chart" data-chart="share" style="width:740px;height:380px"><script type="application/json">{"names":["FAX","メール","電話","注文サイト"],"rows":[{"label":"本社","values":[45,30,10,15]},{"label":"西日本","values":[55,25,15,5]},{"label":"東日本","values":[30,30,5,35]}],"focus":0}</script></div><div class="key-frame" data-check="off" style="left:30px;top:212px;width:716px;height:70px"></div><div class="key-tag" style="left:560px;top:180px">FAX が半数を超える</div></div><div class="p"><div class="figcap">要点</div><div class="pt"><ul class="sq"><li>西日本は FAX が55%で、手入力の負担が最も大きい</li><li>東日本は注文サイトが35%まで広がった</li><li>注文サイトへの移行は西日本から始める</li></ul></div></div></div></div>
+<div class="src">注：2026年9月の受注件数をもとに集計<br>出典：〇〇（資料名を記入）</div>
+<aside class="aim">割合の帯で拠点の違いを比べ、見てほしい行が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>帯は data-chart="share" の rows。区分の色は緑の濃淡、強調する区分を focus にする</li><li>行を囲む枠は .p の中で絶対位置で置く</li><li>要点は四角の箇条で2〜4項目</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="p-schedule" data-chapter="スケジュール" data-stage="作り込み">
+<style>
+  #p-schedule .ms{width:calc(100% - 14px);display:grid;grid-template-columns:84px 104px repeat(24,1fr);grid-template-rows:30px 28px 36px 38px 38px 38px 38px 58px 38px 58px 38px 38px;gap:0;position:relative}
+  #p-schedule .yr{grid-row:1;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:var(--fs-sub);font-weight:700;margin-right:2px}
+  #p-schedule .mo{grid-row:2;display:flex;align-items:center;justify-content:center;font-size:var(--fs-note);border-bottom:2px solid var(--accent);border-right:1px solid #fff;background:var(--accent-soft);color:var(--accent-ink)}
+  #p-schedule .sc{grid-column:1;display:flex;align-items:center;justify-content:center;background:var(--gray-7);color:#fff;font-size:var(--fs-sub);font-weight:700;margin:2px 2px 2px 0}
+  #p-schedule .tk{grid-column:2;display:flex;align-items:center;padding-left:8px;font-size:var(--fs-note);border-bottom:1px dotted var(--gray-4)}
+  #p-schedule .vl{align-self:stretch;justify-self:start;border-left:1px dotted var(--gray-4)}
+  #p-schedule .hl{grid-column:3/-1;align-self:start;border-top:1px dotted var(--gray-4)}#p-schedule .hl.a{border-top:1px solid var(--gray-5)}
+  #p-schedule .mh{grid-row:3;grid-column:1/3;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sub);font-weight:700;color:var(--text-sub);border-bottom:1.5px solid var(--gray-6)}
+  #p-schedule .mline{grid-row:3;grid-column:3/-1;align-self:end;border-bottom:1.5px solid var(--gray-6)}
+  #p-schedule .mk{display:flex;align-items:center;gap:4px;font-size:var(--fs-note);font-weight:700;white-space:nowrap;margin-left:-8px}
+  #p-schedule .mk i{flex:none;width:16px;height:12px;background:var(--gray-7);clip-path:polygon(0 0,100% 0,50% 100%)}
+  #p-schedule .mk span{background:var(--page-bg);padding:0 2px}
+  #p-schedule .ml{align-self:stretch;justify-self:start;border-left:1.5px dashed var(--gray-6)}
+  #p-schedule .act{display:flex;flex-direction:column;justify-content:center;gap:1px;padding-right:2px;min-width:0}
+  #p-schedule .act span{font-size:var(--fs-note);line-height:1.15;white-space:nowrap;padding-left:2px}
+  #p-schedule .act i{display:block;height:10px;background:var(--gray-6);clip-path:polygon(0 30%,calc(100% - 9px) 30%,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,calc(100% - 9px) 70%,0 70%)}
+  #p-schedule .act.u{justify-content:flex-start;padding-top:1px}#p-schedule .act.d{justify-content:flex-end;padding-bottom:1px}
+  #p-schedule .act.on span{font-weight:700;color:var(--accent)}#p-schedule .act.on i{height:14px;background:var(--accent);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}
+  #p-schedule .key-frame{grid-row:9/12;grid-column:19/27;margin:-2px -4px -2px -2px}#p-schedule .key-tag{position:absolute;right:-4px;top:276px;height:26px;padding:0 8px}
+</style>
+<div class="crumb">部品<i>｜</i>マスタスケジュール</div>
+<h2 class="title">マスタスケジュール: 緑の見出しの下に、作業を矢印の線で置く。<br>マイルストーンは▼、山場は赤い枠で囲む</h2>
+<div class="body">
+  <p class="claim">2027年4月に着手し、2028年3月に運用を始める。</p>
+  <div class="ms">
+  <div class="yr" style="grid-column:3/21">2027年</div><div class="yr" style="grid-column:21/27">2028年</div>
+  <div class="mo" style="grid-column:3/5">4月</div><div class="mo" style="grid-column:5/7">5月</div><div class="mo" style="grid-column:7/9">6月</div><div class="mo" style="grid-column:9/11">7月</div><div class="mo" style="grid-column:11/13">8月</div><div class="mo" style="grid-column:13/15">9月</div><div class="mo" style="grid-column:15/17">10月</div><div class="mo" style="grid-column:17/19">11月</div><div class="mo" style="grid-column:19/21">12月</div><div class="mo" style="grid-column:21/23">1月</div><div class="mo" style="grid-column:23/25">2月</div><div class="mo" style="grid-column:25/27">3月</div><div class="mh">マイルストーン</div><div class="mline"></div><div class="vl" style="grid-row:3/13;grid-column:5"></div><div class="vl" style="grid-row:3/13;grid-column:7"></div><div class="vl" style="grid-row:3/13;grid-column:9"></div><div class="vl" style="grid-row:3/13;grid-column:11"></div><div class="vl" style="grid-row:3/13;grid-column:13"></div><div class="vl" style="grid-row:3/13;grid-column:15"></div><div class="vl" style="grid-row:3/13;grid-column:17"></div><div class="vl" style="grid-row:3/13;grid-column:19"></div><div class="vl" style="grid-row:3/13;grid-column:21"></div><div class="vl" style="grid-row:3/13;grid-column:23"></div><div class="vl" style="grid-row:3/13;grid-column:25"></div><div class="hl" style="grid-row:5"></div><div class="hl a" style="grid-row:6"></div><div class="hl" style="grid-row:7"></div><div class="hl" style="grid-row:8"></div><div class="hl a" style="grid-row:9"></div><div class="hl" style="grid-row:10"></div><div class="hl" style="grid-row:11"></div><div class="hl a" style="grid-row:12"></div><div class="mk" style="grid-row:3;grid-column:3/span 6"><i></i><span>キックオフ</span></div><div class="ml" style="grid-row:4/13;grid-column:3"></div><div class="mk" style="grid-row:3;grid-column:11/span 6"><i></i><span>要件確定</span></div><div class="ml" style="grid-row:4/13;grid-column:11"></div><div class="mk" style="grid-row:3;grid-column:22/span 3"><i></i><span>移行判定</span></div><div class="ml" style="grid-row:4/13;grid-column:22"></div><div class="mk" style="grid-row:3;grid-column:25/span 3"><i></i><span>運用開始</span></div><div class="ml" style="grid-row:4/13;grid-column:25"></div><div class="sc" style="grid-row:4/6">業務</div><div class="tk" style="grid-row:4">業務設計</div><div class="tk" style="grid-row:5">規程</div><div class="sc" style="grid-row:6/9">システム</div><div class="tk" style="grid-row:6">要件定義</div><div class="tk" style="grid-row:7">設計・構築</div><div class="tk" style="grid-row:8">テスト</div><div class="sc" style="grid-row:9/12">移行・展開</div><div class="tk" style="grid-row:9">データ移行</div><div class="tk" style="grid-row:10">教育</div><div class="tk" style="grid-row:11">運用</div><div class="sc" style="grid-row:12/13">管理</div><div class="tk" style="grid-row:12">進捗と課題</div><div class="act" style="grid-row:4;grid-column:3/7"><span>現行業務整理</span><i></i></div><div class="act" style="grid-row:4;grid-column:7/13"><span>新業務設計</span><i></i></div><div class="act" style="grid-row:5;grid-column:13/19"><span>規程改定</span><i></i></div><div class="act" style="grid-row:6;grid-column:6/11"><span>要件定義</span><i></i></div><div class="act" style="grid-row:7;grid-column:11/14"><span>基本設計</span><i></i></div><div class="act" style="grid-row:7;grid-column:14/19"><span>設定と開発</span><i></i></div><div class="act u" style="grid-row:8;grid-column:17/21"><span>結合テスト</span><i></i></div><div class="act d" style="grid-row:8;grid-column:20/24"><span>受け入れテスト</span><i></i></div><div class="act" style="grid-row:9;grid-column:15/19"><span>移行設計</span><i></i></div><div class="act" style="grid-row:9;grid-column:19/22"><span>リハーサル</span><i></i></div><div class="act" style="grid-row:9;grid-column:23/26"><span>本番移行</span><i></i></div><div class="act u" style="grid-row:10;grid-column:20/23"><span>管理者研修</span><i></i></div><div class="act d" style="grid-row:10;grid-column:22/26"><span>全社員説明会</span><i></i></div><div class="act on" style="grid-row:11;grid-column:25/27"><span>運用開始</span><i></i></div><div class="act" style="grid-row:12;grid-column:3/27"><span>定例会（隔週）</span><i></i></div>
+  <div class="key-frame" data-check="off"></div><div class="key-tag">移行の山場</div>
+  </div>
+</div>
+<div class="src">注：▼ はマイルストーン。矢印は作業の期間、緑は運用の開始<br>出典：〇〇（資料名を記入）</div>
+<aside class="aim">1年間の作業の流れと、マイルストーン、移行の山場が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>列は半月（12か月で24列）。年は緑の帯、月は薄い面に緑の下線</li><li>作業は名前と矢印の線（.act）。時期が重なる作業は、行の上下に分ける（u、d）</li><li>マイルストーンは濃い灰の▼と破線の縦線。いちばん見せたい作業だけ緑の太い矢羽にする</li><li>山場は赤い枠（key-frame）を格子に重ね、札を枠の右上に置く</li></ul></li></ul></aside>
+</section>
+<section class="slide nolead" id="p-taisei" data-chapter="体制" data-stage="作り込み">
+<style>
+  #p-taisei .g{display:grid;grid-template-columns:520px 1fr 446px;column-gap:0;align-items:start;position:relative}
+  #p-taisei .bd{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--accent);color:#fff;font-size:var(--fs-body);font-weight:700}
+  #p-taisei .bd.k{background:var(--gray-6)}#p-taisei .bd span{font-size:var(--fs-sub);font-weight:400}
+  #p-taisei table.tb{--tb-fs:var(--fs-sub);margin-top:6px;table-layout:fixed}#p-taisei table.tb th,#p-taisei table.tb td{padding:0 8px;height:30px;line-height:1.2}#p-taisei table.tb tr.r2>*{height:40px}
+  #p-taisei table.tb tbody th{font-weight:700;white-space:normal}#p-taisei table.tb tr.sum>*{font-weight:700;background:var(--accent-soft)}
+  #p-taisei sup{font-size:var(--fs-code);font-weight:400;line-height:1;margin-left:1px;vertical-align:top}
+  #p-taisei .mid{display:flex;flex-direction:column;align-items:center;margin-top:88px}#p-taisei .mid .key-tag{padding:0 8px;height:26px}#p-taisei .mid svg{width:80px;height:28px;fill:var(--gray-4)}
+  #p-taisei .kai{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin-top:14px}#p-taisei .kai .h{display:flex;align-items:center;justify-content:center;background:var(--gray-7);color:#fff;font-size:var(--fs-sub);font-weight:700}#p-taisei .kai .x{padding:8px 12px;font-size:var(--fs-sub);line-height:1.4}#p-taisei .kai .x b{color:var(--accent)}
+</style>
+<div class="crumb">部品<i>｜</i>体制</div>
+<h2 class="title">体制: 両社の体制を表で並べ、窓口の行を赤い枠と<br>両向きの矢印で結ぶ。会議体は下の帯に置く</h2>
+<div class="body">
+  <p class="claim">当社は10名の体制とし、プロジェクトマネージャーが貴社のプロジェクト責任者との窓口を担う。</p>
+  <div><div class="g">
+    <div><div class="bd">当社<span>10名、延べ稼働 7.6人</span></div><table class="tb"><thead><tr><th style="width:120px">区分</th><th style="width:132px">役割</th><th style="width:56px">氏名</th><th style="width:142px">役職</th><th style="width:70px">稼働率</th></tr></thead><tbody><tr class="r2"><th rowspan="2">マネジメント</th><td class="l">統括責任者<sup>*1</sup></td><td>山田</td><td class="l">パートナー</td><td class="n">10%</td></tr><tr class="t-pick r2"><td class="l">プロジェクト<br>マネージャー</td><td>佐藤</td><td class="l">シニア<br>マネージャー</td><td class="n">100%</td></tr><tr class=""><th rowspan="3">業務改革<br>チーム</th><td class="l">リーダー</td><td>鈴木</td><td class="l">マネージャー</td><td class="n">100%</td></tr><tr class=""><td class="l">メンバー</td><td>高橋</td><td class="l">コンサルタント</td><td class="n">100%</td></tr><tr class=""><td class="l">メンバー</td><td>田中</td><td class="l">コンサルタント</td><td class="n">50%</td></tr><tr class=""><th rowspan="3">システム<br>チーム</th><td class="l">リーダー</td><td>伊藤</td><td class="l">マネージャー</td><td class="n">100%</td></tr><tr class=""><td class="l">メンバー</td><td>渡辺</td><td class="l">エンジニア</td><td class="n">100%</td></tr><tr class=""><td class="l">メンバー</td><td>中村</td><td class="l">エンジニア</td><td class="n">50%</td></tr><tr class=""><th rowspan="2">定着支援<br>チーム<sup>*2</sup></th><td class="l">リーダー</td><td>小林</td><td class="l">コンサルタント</td><td class="n">100%</td></tr><tr class=""><td class="l">メンバー</td><td>加藤</td><td class="l">アナリスト</td><td class="n">50%</td></tr><tr class="sum"><th>合計</th><td class="l" colspan="3">10名</td><td class="n">7.6人</td></tr></tbody></table></div>
+    <div class="mid"><div class="key-tag">窓口</div><svg viewBox="0 0 80 28" aria-hidden="true"><polygon points="0,14 16,0 16,8 64,8 64,0 80,14 64,28 64,20 16,20 16,28"/></svg></div>
+    <div><div class="bd k">貴社</div><table class="tb"><thead><tr><th style="width:120px">区分</th><th style="width:128px">役割</th><th style="width:52px">氏名</th><th style="width:146px">役職</th></tr></thead><tbody><tr class="r2"><th rowspan="2">マネジメント</th><td class="l">プロジェクト<br>オーナー</td><td>吉田</td><td class="l">管理本部長</td></tr><tr class="t-pick r2"><td class="l">プロジェクト<br>責任者</td><td>山本</td><td class="l">経理部長</td></tr><tr class=""><th rowspan="2">経理部</th><td class="l">担当</td><td>松本</td><td class="l">課長</td></tr><tr class=""><td class="l">担当</td><td>井上</td><td class="l">主任</td></tr><tr class="r2"><th rowspan="1">情報<br>システム部</th><td class="l">担当</td><td>木村</td><td class="l">主任</td></tr><tr class=""><th rowspan="1">各事業部</th><td class="l">推進担当<sup>*3</sup></td><td>―</td><td class="l">各部1名、計8名</td></tr></tbody></table></div>
+  </div>
+  <div class="kai"><div class="h">会議体</div><div class="sh m-base x"><b>月次の報告会</b>　統括責任者が出席し、進捗を報告</div><div class="sh m-base x"><b>定例会（隔週）</b>　両社の窓口とチームで課題を確認</div></div></div>
+</div>
+<div class="src">注：体制は2027年4月の開始時点の予定。稼働率は当社の各人の値、延べ稼働はその合計。*1 統括責任者は月次の報告会に出席<br>*2 定着支援チームは第2段階（2027年10月）から参画　*3 各事業部の推進担当は貴社で選任</div>
+<aside class="aim">両社の体制と窓口、会議体が1枚で分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>表は区分、役割、氏名、役職、稼働率。区分は結合したセルで、合計の行を最後に置く</li><li>窓口の行は tr.t-pick。両社の表で同じ高さにそろえ、間に両向きの矢印と札</li><li>会議体は、濃い灰の見出しと箱を横に並べる。注記は *1 などで表と対応させる</li></ul></li></ul></aside>
+</section>
+<section class="slide nolead" id="ichi" data-stage="作り込み" data-chapter="囲みと区切り">
+<style>#ichi .g{position:relative;width:1000px;height:520px;margin:auto}#ichi .ax{position:absolute;left:70px;top:20px;width:910px;height:440px;border-left:1.5px solid var(--gray-6);border-bottom:1.5px solid var(--gray-6)}#ichi .zone{position:absolute;left:560px;top:20px;width:420px;height:440px;background:var(--accent-faint);border:1.5px dashed var(--accent-line)}#ichi .zl{position:absolute;left:576px;top:30px;font-size:var(--fs-sub);font-weight:700;color:var(--accent)}#ichi .q{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.4}#ichi .q b{font-size:var(--fs-body)}#ichi .q span{font-size:var(--fs-sub)}#ichi .yl{position:absolute;left:0;top:20px;width:60px;height:440px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:var(--fs-sub);font-weight:700}#ichi .xl{position:absolute;left:70px;top:470px;width:910px;text-align:center;font-size:var(--fs-sub);font-weight:700}#ichi .t{position:absolute;font-size:var(--fs-sub);color:var(--text-sub)}#ichi .ba{position:absolute;left:330px;top:206px;width:200px;height:56px;fill:var(--gray-4)}#ichi .bl2{position:absolute;left:372px;top:186px;font-size:var(--fs-sub);font-weight:700;color:var(--text-sub)}</style>
+<div class="crumb">部品<i>｜</i>囲みと区切り</div>
+<h2 class="title">囲みと区切り: 2つの軸の上に現状と目指す姿を置き、<br>目指す領域を薄い面で囲んで、移る向きを太い矢印で示す</h2>
+<div class="body"><div class="g" data-overlap><div class="yl">標準化の度合い</div><div class="ax"></div><div class="zone"></div><div class="zl">目指す領域</div><div class="t" style="left:78px;top:24px">高い</div><div class="t" style="left:78px;top:436px">低い</div><div class="t" style="left:80px;top:470px">低い</div><div class="t" style="left:944px;top:470px">高い</div><div class="xl">データ連携の度合い</div><div class="sh st-dark q" style="left:110px;top:150px;width:210px;height:96px;color:#fff"><b>現状</b><span>拠点ごとの手順、<br>FAX と電話での受け渡し</span></div><div class="sh m-base q" style="left:110px;top:300px;width:210px;height:84px"><b>案A 現行の改修</b><span>手順は残り、連携は一部</span></div><div class="sh m-main q" style="left:640px;top:110px;width:240px;height:96px"><b>案B パッケージ連携</b><span>4工程を連携し、<br>手順を本社にそろえる</span></div><div class="sh m-base q" style="left:640px;top:300px;width:240px;height:84px"><b>案C 基幹の刷新</b><span>連携は最大、手順は各拠点のまま</span></div><svg class="ba" viewBox="0 0 200 56" aria-hidden="true"><polygon points="0,16 160,16 160,0 200,28 160,56 160,40 0,40"/></svg><div class="bl2">移行</div></div></div>
+
+<aside class="aim">現状と案の位置と、目指す領域が分かる</aside>
+<aside class="memo"><ul><li><b>構図</b><ul><li>軸は2本。軸の両端に「低い」「高い」を書き、目盛りは付けない</li><li>目指す領域は薄い緑の面と破線の枠。主役の案だけ緑の塗り</li><li>矢印は現状から主役の案へ1本だけ</li></ul></li></ul></aside>
+</section>
+
+</main>
+<script src="/_assets/deck.js"></script>
+</body>
+</html>

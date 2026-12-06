@@ -1,0 +1,5 @@
+# pawapo-shokunin が使う Python のライブラリ（pip install -r requirements.txt）
+python-pptx>=1.0    # PPTX の書き出し
+lxml>=5.0           # PPTX の書き出し
+Pillow>=10.0        # PPTX の書き出し、1ページの撮影
+pywin32; sys_platform == "win32"   # Windows で PowerPoint を使う比べ（--compare）と描画

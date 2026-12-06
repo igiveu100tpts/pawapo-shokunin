@@ -1,0 +1,55 @@
+/* 構図のラフ（.area）と図の当たり（.sk）。どのデザインテーマでも使う汎用のライブラリ。色や大きさはテーマの変数で書く。
+   画面が自動で読み込む。足すときは、ここに sk- で始まるクラスで書く（1本のスライドの中だけで使うものは、その HTML の <style> に書く） */
+/* 領域: <div class="area">背景</div>。主役は .area.main。並べるときは .row / .col、自由な位置は .area.abs と style */
+.area{border:2px dashed #C9C2B8;border-radius:10px;background:#FAF8F5;color:#8A847C;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;text-align:center;padding:14px;font-size:22px;min-height:60px}
+.area.main{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.area.abs{position:absolute}
+/* 図の当たり（ラフのステップで、箱の中に図の形だけを描く。中身は入れない）。主役の箱の中では強調色の薄い色になる。
+   ここにあるのは出発点。ないものはスライドの <style> に sk- で始まるクラスで描き、灰色の面と点線の見た目にそろえる */
+.sk{width:100%}
+/* 図の当たりを置いた箱: 図を清書のときと同じ大きさで箱いっぱいに描き、仮の単語（.lbl）と部品のメモ（.note）は図に重ねて左上に置く */
+.area:has(> .sk){display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;justify-items:start;align-items:start;
+  text-align:left;padding:12px 16px}
+.area:has(> .sk) > .sk{grid-row:1/-1;grid-column:1;justify-self:stretch;align-self:stretch;min-height:0}
+.area:has(> .sk) > .lbl{grid-row:1;grid-column:1;z-index:1;font-size:18px;line-height:1.4;padding:2px 8px;border-radius:6px;
+  background:rgba(255,255,255,.82)}
+.area:has(> .sk) > .note{grid-row:2;grid-column:1;z-index:1;margin-top:4px}
+/* 矢羽: <div class="sk sk-chevs" style="--max:7"><div class="sk-chev"><b>ラベル</b><i></i><i></i>…</div>…</div>
+   <i> 1つが1段。--max に一番多い段の数を書くと、段の幅がそろい、行の長さで段の数の違いが見える */
+.sk-chevs{display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4px}
+.sk-chev{display:flex;align-items:center;gap:6px}
+.sk-chev b{flex:0 0 88px;font-size:18px;font-weight:400;text-align:left}
+.sk-chev i{flex:0 0 auto;width:calc((100% - 94px) / var(--max,6) - 6px);height:64px;background:#E3DDD4;
+  clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,18% 50%)}
+.sk-chev i:first-of-type{clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.area.main .sk-chev i{background:var(--accent-line)}
+/* 図解の小さな当たり: よく使う図解8種の形だけを小さく描く。
+   ラフの箱（.area）に <div class="sk sk-cmp">…</div> のように置くか、図解の一覧や選択肢のカードに小さく置く。中の i が1つの面で、灰色。
+   i.on は強調色、i.sf は薄い強調色（主役の箱 .area.main の中でもそのまま）。大きさは親に合わせて伸びる（高さは親か style で決める）
+   比較 .sk-cmp（3列2段の表。i を6つ）、順序 .sk-seq（矢羽。i を並べる）、推移 .sk-line（svg の polyline。軸は枠の左と下）、
+   因果 .sk-cause（i、矢印の u、i）、構成 .sk-tree（上に i、下の div に i を並べる）、位置づけ .sk-quad（2×2。i を4つ）、
+   関係 .sk-venn（重なる楕円。i を2つ）、量の大小 .sk-bars（横棒。i に style="width:…%"） */
+.sk-cmp i,.sk-seq i,.sk-cause i,.sk-tree i,.sk-quad i,.sk-venn i,.sk-bars i{display:block;background:var(--border);font-style:normal}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.on{background:var(--accent)}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.sf{background:var(--accent-line)}
+.sk-cmp{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.sk-seq{display:flex;align-items:center;gap:3px}
+.sk-seq i{flex:1;height:46%;clip-path:polygon(0 0,78% 0,100% 50%,78% 100%,0 100%,22% 50%)}
+.sk-line{display:block;border-left:2px solid var(--border);border-bottom:2px solid var(--border)}
+.sk-line polyline{fill:none;stroke:var(--accent);stroke-width:3.5;vector-effect:non-scaling-stroke}
+.sk-cause{display:flex;align-items:center}
+.sk-cause i{flex:1;height:52%;border-radius:4px}
+.sk-cause u{position:relative;width:30px;border-top:2.5px solid var(--dim)}
+.sk-cause u::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--dim)}
+.sk-tree{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sk-tree>i{width:32%;height:30%}
+.sk-tree>div{display:flex;gap:6px;width:100%;flex:1}
+.sk-tree>div i{flex:1;height:72%}
+.sk-quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1/1;width:auto;max-width:100%;justify-self:center;margin:0 auto}
+.sk-venn{position:relative}
+.sk-venn i{position:absolute;top:6%;width:50%;height:88%;border-radius:50%;opacity:.75}
+.sk-venn i:first-child{left:14%}
+.sk-venn i:last-child{right:14%}
+.sk-bars{display:flex;flex-direction:column;justify-content:space-around;border-left:2px solid var(--border)}
+.sk-bars i{height:15%}

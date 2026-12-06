@@ -1,0 +1,186 @@
+/* デザインテーマ「コンサル・ソフト・パープル」。色文字のタイトル、円と淡い面の図解、広い余白を軸にした提案書向けのテーマ。
+   スライドの冒頭の欄の「テーマ」に「コンサル・ソフト・パープル」と書くと読み込まれる。値の名前は assets/deck.css の :root と同じ。
+   色は青系。 */
+/* 書体: Zen Maru Gothic（SIL Open Font License。fonts/OFL.txt）。端末に入っていればそれを、なければ fonts/ を読む */
+@font-face{font-family:"Slide Zen Maru Gothic";src:local("Zen Maru Gothic"),local("ZenMaruGothic-Regular"),url("fonts/ZenMaruGothic-Regular.ttf") format("truetype");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Slide Zen Maru Gothic";src:local("Zen Maru Gothic Bold"),local("ZenMaruGothic-Bold"),url("fonts/ZenMaruGothic-Bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
+:root{
+  /* ページの寸法 */
+  --w:1280px; --h:720px;
+
+  /* ページの枠（px）。ロゴの枠がないので、タイトルと罫線は全幅 */
+  --frame-x:28px; --frame-w:1224px;     /* リード文と本文の左端と幅 */
+  --title-y:22px; --title-h:62px;       /* タイトル（下寄せ） */
+  --title-w:1224px;
+  --rule-y:77px; --rule-len:0px; --rule-w:0px; --rule-color:#BFBFBF;  /* タイトルの下の罫線（灰色） */
+  --lead-y:96px; --lead-h:0px;         /* リード文 */
+  --body-y:96px; --body-b:692px;       /* 本文に使える領域（上端と下端） */
+  --pg-x:1179px; --pg-y:699px;          /* ページ番号 */
+
+  /* ロゴの枠はなし */
+  --logo-x:0px; --logo-y:0px; --logo-w:0px; --logo-h:0px; --logo-border:none; --logo-text:"";
+
+  /* 右下の表示はページ番号だけ */
+  --foot-text:"";
+  --foot-color:#595959;
+  --pg-lines:none;
+
+  /* 色（青系） */
+  --accent:#6D4FC2;       /* 強調（紫） */
+  --accent-2:#8A6FD6;     /* 強調の補助色（明るい紫）。グラデーションの明るい側 */
+  --accent-soft:#F0ECFA;  /* 強調の薄い面 */
+  --accent-line:#C9BCEB;  /* 強調の薄い枠 */
+  --alert:#D92D20;        /* 課題・誤り（朱） */
+  --alert-soft:#FEF3F2;
+  --alert-line:#F5C2BD;
+  --highlight:#FFF2CC;    /* 薄い黄色 */
+  --marker:#F9C22B;       /* 黄色（マーカー） */
+  --surface:#F2F2F2;      /* 灰色の面 */
+  --border:#D9D9D9;       /* 灰色の枠 */
+  --line:#CFCFCF;
+  --dim:#9A9A9A;
+  --ink:#111827;
+  --text:#111827;         /* 文字 */
+  --text-sub:#4B5563;     /* 補足の文字 */
+  --page-bg:#FFFFFF;
+  --word:#2B579A;
+
+  /* 部品だけが使う色（library/parts.css の :root に既定がある） */
+  --accent-ink:#4B2F95;   /* 薄い強調の面の上の、濃い強調の文字 */
+  --accent-faint:#F6F9FE; /* 強調よりさらに薄い面（段の途中など） */
+  --accent-tint:rgba(109,79,194,.10);  /* 重ねて透ける、強調の薄い面（ベン図など） */
+  --zone-bg:#F3F6FD;      /* 強調の範囲の面（区切りの「初回だけ」など） */
+  --sh-accent-strong:0 5px 14px rgba(109,79,194,.25);  /* 強調の塗りの箱の影 */
+  --concl-bg:var(--accent-soft);  /* 結論の帯の面。黄色は注目（マーカー、付箋の吹き出し）に取っておき、結論は強調の薄い面にする */
+  --marker-line:#B08A00;  /* マーカーの黄色の枠 */
+
+  /* 表紙: 白地にタイトルを左寄せで置くだけ。色の帯や線で飾らない。章扉の地は --accent-2 を参照する（強調色を替えると一緒に替わる） */
+  --cover-bg:#FFFFFF;
+  --cover-text:var(--text);
+  --cover-art:none;
+  --cover-title-x:120px; --cover-title-y:200px; --cover-title-w:1040px; --cover-title-h:320px;
+  --cover-sub-y:121px;
+  --fs-cover:32pt;        /* 表紙のタイトル */
+  --fs-cover-sub:20pt;    /* 表紙の副題 */
+
+  /* 章扉: 青の地に白い文字 */
+  --divider-bg:var(--accent-2);
+  --divider-text:#FFFFFF;
+  --divider-x:120px; --divider-y:333px; --divider-h:53px;
+  --fs-divider:36pt;      /* 章扉のタイトル */
+
+  /* 書体 */
+  --font-body:"Slide Zen Maru Gothic","Zen Maru Gothic","BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Meiryo UI","Noto Sans JP",sans-serif;
+  --font-head:var(--font-body);
+  --font-mono:Consolas,"BIZ UDGothic","MS Gothic",monospace;
+
+  /* 文字の大きさ（PowerPoint の pt で、偶数の段階） */
+  --fs-title:28pt;        /* タイトル（太字） */
+  --fs-lead:20pt;         /* リード文 */
+  --fs-h:18pt;            /* 部品の見出し */
+  --fs-body:16pt;         /* 本文 */
+  --fs-sub:14pt;          /* 本文より一段小さい補足 */
+  --fs-note:12pt;         /* 注釈（本文の最小と同じ） */
+  --fs-code:10pt;         /* 図の中の小さなラベル、出典などの注記 */
+  --fs-num:28pt;          /* 番号、数値 */
+  --fs-key:24pt;          /* キーメッセージ */
+  --fs-big:40pt;          /* 特に大きく見せる数字 */
+  --fs-sym:36pt;          /* 式の記号 */
+  --fs-pg:10.5pt;         /* ページ番号 */
+
+  /* 角丸 */
+  --r-s:2px; --r-m:10px; --r-l:16px; --r-pill:999px;
+  --r-box:2px;      /* 箱の角の仕上げ。札や楕円の丸みは形の一部なので、テーマでは決めない（--r-pill は旧部品のために残す） */
+  /* 枠線の太さ */
+  --bw:1.5px; --bw-main:2px; --bw-accent:6px;
+  /* 線・矢印: 太さの既定、色（中立、主役へ向かう流れ、問題が広がる流れ）、破線の刻み */
+  --ln-w:2px; --ln-c:var(--dim); --ln-c-main:var(--accent); --ln-c-alert:var(--alert); --ln-dash:6 4;
+  /* 表: 文字の大きさ、罫線の色、見出しの面。スタイルの一覧は README */
+  --tb-fs:var(--fs-sub); --tb-line:var(--line); --tb-head-bg:var(--surface);
+  /* 間隔の段階 */
+  --gap-xs:6px; --gap-s:10px; --gap-m:16px; --gap-l:24px; --gap-xl:36px;
+  /* 影 */
+  --sh:0 4px 12px rgba(0,0,0,.06);
+  --sh-accent:0 4px 14px rgba(109,79,194,.14);
+  /* グラフの系列に使う、強調色の濃淡（1 が明るい、6 が濃い）。グラフの箱に data-palette="accent" を付けると当たる。
+     全部のグラフを濃淡にするなら、ここに --chart-1 〜 --chart-6 を書く（library/kit.css の「系列の色」） */
+  --chart-accent-1:#ECE6FA; --chart-accent-2:#D6CBF3; --chart-accent-3:#B8A6E8; --chart-accent-4:#9479D9; --chart-accent-5:#7A5CCB; --chart-accent-6:#6D4FC2;
+}
+/* figure-styles */
+html:root{--frame-x:40px;--frame-w:1200px;--title-y:26px;--title-h:70px;--title-w:1200px;--lead-y:108px;--lead-h:0px;--body-y:108px;--body-b:686px;
+--fs-title:26pt;--title-anchor:flex-start;
+--accent:#6D4FC2;--accent-2:#8A6FD6;--accent-soft:#F0ECFA;--accent-line:#C9BCEB;--accent-ink:#4B2F95;
+--alert:#D9480F;--alert-soft:#FFF1EA;--alert-line:#FBC9AE;--text:#1F2933;--ink:#1F2933;--text-sub:#52606D;
+--gray-1:#F4F6F7;--gray-2:#E9EDEF;--gray-3:#DDE3E6;--gray-4:#C4CDD2;--gray-5:#9AA5AB;--gray-6:#6C777D;--gray-7:#3E4C52;--gray-8:#2B363B;
+--line:#C4CDD2;--border:#DDE3E6;--surface:#F4F6F7;--dim:#9AA5AB;--r-s:10px;--r-box:10px;--bw:1px;--bw-main:2px;--ln-w:2px;--ln-c:#C9BCEB;}
+.slide:not(.cover):not(.divider)>h2.title{font-weight:400;color:var(--accent)}
+/* figure-parts */
+html:root{--tb-line:#DDE3E6;--chart-base:#C4CDD2;--chart-focus:#6D4FC2;}
+html .m-base{--s-fill:var(--gray-1);--s-line:var(--gray-1);--s-line-w:var(--bw);--s-ink:var(--text);--s-fx:none}
+html .m-main{--s-fill:var(--accent);--s-line:var(--accent);--s-line-w:var(--bw-main);--s-ink:#fff;--s-fx:none}
+html .m-rec{--s-fill:var(--accent-soft);--s-line:var(--accent-soft);--s-line-w:var(--bw);--s-ink:var(--accent-ink);--s-fx:none}
+html .m-alert{--s-fill:var(--alert-soft);--s-line:var(--alert);--s-line-w:var(--bw-main);--s-ink:var(--alert);--s-fx:none}
+html .m-alert-main{--s-fill:var(--alert);--s-line:var(--alert);--s-line-w:var(--bw-main);--s-ink:#fff;--s-fx:none}
+html table.tb th,html table.tb td{border-width:0 0 1px;border-style:solid;border-color:var(--gray-3)}
+html table.tb thead th{background:none;color:var(--accent);border:0;border-bottom:2px solid var(--accent)}
+html table.tb tbody tr:first-child>*{border-top:2px solid var(--accent)}
+html table.tb tbody th{background:none}
+html table.tb tr.t-pick>*{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+html table.tb tbody tr:has(+ tr.t-pick)>*{border-bottom:var(--bw-main) solid var(--accent)}
+.chart .c-gd{display:none}
+.chart[data-chart="bar"] .c-tick{visibility:hidden}
+/* figure-cover */
+html:root{--cover-bg:#FFFFFF;--cover-text:#4B2F95;--cover-title-x:72px;--cover-title-y:150px;--cover-title-w:640px;--cover-title-h:400px;--fs-cover:40pt;--cover-rule-color:#6D4FC2;
+--divider-bg:#FFFFFF;--divider-text:#4B2F95;--divider-x:252px;--divider-y:212px;--divider-h:100px;--fs-divider:36pt;}
+html .slide.cover{background-image:url("art_cover.svg");background-size:100% 100%;background-repeat:no-repeat}
+html .slide.cover .s{color:var(--text-sub)}
+html .slide.cover .pg{display:none}
+html .slide.divider{background-image:url("art_divider.svg");background-size:100% 100%;background-repeat:no-repeat}
+html .slide.divider h2.title{font-weight:700}
+html .slide.divider .pg,html .slide.divider .pg::before{color:#FFFFFF}
+.slide.divider .chno{position:absolute;left:96px;top:202px;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8F74DB 0%,#4E33A8 100%);color:#fff;font-size:var(--fs-big);font-weight:700}
+.slide.divider .trk{position:absolute;left:96px;width:760px;top:420px;display:grid;grid-template-columns:repeat(3,1fr)}
+.slide.divider .trk::before{content:"";position:absolute;left:16.67%;right:16.67%;top:31px;height:2px;background:var(--accent-line)}
+.slide.divider .trk span{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:var(--fs-body);color:var(--gray-6)}
+.slide.divider .trk .nd{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--accent-line)}
+.slide.divider .trk .nd .ic{width:30px;height:30px;color:var(--gray-5)}
+.slide.divider .trk .on{color:var(--accent);font-weight:700}
+.slide.divider .trk .on .nd{border-color:var(--accent);background:linear-gradient(135deg,#8F74DB 0%,#4E33A8 100%)}
+.slide.divider .trk .on .nd .ic{color:#fff}
+/* figure-kit: このテーマ固有の形（部品.html に見本、README の「テーマが持つ部品」に一覧）。名前は sf- で始める */
+/* 丸の札: <span class="sf-bdg"><svg class="ic" data-icon="…" data-icon-style="regular"></svg></span>。大きさは --d。
+   既定は紫のグラデーションに白いアイコン。.lt は白から淡い紫で紫のアイコン、.gr は灰、.al は朱 */
+.sf-bdg{--d:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--d);height:var(--d);border-radius:50%;background:linear-gradient(135deg,var(--accent-2) 0%,var(--accent) 100%);color:#fff}
+.sf-bdg .ic{width:calc(var(--d) * .54);height:calc(var(--d) * .54);color:inherit}
+.sf-bdg.lt{background:radial-gradient(circle at 35% 30%,#fff 0%,var(--accent-soft) 80%);border:1px solid var(--accent-line);color:var(--accent)}
+.sf-bdg.gr{background:radial-gradient(circle at 35% 30%,#fff 0%,var(--gray-2) 85%);border:1px solid var(--gray-3);color:var(--gray-6)}
+.sf-bdg.al{background:radial-gradient(circle at 35% 30%,#fff 0%,var(--alert-soft) 80%);border:1px solid var(--alert-line);color:var(--alert)}
+/* 工程の円: <div class="sf-node"><svg class="ic" …></svg></div>。白から淡い紫、紫の枠。変わらない工程は .same */
+.sf-node{--d:88px;flex:none;display:flex;align-items:center;justify-content:center;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff 0%,var(--accent-soft) 80%);border:2px solid var(--accent);color:var(--accent)}
+.sf-node .ic{width:calc(var(--d) / 2);height:calc(var(--d) / 2);color:inherit}
+.sf-node.same{border-color:var(--gray-4);background:radial-gradient(circle at 50% 30%,#fff 0%,var(--gray-1) 80%);color:var(--gray-5)}
+/* 数値の円: <div class="sf-ring"><svg class="ic" …></svg><span>指標</span><b>数値</b></div>。課題は .al（淡い朱）、改善後は .ok（淡い紫） */
+.sf-ring{--d:164px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--d);height:var(--d);border-radius:50%;font-size:var(--fs-sub);color:var(--text)}
+.sf-ring .ic{width:30px;height:30px;margin-bottom:4px}
+.sf-ring span{font-weight:700}
+.sf-ring b{font-size:var(--fs-lead);line-height:1.3;white-space:nowrap}
+.sf-ring.al{background:radial-gradient(circle at 50% 30%,#fff 0%,var(--alert-soft) 75%);border:2px solid var(--alert)}
+.sf-ring.al .ic,.sf-ring.al b{color:var(--alert)}
+.sf-ring.ok{background:radial-gradient(circle at 50% 30%,#fff 0%,var(--accent-soft) 75%);border:2px solid var(--accent)}
+.sf-ring.ok .ic,.sf-ring.ok b{color:var(--accent)}
+/* カード: <div class="sf-card">。白い面に灰の細い枠、上端に淡いグラデーション。見出しは h3.sf-h（丸の札と紫の文字） */
+.sf-card{border:1px solid var(--gray-3);border-radius:var(--r-box);background:linear-gradient(180deg,#F7F5FD 0px,#fff 110px)}
+.sf-h{display:flex;align-items:center;gap:12px;margin:0;font-size:var(--fs-h);font-weight:700;color:var(--accent)}
+/* 数値の札: <em class="sf-tag"><svg class="ic" …></svg><span>目標 月5件以下</span></em>。カードの見出しの右上 */
+.sf-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:16px;background:#fff;border:1px solid var(--accent-line);font-style:normal;font-size:var(--fs-sub);font-weight:700;color:var(--accent-ink);white-space:nowrap}
+.sf-tag .ic{width:20px;height:20px;color:var(--accent)}
+/* 結論の帯: <div class="sf-band"><svg class="ic" …></svg><span>…</span></div>。両端が丸く、中央が明るい淡い紫 */
+.sf-band{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:30px;font-size:var(--fs-h);font-weight:700;color:var(--accent-ink);background:linear-gradient(90deg,var(--accent-soft) 0%,#F8F6FD 50%,var(--accent-soft) 100%)}
+.sf-band .ic{width:28px;height:28px;color:var(--accent)}
+/* 小さな三角: 右向き <i class="sf-tri"></i>、下向き <i class="sf-tri d"></i>。線と同じ淡い紫 */
+.sf-tri{display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:13px solid var(--accent-line)}
+.sf-tri.d{border:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:13px solid var(--accent-line)}
+/* 現状と改善後の面: <div class="sf-pane now"> は淡い灰、<div class="sf-pane aft"> は淡い紫のグラデーション */
+.sf-pane{border-radius:var(--r-box)}
+.sf-pane.now{background:var(--gray-1)}
+.sf-pane.aft{background:linear-gradient(180deg,var(--accent-soft) 0%,#F8F6FD 100%)}

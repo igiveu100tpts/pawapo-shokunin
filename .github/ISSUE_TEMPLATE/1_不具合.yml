@@ -1,0 +1,63 @@
+name: 不具合の報告
+description: エラーが出る、動かない、書き出しが崩れるとき
+title: "[不具合] "
+labels: ["不具合"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **この Issue は公開リポジトリ上に投稿され、誰でも閲覧できます。** 会社名、顧客名、人の名前、実際の資料、実際の数字、API キーやパスワードを貼らないでください。画像やログを載せるときは、その部分を消すか、架空の内容に置き換えてください。
+
+        対応はベストエフォートで行います。個別の回答や修正をお約束するものではありません。
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きたか
+      placeholder: 例）PPTX に書き出すと、表の文字が枠からはみ出す
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 起きるまでの手順
+      placeholder: |
+        1. 〇〇と頼む
+        2. 画面の「エクスポート」を押す
+        3. 〇〇と表示される
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: どうなってほしかったか
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Mac
+        - Windows
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: パワポ職人の版
+      description: リポジトリの VERSION に書いてある番号
+      placeholder: 例）0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: エラーの表示
+      description: 手元のパスや名前が含まれていれば、消してから貼る
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 確認
+      options:
+        - label: 会社名、顧客名、人の名前、実際の資料や数字、秘密の情報を含めていない
+          required: true

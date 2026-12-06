@@ -1,0 +1,9 @@
+{
+  "layouts": {
+    "slide": "本文",
+    "cover": "表紙",
+    "divider": "章扉",
+    "blank": "白紙"
+  },
+  "font": "Yu Gothic"
+}

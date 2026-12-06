@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>使い方</title>
+<meta name="deck-mode" content="guide">
+<link rel="stylesheet" href="/_assets/deck.css">
+<style data-parts="コンサル・ミニマル・ブルー" data-kit="2">
+/* ラフと図の当たり、アイコン、データの図の写し（scripts/embed_parts.py が書く。テーマ「コンサル・ミニマル・ブルー」）。手で直さない。旧部品（library/parts.css）は入れていない。見た目はテーマのスタイル（.sh、.m-*、.tb）と、スライド全体や個別のページの style 要素で書く */
+/* ---- ラフと図の当たり（library/sketches.css） ---- */
+/* 構図のラフ（.area）と図の当たり（.sk）。どのデザインテーマでも使う汎用のライブラリ。色や大きさはテーマの変数で書く。
+   画面が自動で読み込む。足すときは、ここに sk- で始まるクラスで書く（1本のスライドの中だけで使うものは、その HTML の ＜style> に書く） */
+/* 領域: ＜div class="area">背景＜/div>。主役は .area.main。並べるときは .row / .col、自由な位置は .area.abs と style */
+.area{border:2px dashed #C9C2B8;border-radius:10px;background:#FAF8F5;color:#8A847C;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;text-align:center;padding:14px;font-size:22px;min-height:60px}
+.area.main{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.area.abs{position:absolute}
+/* 図の当たり（ラフのステップで、箱の中に図の形だけを描く。中身は入れない）。主役の箱の中では強調色の薄い色になる。
+   ここにあるのは出発点。ないものはスライドの ＜style> に sk- で始まるクラスで描き、灰色の面と点線の見た目にそろえる */
+.sk{width:100%}
+/* 図の当たりを置いた箱: 図を清書のときと同じ大きさで箱いっぱいに描き、仮の単語（.lbl）と部品のメモ（.note）は図に重ねて左上に置く */
+.area:has(> .sk){display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;justify-items:start;align-items:start;
+  text-align:left;padding:12px 16px}
+.area:has(> .sk) > .sk{grid-row:1/-1;grid-column:1;justify-self:stretch;align-self:stretch;min-height:0}
+.area:has(> .sk) > .lbl{grid-row:1;grid-column:1;z-index:1;font-size:18px;line-height:1.4;padding:2px 8px;border-radius:6px;
+  background:rgba(255,255,255,.82)}
+.area:has(> .sk) > .note{grid-row:2;grid-column:1;z-index:1;margin-top:4px}
+/* 矢羽: ＜div class="sk sk-chevs" style="--max:7">＜div class="sk-chev">＜b>ラベル＜/b>＜i>＜/i>＜i>＜/i>…＜/div>…＜/div>
+   ＜i> 1つが1段。--max に一番多い段の数を書くと、段の幅がそろい、行の長さで段の数の違いが見える */
+.sk-chevs{display:flex;flex-direction:column;justify-content:space-evenly;padding:0 4px}
+.sk-chev{display:flex;align-items:center;gap:6px}
+.sk-chev b{flex:0 0 88px;font-size:18px;font-weight:400;text-align:left}
+.sk-chev i{flex:0 0 auto;width:calc((100% - 94px) / var(--max,6) - 6px);height:64px;background:#E3DDD4;
+  clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,18% 50%)}
+.sk-chev i:first-of-type{clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.area.main .sk-chev i{background:var(--accent-line)}
+/* 図解の小さな当たり: よく使う図解8種の形だけを小さく描く。
+   ラフの箱（.area）に ＜div class="sk sk-cmp">…＜/div> のように置くか、図解の一覧や選択肢のカードに小さく置く。中の i が1つの面で、灰色。
+   i.on は強調色、i.sf は薄い強調色（主役の箱 .area.main の中でもそのまま）。大きさは親に合わせて伸びる（高さは親か style で決める）
+   比較 .sk-cmp（3列2段の表。i を6つ）、順序 .sk-seq（矢羽。i を並べる）、推移 .sk-line（svg の polyline。軸は枠の左と下）、
+   因果 .sk-cause（i、矢印の u、i）、構成 .sk-tree（上に i、下の div に i を並べる）、位置づけ .sk-quad（2×2。i を4つ）、
+   関係 .sk-venn（重なる楕円。i を2つ）、量の大小 .sk-bars（横棒。i に style="width:…%"） */
+.sk-cmp i,.sk-seq i,.sk-cause i,.sk-tree i,.sk-quad i,.sk-venn i,.sk-bars i{display:block;background:var(--border);font-style:normal}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.on{background:var(--accent)}
+:is(.sk-cmp,.sk-seq,.sk-cause,.sk-tree,.sk-quad,.sk-venn,.sk-bars) i.sf{background:var(--accent-line)}
+.sk-cmp{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.sk-seq{display:flex;align-items:center;gap:3px}
+.sk-seq i{flex:1;height:46%;clip-path:polygon(0 0,78% 0,100% 50%,78% 100%,0 100%,22% 50%)}
+.sk-line{display:block;border-left:2px solid var(--border);border-bottom:2px solid var(--border)}
+.sk-line polyline{fill:none;stroke:var(--accent);stroke-width:3.5;vector-effect:non-scaling-stroke}
+.sk-cause{display:flex;align-items:center}
+.sk-cause i{flex:1;height:52%;border-radius:4px}
+.sk-cause u{position:relative;width:30px;border-top:2.5px solid var(--dim)}
+.sk-cause u::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--dim)}
+.sk-tree{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sk-tree>i{width:32%;height:30%}
+.sk-tree>div{display:flex;gap:6px;width:100%;flex:1}
+.sk-tree>div i{flex:1;height:72%}
+.sk-quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1/1;width:auto;max-width:100%;justify-self:center;margin:0 auto}
+.sk-venn{position:relative}
+.sk-venn i{position:absolute;top:6%;width:50%;height:88%;border-radius:50%;opacity:.75}
+.sk-venn i:first-child{left:14%}
+.sk-venn i:last-child{right:14%}
+.sk-bars{display:flex;flex-direction:column;justify-content:space-around;border-left:2px solid var(--border)}
+.sk-bars i{height:15%}
+/* ---- アイコンとデータの図（library/kit.css） ---- */
+/* スライドに埋め込む見た目。アイコンと、データから描く図（library/charts.js）。
+   scripts/embed_parts.py が、ラフと図の当たり（sketches.css）と一緒に、スライドの ＜style data-parts data-kit> に写す。
+   図形、線、表の見た目は assets/deck.css の「スタイル」にある。 */
+/* ===== アイコン（Fluent UI System Icons） =====
+   ＜svg class="ic" data-icon="person">＜/svg> と書き、scripts/embed_icons.py で中身を埋め込む。
+   大きさは Fluent の枠（余白込み）で指定する。色は color で変える */
+.ic{width:48px;height:48px;flex:none;fill:currentColor;color:var(--dim);display:block}
+.ic.s{width:32px;height:32px}
+.ic.l{width:72px;height:72px}
+.ic.xl{width:110px;height:110px}
+.ic.o{color:var(--accent)}
+.ic.r{color:var(--alert)}
+.ic.k{color:var(--ink)}
+.ic.w{color:var(--on-accent)}
+
+/* ===== データから描く図（library/charts.js）=====
+   ＜div class="chart" data-chart="＜型>" style="width:..px;height:..px">＜script type="application/json">{データ}＜/script>＜/div>。
+   座標は charts.js が計算し、色と文字の大きさはここで決める。強調は .on（強調色）、合計は濃い青、目標は強調の薄い面。
+   データの JSON を読めないときは、箱に data-chart-error が付き、赤い枠で知らせる */
+.chart{position:relative;flex:none;align-self:center}
+.chart>svg{display:block;overflow:visible}
+.chart[data-chart-error]{outline:2px dashed var(--alert)}
+.chart text{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-hd{font-size:var(--fs-note);font-weight:700;fill:var(--text)}   /* 見出しは黒い文字と黒い下線 */
+.chart .c-hdl{stroke:var(--gray-8);stroke-width:2}
+.chart .c-rl{fill:var(--gray-7)}
+.chart .c-rlt{font-weight:700;fill:var(--on-dark)}
+.chart .c-rlu,.chart .c-tick{font-size:var(--fs-code)}
+.chart .c-rlu{fill:var(--on-dark)}
+.chart .c-gd{stroke:var(--border);stroke-width:1}
+.chart .c-ax{stroke:var(--text-sub);stroke-width:1.5}
+.chart .c-con{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-bar{fill:var(--chart-base,var(--dim))}
+.chart .c-bar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-bar.neg{fill:var(--gray-3);stroke:var(--gray-5);stroke-width:1}
+.chart .c-bar.on.neg{fill:var(--alert);stroke:none}   /* 強調した減少は課題の赤（意1） */
+.chart .c-tot{fill:var(--gray-7)}
+.chart .c-tgt{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.chart .c-in{fill:var(--on-accent);font-weight:700}
+.chart .c-in.k{fill:var(--on-dark)}   /* 灰色や --accent-ink の濃い面の上 */
+.chart .c-in.dk{fill:var(--text)}
+.chart .c-tgin{fill:var(--accent-ink);font-weight:700}
+.chart .c-val{font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-tl{stroke:var(--text-sub);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-gap{stroke:var(--accent);stroke-width:3}
+.chart .c-gap.ng{stroke:var(--alert)}
+.chart .c-dif{font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round}
+.chart .c-dif.ng{fill:var(--alert)}
+/* 面積図（mekko）: 区分は灰色の濃淡（c-m1 明るい 〜 c-m5 濃い）、強調する区分は強調色。処置の濃さは c-mk（strong 濃い青、mid 薄い青、none 白） */
+.chart .c-m{stroke:var(--page-bg);stroke-width:2}
+.chart .c-m.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-m.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-m.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-m.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-m.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-m.c-m6{fill:var(--chart-6,var(--gray-7))}
+.chart .c-m.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-m.pr{fill:var(--accent-2)}
+.chart .c-mk{stroke:var(--accent-ink);stroke-width:1}
+.chart .c-mk.strong{fill:var(--accent-ink)} .chart .c-mk.mid{fill:var(--accent-line)} .chart .c-mk.none{fill:var(--card-bg)}
+.chart .c-sn{font-weight:700;fill:var(--text)} .chart .c-sn.on{fill:var(--accent)}
+.chart .c-cn{font-weight:700;fill:var(--text)}
+.chart .c-ghost{fill:none;stroke:var(--text-sub);stroke-width:1.2;stroke-dasharray:5 4}
+.chart .c-brace{fill:none;stroke:var(--text-sub);stroke-width:1.2}
+/* 散布図（scatter）: 点は灰色、強調は強調色。軌跡は線、目安の線は強調色。線分は始まり●と終わり◆ */
+.chart .c-dot{fill:var(--chart-base,var(--gray-7))} .chart .c-dot.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-path{fill:none;stroke:var(--dim);stroke-width:2.5;stroke-linejoin:round} .chart .c-path.on{stroke:var(--accent);stroke-width:3.5}
+.chart .c-curve{fill:none;stroke:var(--accent);stroke-width:3}
+.chart .c-curvet{font-size:var(--fs-code);font-weight:700;fill:var(--accent)}
+.chart .c-seg{stroke:var(--gray-7);stroke-width:2} .chart .c-seg.on{stroke:var(--accent)}
+.chart .c-axl{font-size:var(--fs-code);font-weight:700;fill:var(--text)}
+.chart .c-yr{font-size:var(--fs-code)} .chart .c-yr.on{fill:var(--accent);font-weight:700}
+.chart .c-pl{font-size:var(--fs-code);font-weight:700;fill:var(--text)} .chart .c-pl.on{fill:var(--accent)}
+.chart .c-note{fill:var(--text);paint-order:stroke;stroke:var(--page-bg);stroke-width:4px;stroke-linejoin:round} .chart .c-note.on{fill:var(--accent);font-weight:700}
+.chart .c-tag{fill:var(--card-bg);stroke:var(--accent);stroke-width:1.5}
+.chart .c-tagt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+/* 積み上げ面（area）: 区分は灰色の濃淡、強調する区分は強調色。予測の側（.fc）は薄く。境目は縦の破線 */
+.chart .c-ar{stroke:var(--page-bg);stroke-width:1} .chart .c-ar.c-m1{fill:var(--chart-1,var(--gray-2))} .chart .c-ar.c-m2{fill:var(--chart-2,var(--gray-3))} .chart .c-ar.c-m3{fill:var(--chart-3,var(--gray-4))} .chart .c-ar.c-m4{fill:var(--chart-4,var(--gray-5))} .chart .c-ar.c-m5{fill:var(--chart-5,var(--gray-6))} .chart .c-ar.on{fill:var(--chart-focus,var(--accent))}
+.chart .c-ar.fc{opacity:.5}
+.chart .c-ln{fill:none;stroke:var(--chart-base,var(--dim));stroke-width:3;stroke-linejoin:round} .chart .c-ln.on{stroke:var(--chart-focus,var(--accent));stroke-width:4} .chart .c-ln.fc{stroke-dasharray:7 5} .chart .c-ln.on[class]{stroke:var(--chart-focus,var(--accent))}
+.chart .c-cut{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 5}
+.chart text.c-cl{font-weight:700;fill:var(--text);stroke:none}
+/* 並べた小さなグラフ（multiples）: 項目の矢羽、行の名前の楕円、減り幅の矢印と札（赤）、吹き出し（注目の黄色）、右の大きな矢印 */
+.chart .c-chev{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-chevt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-ov{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2}
+.chart .c-ovt{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-drop{stroke:var(--alert);stroke-width:1.5} .chart .c-droph{fill:var(--alert)}
+.chart .c-badge{fill:var(--alert)} .chart .c-badget{font-size:var(--fs-code);font-weight:700;fill:var(--on-accent)}
+.chart .c-bb{fill:var(--highlight);stroke:var(--marker-line);stroke-width:1} .chart .c-bb.tail{stroke:none}
+.chart .c-bbt{font-size:var(--fs-code);fill:var(--text)}
+.chart .c-bigarr{fill:var(--accent-line)}
+.chart .c-act{font-size:var(--fs-code);fill:var(--text)}
+/* 段を縦軸にしたスケジュール（schedule）: 段は下向きの矢羽（強調の薄い面）、段の境目は破線。活動は矢印か矢羽の帯。未定は破線、強調は強調色 */
+.chart .c-yh{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1} .chart .c-yht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-qh{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1} .chart .c-qht{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-vl{stroke:var(--gray-4);stroke-width:1} .chart .c-frame{fill:none;stroke:var(--gray-6);stroke-width:1.2}
+.chart .c-vd{stroke:var(--gray-5);stroke-width:1;stroke-dasharray:4 4}
+.chart .c-step{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2} .chart .c-stept{font-size:var(--fs-code);font-weight:700;fill:var(--accent-ink)}
+.chart .c-sep{stroke:var(--gray-6);stroke-width:1.2;stroke-dasharray:6 4}
+.chart .c-act2{stroke:var(--gray-7);stroke-width:1.5} .chart .c-act2.dash{stroke-dasharray:5 4} .chart .c-act2.on{stroke:var(--accent);stroke-width:2.5}
+.chart .c-acth{fill:var(--gray-7)} .chart .c-acth.on{fill:var(--accent)}
+.chart .c-actt{font-size:var(--fs-code);fill:var(--text)} .chart .c-actt.on{fill:var(--accent);font-weight:700}
+.chart .c-pent{fill:var(--accent-faint);stroke:var(--accent-line);stroke-width:1.2} .chart .c-pent.dash{fill:var(--card-bg);stroke:var(--accent);stroke-dasharray:5 3} .chart .c-pent.on{fill:var(--accent);stroke:var(--accent)}
+.chart .c-pentt{font-size:var(--fs-code);fill:var(--text)} .chart .c-pentt.on{fill:var(--on-accent);font-weight:700}
+
+/* 系列の色。既定は、灰の濃淡と、強調する1つだけ強調色。変数で変えられる。
+   --chart-1 〜 --chart-6: 区分の色（割合、面積図、積み上げ面。1 が明るい、6 が濃い）
+   --chart-s1 〜 --chart-s6: 折れ線の系列ごとの色（書かなければ、どの系列も --chart-base）
+   --chart-base: 棒、点、折れ線の色。--chart-focus: 強調する1つの色
+   変える場所: テーマの tokens.css の :root（スライド内の全グラフ）、スライドの ＜style>、グラフの箱の style（そのグラフだけ）。
+   値は #RRGGBB か rgb() で書く（color-mix() などは、PPTX の書き出しが読めない）。
+   決まった組み合わせ: ＜div class="chart" data-palette="accent"> は、テーマの --chart-accent-1 〜 6（強調色の濃淡）を当てる。
+   data-palette="gray" は、テーマが色を決めていても、灰の濃淡に戻す */
+.chart[data-palette="accent"]{--chart-1:var(--chart-accent-1,var(--gray-2));--chart-2:var(--chart-accent-2,var(--gray-3));--chart-3:var(--chart-accent-3,var(--gray-4));--chart-4:var(--chart-accent-4,var(--gray-5));--chart-5:var(--chart-accent-5,var(--gray-6));--chart-6:var(--chart-accent-6,var(--gray-7));--chart-s1:var(--chart-accent-6,var(--gray-7));--chart-s2:var(--chart-accent-5,var(--gray-6));--chart-s3:var(--chart-accent-4,var(--gray-5));--chart-s4:var(--chart-accent-3,var(--gray-4));--chart-s5:var(--chart-accent-2,var(--gray-3));--chart-s6:var(--chart-accent-1,var(--gray-2));--chart-base:var(--chart-accent-4,var(--dim))}
+.chart[data-palette="gray"]{--chart-1:var(--gray-2);--chart-2:var(--gray-3);--chart-3:var(--gray-4);--chart-4:var(--gray-5);--chart-5:var(--gray-6);--chart-6:var(--gray-7);--chart-s1:var(--gray-5);--chart-s2:var(--gray-5);--chart-s3:var(--gray-5);--chart-s4:var(--gray-5);--chart-s5:var(--gray-5);--chart-s6:var(--gray-5);--chart-base:var(--dim);--chart-focus:var(--accent)}
+/* 棒、割合、折れ線: 棒は c-bar（強調は .on）。割合の区分は面積図と同じ c-m の灰の濃淡。折れ線は灰、強調する系列だけ強調色で太く */
+.chart .c-un{font-size:var(--fs-note);fill:var(--text-sub)}
+.chart .c-nm{font-size:var(--fs-note);fill:var(--text)} .chart .c-nm.on{font-weight:700;fill:var(--accent)}
+.chart .c-sgm,.chart .c-pie{stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-li{fill:none;stroke:var(--chart-base,var(--gray-5));stroke-width:2;stroke-linejoin:round}
+.chart .c-li.c-s1,.chart .c-ln.c-s1{stroke:var(--chart-s1,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s2,.chart .c-ln.c-s2{stroke:var(--chart-s2,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s3,.chart .c-ln.c-s3{stroke:var(--chart-s3,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s4,.chart .c-ln.c-s4{stroke:var(--chart-s4,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s5,.chart .c-ln.c-s5{stroke:var(--chart-s5,var(--chart-base,var(--gray-5)))} .chart .c-li.c-s6,.chart .c-ln.c-s6{stroke:var(--chart-s6,var(--chart-base,var(--gray-5)))}
+.chart .c-li.on{stroke:var(--chart-focus,var(--accent));stroke-width:3}
+/* 棒と折れ線を1つに（combo）: 棒は c-cb1〜3、折れ線は c-cl。変数で変えられる */
+.chart .c-cb1{fill:var(--chart-c1,var(--gray-4))} .chart .c-cb2{fill:var(--chart-c2,var(--accent))} .chart .c-cb3{fill:var(--chart-c3,var(--accent-line))}
+.chart .c-cl{fill:none;stroke:var(--chart-cl,var(--gray-7));stroke-width:2;stroke-linejoin:round}
+.chart .c-clp{fill:var(--chart-cl,var(--gray-7));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp{fill:var(--chart-base,var(--gray-5));stroke:var(--page-bg);stroke-width:1.5}
+.chart .c-lp.on{fill:var(--chart-focus,var(--accent));stroke:var(--page-bg);stroke-width:1.5}
+/* 実績と予測の境目（split）: 予測の側の棒を薄く、線を破線にする */
+.chart .c-bar.fc,.chart .c-cb1.fc,.chart .c-cb2.fc,.chart .c-cb3.fc{fill-opacity:.55} .chart .c-li.fc,.chart polyline.c-cl.fc{stroke-dasharray:7 5}
+</style>
+<style>
+/* スライド全体で使う見た目。1ページだけで使う見た目は、そのページの <section> の中に <style> を置き、ページの id で絞って書く（#cover .x{…}） */
+</style>
+<style data-guide>
+/* このページ専用の見た目: 読み手の不安を吹き出しで受け、題名で答える */
+.slide:not(.cover){--title-y:74px;--title-h:62px;--rule-w:0px;--lead-y:150px;--lead-h:0px;--fs-title:var(--fs-num);background:#FFFBF4;color:#1F2A44}
+.slide:not(.cover) h2.title{justify-content:center;align-items:center;text-align:center;color:#1F2A44;font-weight:800}
+.gd-worry{position:absolute;left:50%;top:20px;transform:translateX(-50%);padding:7px 24px;border-radius:999px;background:#FF6B5E;color:#fff;font-size:var(--fs-body);font-weight:700;line-height:1.35;white-space:nowrap}
+.gd-worry::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#FF6B5E}
+.gd-c1{--t:#FFEDE9;--k:#E5483B}.gd-c2{--t:#FFF5DF;--k:#B86E00}.gd-c3{--t:#E0F6F2;--k:#0B7A6E}.gd-c4{--t:#E8ECFF;--k:#3650CC}
+.gd-cards{display:grid;gap:var(--gap-m);height:100%}.gd-cards.n4{grid-template-columns:repeat(4,1fr)}.gd-cards.n3{grid-template-columns:repeat(3,1fr)}.gd-cards.n2{grid-template-columns:repeat(2,1fr)}
+.gd-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--t);border-radius:16px;padding:var(--gap-m) var(--gap-s);min-width:0}
+.gd-card.h{display:grid;align-items:center;gap:var(--gap-m);padding:var(--gap-s) var(--gap-m)}
+.gd-pic{width:100%}.gd-pic svg{display:block;width:100%;height:auto}
+.gd-nm{margin-top:var(--gap-s);font-size:var(--fs-h);font-weight:800;color:var(--k)}.gd-card.h .gd-nm{margin-top:0}
+.gd-card p{margin:var(--gap-xs) 0 0;font-size:var(--fs-body);line-height:1.45;text-align:center;font-weight:600}.gd-card.h p{text-align:left}
+.gd-say{position:relative;width:100%;box-sizing:border-box;margin-top:var(--gap-l);padding:var(--gap-m) var(--gap-xs);background:#fff;border-radius:12px;text-align:center;font-size:var(--fs-body);font-weight:700;line-height:1.5;white-space:nowrap}
+.gd-say::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fff}
+.gd-res{margin-top:var(--gap-l);padding:var(--gap-xs) var(--gap-m);border-radius:999px;background:var(--k);color:#fff;font-size:var(--fs-body);font-weight:700;white-space:nowrap}
+.gd-band{display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;background:#1F2A44;color:#fff;font-size:var(--fs-h);font-weight:700}
+.gd-note{margin:var(--gap-s) 0 0;text-align:center;font-size:var(--fs-sub);color:#5A6275}
+.gd-pic img{display:block;width:100%;height:100%;object-fit:contain}
+#tanomu .gd-pic{height:176px;display:flex;align-items:center;justify-content:center}#tanomu .gd-pic img{width:auto;height:auto;max-height:100%}#tanomu .gd-c1 img{max-width:100%}#tanomu .gd-c2 img{max-width:100%}#tanomu .gd-c3 img{max-width:86%}#tanomu .gd-c4 img{max-width:74%}#naosu .gd-pic{height:130px}#pptx .gd-pic{height:215px}#theme .gd-pic,#komattara .gd-pic{height:190px;width:270px}
+#export .gd-pic{position:relative;width:96px;height:116px}#export .ft{position:absolute;left:0;right:0;top:79.3%;transform:translateY(-50%);text-align:center;color:#fff;font-size:var(--fs-note);font-weight:800;line-height:1}
+#theme .gd-band{height:76px}#theme .gd-band .t{width:132px;height:66px;margin-right:var(--gap-m)}#theme .gd-band img{display:block;width:100%;height:100%;object-fit:contain}
+/* 配置の調整 */
+section#cover{--fs-cover:72px;--fs-cover-sub:26px}
+section#cover .ct{position:absolute;left:64px;top:0;width:470px;height:720px;display:flex;flex-direction:column;justify-content:center;padding:0}
+section#cover .m{margin:0;line-height:1.25;white-space:nowrap}
+section#cover .s{margin:var(--gap-l) 0 0;white-space:nowrap}
+section#cover .blob{left:560px;top:48px;width:624px;height:624px}
+section#cover .art{left:495px;top:186px;width:735px;height:534px;object-position:center bottom}
+section#naosu .wrap{grid-template-columns:830px 1fr;align-items:stretch;height:auto;position:relative;top:50%;transform:translateY(-50%)}
+section#naosu .side{height:100%}section#naosu .gd-card.h{flex:1;min-height:0;grid-template-columns:128px 1fr;padding:var(--gap-s) var(--gap-m)}
+section#naosu .gd-pic{height:124px}section#naosu .tip{left:285px;top:154px}
+section#export .wrap{align-items:stretch}section#export .left{justify-content:center}section#export .ar{align-self:center}
+section#export .right{height:100%}section#export .gd-card.h{flex:1;min-height:0;grid-template-columns:112px 1fr}section#export .gd-pic{width:108px;height:130px}
+section#pptx .gd-pic,section#theme .gd-pic,section#komattara .gd-pic{width:100%;height:210px;display:flex;align-items:center;justify-content:center}
+section#pptx .gd-pic img,section#theme .gd-pic img,section#komattara .gd-pic img{width:auto;height:auto;max-width:100%;max-height:100%}
+section#pptx .gd-c1 img{max-width:86%}section#pptx .gd-c4 img{max-width:62%}
+section#theme .gd-c1 img{max-width:90%}section#theme .gd-c2 img,section#theme .gd-c3 img{max-width:74%}
+section#komattara .gd-c4 img{max-height:92%}section#komattara .gd-c1 img{max-height:84%}section#komattara .gd-c3 img{max-height:88%}
+/* イラストの大きさの調整 */
+section#cover{--fs-cover:60px;--fs-cover-sub:24px}
+section#cover .ct{left:96px;width:500px}
+section#cover .blob{left:668px;top:128px;width:464px;height:464px}
+section#cover .art{left:640px;top:172px;width:520px;height:376px;object-position:center}
+section#tanomu .body,section#pptx .body,section#theme .body,section#komattara .body{display:flex;flex-direction:column;justify-content:center}
+section#tanomu .gd-cards,section#pptx .gd-cards,section#theme .gd-cards,section#komattara .gd-cards{height:auto}
+section#tanomu .gd-card,section#pptx .gd-card,section#theme .gd-card,section#komattara .gd-card{padding:var(--gap-l) var(--gap-s)}
+section#tanomu .gd-pic{height:136px}section#tanomu .gd-c1 img,section#tanomu .gd-c2 img{max-width:86%}section#tanomu .gd-c3 img{max-width:70%}section#tanomu .gd-c4 img{max-width:58%}
+section#naosu .gd-card.h{grid-template-columns:104px 1fr}section#naosu .gd-pic{height:92px}
+section#export .gd-card.h{grid-template-columns:100px 1fr}section#export .gd-pic{width:94px;height:112px}section#export .gd-pic img{object-position:center}section#export .ft{font-size:13px;letter-spacing:.02em}
+section#pptx .gd-pic,section#theme .gd-pic,section#komattara .gd-pic{height:140px}
+section#pptx .gd-c1 img{max-width:60%}section#pptx .gd-c4 img{max-width:40%}
+section#theme .gd-c1 img{max-width:66%}section#theme .gd-c2 img,section#theme .gd-c3 img{max-width:50%}
+section#komattara .gd-c4 img,section#komattara .gd-c1 img,section#komattara .gd-c3 img{max-height:100%}section#komattara .gd-c3 img{max-height:92%}
+</style>
+</head>
+<body>
+
+<div class="open-hint" style="margin:16px;padding:12px 16px;border:2px solid #262626;border-radius:8px;background:#F5F5F5;font:16px/1.6 sans-serif">
+  このファイルは確認用のサーバーから開く: <code>python3 &lt;pawapo-shokunin スキル&gt;/scripts/serve.py</code> を動かし、<a href="http://127.0.0.1:8790/">http://127.0.0.1:8790/</a> の一覧から選ぶ。
+</div>
+
+<section class="deck-info">
+  <h1 class="deck-name">使い方</h1>
+  <!-- 欄。伝え方はシーン（presets/content/）、テーマはデザインテーマ（themes/）の名前。目的、読み手・場面はストーリーラインの前に、ストーリーラインはねらいの前に必須。ほかは任意（空なら既定）。プロジェクトはスライドの一覧でまとめる名前（定例のような続きものも、ここに同じ名前を書く。空ならフォルダから決める）。
+       書いてあるものは決まっていること。迷っていることは下の「未定」に書く -->
+  <dl>
+    <dt>伝え方</dt><dd>基本</dd>
+    <dt>テーマ</dt><dd>コンサル・ミニマル・ブルー</dd>
+    <dt>目的</dt><dd>初めて使う人が、大まかな使い方をすぐにつかめる。詳しい操作は実際に作りながら覚えてもらう</dd>
+    <dt>読み手・場面</dt><dd>セットアップを終えて初めて画面を開いた人。Claude Code や Codex は触ったことがあり、このスキルは初めて。メニューの「ヘルプ」から1人で読み、迷ったときに読み返す</dd>
+    <dt>ストーリーライン</dt><dd><p>こんなスライドが作れます（実物を最初に見せる）。</p><p>使い方は簡単で、ゼロから考える、資料を元に作る、直す、ページを足す、のどれも、やりたいことをそのまま AI に頼むだけです。考えがまとまっていないときは、目的や構成から一緒に考えることもできます。</p><p>できたら画面で見て、「ここをこう直して」と伝えれば直ります。文字はその場で自分でも直せます。</p><p>仕上がったら、エクスポートのボタンから PowerPoint、PDF、ストック化を選びます。ストックに残したページは、次の資料で使い回せます。</p><p>PowerPoint との行き来も柔軟で、今ある PPTX からの取り込みや、PPTX の直接編集もできます。</p><p>テーマ、基本ルール、シーン、ストックはチームで共有できて、全員が同じ基準で作れます。</p><p>困ったら、ここを見てください。</p></dd>
+    <dt>制約</dt><dd>作り込みを前提に見せる。5つのステップは前に出さず、p3 の「ゼロから考える」で触れるだけにする。細かいキー操作や画面の説明は載せない。ヘルプからは概要を挟まず1ページ目を開く</dd>
+    <dt>プロジェクト</dt><dd></dd>
+    <dt>手本</dt><dd></dd>
+  </dl>
+  <!-- ストーリーラインの組み立ての理由は、ストーリーラインの欄の中に段落で書いてよい -->
+  <div class="notes">
+    <!-- 前提のメモ。見出し（h2）は次の3つ。中身のない見出しは画面に出ない。 -->
+    <h2>スライドの決まり</h2>
+    <!-- 複数のページにかかる決まり: 文体、用語と表記、そろえ方（見出しの形、色の意味）、ページをまたいでそろえる文とその場所（例: 工程のページのタイトル＝全体像のページの一言、章扉の題＝章を指す札＝data-chapter。用語を変えるときに一緒に直す）、進め方。スライドの指定として、伝え方やテーマより優先する。Claude は毎回読む -->
+    <p>メッセージングのルールを守る。見た目は視覚重視で、色とイラストを積極的に使う（装飾を控えるデザインの決まりより、この指定を優先する）。言葉の硬さは標準。各ページの上に読み手の不安や期待を吹き出しで置き、タイトルで答える。リード文は置かない。語尾はそろえすぎず、「！」も使う。図の中の見出しは名詞で書く。</p>
+    <h2>未定</h2>
+    <!-- スライド全体で、まだ決まっていないこと。決まったら消して、該当する欄か「スライドの決まり」に移す -->
+    <h2>経緯と資料</h2>
+    <!-- 背景、資料へのリンク、やめたこと（理由と一緒に）。画面では既定でたたむ -->
+  </div>
+</section>
+
+<main class="deck">
+
+<!-- ページ: <section class="slide" id="英数字の短い名前" data-stage="ねらい|ラフ|作り込み" data-chapter="章（任意）">
+     id はページを足しても変わらない名前（画像の名前、メモの中の参照、ページの CSS に使う）。grid、overview、flow は使わない。
+     ページのメモ（aside.memo）は、いまのページの説明書。見出しは <b>中身</b>（扱う範囲、例の題材、ほかのページとのつながり）、<b>構図</b>、<b>素材</b>、<b>言葉</b>、<b>未定</b>、<b>やめたこと</b>（「やめた案：理由」の1行とボツの画像のパス）の6つを1回ずつ、箇条は入れ子で:
+       <aside class="memo"><ul><li><b>中身</b><ul><li>…</li></ul></li><li><b>構図</b><ul><li>…</li></ul></li></ul></aside>
+     いまの状態だけを書き、決め直したら書き換える（日付や「のちに」は書かない）。目安は600字。ほかのページは id で指す。
+     書いてあるものは決まっていること。Claude が足したものは、項目の行末に「（Claudeの案）」と付ける。
+     ナレーションは <aside class="narr" data-audio="audio/<id>.mp3"><p>…</p></aside>（任意。PPTX ではノートに入る）。
+     本編に出さない作例のページは data-role="素材"、悪い例の文や縮小図などの点検から外す要素は data-check="off"。 -->
+<section class="slide cover" id="cover" data-stage="作り込み">
+  <style>#cover{--cover-bg:#FFFBF4;--cover-text:#1F2A44;--cover-title-x:64px;--cover-title-w:640px}#cover .blob{position:absolute;left:610px;top:40px;width:640px;height:640px;border-radius:50%;background:#FFEDE9}#cover .art{position:absolute;left:600px;top:110px;width:650px;height:500px;object-fit:contain}#cover .ct{z-index:1}#cover .m{font-weight:800}#cover .s{color:#E5483B;font-weight:700}</style>
+  <div class="blob"></div><img class="art" src="使い方_画像/illust/cover.png" alt="">
+  <div class="ct"><h2 class="m">パワポ職人の<br>使い方</h2><p class="s">実務で使えるAIスライドの作り方</p></div>
+  <aside class="aim">このスライドが、パワポ職人の使い方を手早くつかむためのものだと分かる（Claudeの案）</aside>
+</section>
+
+<section class="slide nolead" id="jitsubutsu" data-stage="作り込み">
+  <style>#jitsubutsu .ex{display:grid;grid-template-columns:repeat(3,350px);justify-content:center;gap:10px var(--gap-xl)}#jitsubutsu figure{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;margin:0;min-width:0}#jitsubutsu img{display:block;width:350px;aspect-ratio:16/9;border-radius:10px;box-shadow:0 3px 12px rgba(31,42,68,.16)}#jitsubutsu figcaption{padding:2px 16px;border-radius:999px;background:var(--k);color:#fff;font-size:var(--fs-sub);font-weight:700;line-height:1.35}#jitsubutsu .gd-band{margin-top:var(--gap-s);height:44px}</style>
+  <div class="gd-worry">本当に仕事で使える品質？</div>
+  <h2 class="title">提案も報告も、実務で使える仕上がりです</h2>
+  <div class="body"><div class="ex"><figure class="gd-c1"><img src="使い方_画像/master-schedule.png" alt="スケジュールのページ例"><figcaption>スケジュール</figcaption></figure><figure class="gd-c2"><img src="使い方_画像/gyomu-flow.png" alt="業務フローのページ例"><figcaption>業務フロー</figcaption></figure><figure class="gd-c3"><img src="使い方_画像/positioning.png" alt="ポジショニングのページ例"><figcaption>ポジショニング</figcaption></figure><figure class="gd-c4"><img src="使い方_画像/toshi-koka.png" alt="投資対効果のページ例"><figcaption>投資対効果</figcaption></figure><figure class="gd-c1"><img src="使い方_画像/gyoseki-suii.png" alt="業績推移のページ例"><figcaption>業績推移</figcaption></figure><figure class="gd-c2"><img src="使い方_画像/teian-gaiyo.png" alt="提案概要のページ例"><figcaption>提案概要</figcaption></figure></div><div class="gd-band">約50種類の見本ページを土台にできます</div></div>
+  <aside class="aim">実物を見て、こんなスライドが作れるのかと期待する（Claudeの案）</aside>
+  <aside class="memo"><ul><li><b>素材</b><ul><li>デフォルトのストックを撮った画像。題材はすべて架空</li></ul></li></ul></aside>
+</section>
+
+<section class="slide nolead" id="tanomu" data-stage="作り込み">
+  <div class="gd-worry">うまく指示を書けるか不安…</div>
+  <h2 class="title">難しい指示は不要。普段の言葉で頼めます</h2>
+  <div class="body"><div class="gd-cards n4"><div class="gd-card gd-c1"><div class="gd-pic"><img src="使い方_画像/illust/zero.png" alt=""></div><div class="gd-nm">ゼロから相談</div><div class="gd-say">「〇〇の提案スライドを<br>一緒に考えたい」</div><div class="gd-res">目的と構成から整理</div></div><div class="gd-card gd-c2"><div class="gd-pic"><img src="使い方_画像/illust/doc.png" alt=""></div><div class="gd-nm">資料から作成</div><div class="gd-say">「この資料から<br>スライドを作って」</div><div class="gd-res">資料を読んで作成</div></div><div class="gd-card gd-c3"><div class="gd-pic"><img src="使い方_画像/illust/fix.png" alt=""></div><div class="gd-nm">ページの修正</div><div class="gd-say">「3ページ目の図を<br>比較できる形に直して」</div><div class="gd-res">指定ページだけ修正</div></div><div class="gd-card gd-c4"><div class="gd-pic"><img src="使い方_画像/illust/add.png" alt=""></div><div class="gd-nm">ページの追加</div><div class="gd-say">「このスライドに<br>費用のページを足して」</div><div class="gd-res">同じ見た目で追加</div></div></div></div>
+  <aside class="aim">ゼロから、資料から、直す、足すのどれも、やりたいことをそのまま頼めばいいと分かる（Claudeの案）</aside>
+</section>
+
+<section class="slide nolead" id="naosu" data-stage="作り込み">
+  <style>#naosu .wrap{display:grid;grid-template-columns:790px 1fr;gap:var(--gap-l);height:100%;align-items:center}#naosu .win{position:relative;border-radius:12px;overflow:hidden;background:#1F2A44;box-shadow:0 5px 18px rgba(31,42,68,.24)}#naosu .dots{display:flex;gap:7px;padding:10px 14px}#naosu .dots i{width:11px;height:11px;border-radius:50%;background:#FF6B5E}#naosu .dots i:nth-child(2){background:#F5A623}#naosu .dots i:nth-child(3){background:#12A594}#naosu .win img{display:block;width:100%}#naosu .tip{position:absolute;left:300px;top:232px;padding:9px 20px;border-radius:12px;background:#FF6B5E;color:#fff;font-size:var(--fs-body);font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(31,42,68,.3)}#naosu .tip::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:#FF6B5E}#naosu .side{display:flex;flex-direction:column;gap:var(--gap-m)}#naosu .gd-card.h{grid-template-columns:150px 1fr;min-height:216px}</style>
+  <div class="gd-worry">手直しで、かえって手間が増えない？</div>
+  <h2 class="title">細かい手直しも、言葉で伝えるだけ！</h2>
+  <div class="body"><div class="wrap"><div class="win"><div class="dots"><i></i><i></i><i></i></div><img src="使い方_画像/画面_1枚.png" alt="確認用の画面"><div class="tip">「このグラフの色を変えて」</div></div><div class="side"><div class="gd-card gd-c1 h"><div class="gd-pic"><img src="使い方_画像/illust/ask.png" alt=""></div><div><div class="gd-nm">AI に依頼</div><p>画面を見ながら、<br>修正内容を<br>言葉で伝える</p></div></div><div class="gd-card gd-c3 h"><div class="gd-pic"><img src="使い方_画像/illust/fix.png" alt=""></div><div><div class="gd-nm">文字を直接編集</div><p>「文字を直す」<br>ボタンを押して、<br>その場で修正する</p></div></div></div></div></div>
+  <aside class="aim">できたものは画面で見て、言葉で頼むか、その場で文字を直せば仕上がると分かる（Claudeの案）</aside>
+</section>
+
+<section class="slide nolead" id="export" data-stage="作り込み">
+  <style>#export .wrap{display:grid;grid-template-columns:600px 22px 1fr;gap:var(--gap-m);height:100%;align-items:center}#export .left{display:flex;flex-direction:column;align-items:center;background:#FFF5DF;border-radius:16px;padding:var(--gap-m)}#export .btnrow{display:flex;align-items:center;gap:var(--gap-s);font-size:var(--fs-body);font-weight:700}#export .btn{height:46px;border-radius:8px;box-shadow:0 2px 7px rgba(31,42,68,.2)}#export .down{width:28px;height:18px;margin:var(--gap-s) 0}#export .pop{display:block;width:520px;border-radius:12px;box-shadow:0 4px 16px rgba(31,42,68,.2)}#export .left p{margin:var(--gap-s) 0 0;font-size:var(--fs-sub);font-weight:700;color:#8A5400}#export .ar{width:22px;height:40px}#export .right{display:flex;flex-direction:column;gap:var(--gap-m)}#export .gd-card.h{grid-template-columns:104px 1fr;min-height:150px}</style>
+  <div class="gd-worry">最後は PowerPoint で渡せる？</div>
+  <h2 class="title">PowerPoint でそのまま編集できます！</h2>
+  <div class="body"><div class="wrap"><div class="left"><div class="btnrow"><span>画面右上の</span><img class="btn" src="使い方_画像/画面_ボタン.png" alt="エクスポートのボタン"><span>を押す</span></div><svg class="down" viewBox="0 0 28 18" aria-hidden="true"><polygon points="0,0 28,0 14,18" fill="#F5A623"/></svg><img class="pop" src="使い方_画像/画面_エクスポート.png" alt="エクスポートの選択画面"><p>依頼文をコピーして、AI のチャットに貼り付けるだけ</p></div><svg class="ar" viewBox="0 0 22 40" aria-hidden="true"><polygon points="0,0 22,20 0,40" fill="#E2DCCF"/></svg><div class="right"><div class="gd-card gd-c1 h"><div class="gd-pic"><img src="使い方_画像/illust/file_pptx.png" alt=""><b class="ft">PPTX</b></div><div><div class="gd-nm">PowerPoint</div><p>文字、図形、表を PowerPoint で編集</p></div></div><div class="gd-card gd-c2 h"><div class="gd-pic"><img src="使い方_画像/illust/file_pdf.png" alt=""><b class="ft">PDF</b></div><div><div class="gd-nm">PDF</div><p>配布や共有にそのまま使用</p></div></div><div class="gd-card gd-c3 h"><div class="gd-pic"><img src="使い方_画像/illust/stock.png" alt=""></div><div><div class="gd-nm">ストック</div><p>完成したページを次のスライドで再利用</p></div></div></div></div></div>
+  <aside class="aim">エクスポートのボタンから、PPTX、PDF、ストック化の3つを選べると分かる（Claudeの案）</aside>
+</section>
+
+<section class="slide nolead" id="pptx" data-stage="作り込み">
+  <style>#pptx .gd-pic{width:440px}</style>
+  <div class="gd-worry">今までのスライドはどうなる？</div>
+  <h2 class="title">今ある PowerPoint も無駄になりません</h2>
+  <div class="body"><div class="gd-cards n2"><div class="gd-card gd-c1"><div class="gd-pic"><img src="使い方_画像/illust/import.png" alt=""></div><div class="gd-nm">PPTX の取り込み</div><div class="gd-say">「この PPTX を読み込んで<br>スライドに作り直して」</div><div class="gd-res">中身を活かして再構成</div></div><div class="gd-card gd-c4"><div class="gd-pic"><img src="使い方_画像/illust/direct.png" alt=""></div><div class="gd-nm">PPTX の直接編集</div><div class="gd-say">「この PPTX の<br>3ページ目を直して」</div><div class="gd-res">PPTX のまま修正</div></div></div><p class="gd-note">なお、SmartArt や画像の中の文字は、編集できる形では取り込めません。</p></div>
+  <aside class="aim">今ある PPTX も取り込めて、直接編集もでき、PowerPoint の仕事の流れを変えなくていいと安心する（Claudeの案）</aside>
+</section>
+
+<section class="slide nolead" id="theme" data-stage="作り込み">
+  <style>#theme .gd-cards{height:calc(100% - 92px)}#theme .gd-pic{width:220px}#theme .gd-band{margin-top:var(--gap-m);height:76px}#theme .gd-band .t{width:112px;margin-right:var(--gap-m)}#theme .gd-band svg{display:block;width:100%}</style>
+  <div class="gd-worry">人によってスライドがバラバラ…</div>
+  <h2 class="title">チーム全員のスライドを、同じ基準でそろえられます</h2>
+  <div class="body"><div class="gd-cards n3"><div class="gd-card gd-c1"><div class="gd-pic"><img src="使い方_画像/illust/theme.png" alt=""></div><div class="gd-nm">テーマ</div><p>色、書体、図形をそろえる。<br>会社のテンプレートから作れる</p></div><div class="gd-card gd-c2"><div class="gd-pic"><img src="使い方_画像/illust/scene.png" alt=""></div><div class="gd-nm">ルール・シーン</div><p>文章や図の基本ルールと、<br>場面ごとの作り方をそろえる</p></div><div class="gd-card gd-c3"><div class="gd-pic"><img src="使い方_画像/illust/stock.png" alt=""></div><div class="gd-nm">ストック</div><p>よくできたページを<br>全員で再利用する</p></div></div><div class="gd-band team"><span class="t"><img src="使い方_画像/illust/team.png" alt=""></span>チームで共有すれば、全員が同じ基準で作れます</div></div>
+  <aside class="aim">テーマ、ルール・シーン、ストックをチームで共有すると、全員が同じ基準で作成できると分かる（Claudeの案）</aside>
+</section>
+
+<section class="slide nolead" id="komattara" data-stage="作り込み">
+  <style>#komattara .gd-cards{height:calc(100% - 42px)}#komattara .gd-pic{width:270px}</style>
+  <div class="gd-worry">使っていて困ったら？</div>
+  <h2 class="title">困ったらまず AI へ。要望は GitHub へ</h2>
+  <div class="body"><div class="gd-cards n3"><div class="gd-card gd-c4"><div class="gd-pic"><img src="使い方_画像/illust/ask.png" alt=""></div><div class="gd-nm">まず AI に質問</div><p>使い方も操作も、<br>その場で聞ける</p></div><div class="gd-card gd-c1"><div class="gd-pic"><img src="使い方_画像/illust/issue.png" alt=""></div><div class="gd-nm">Issue に投稿</div><p>不具合の報告や要望を<br>GitHub で受け付ける</p></div><div class="gd-card gd-c3"><div class="gd-pic"><img src="使い方_画像/illust/update.png" alt=""></div><div class="gd-nm">最新版への更新</div><p>「更新して」と伝えるだけで、<br>最新の改善を取り込める</p></div></div><p class="gd-note">なお、Issue や Pull Request への対応はベストエフォートで行っており、個別の回答はお約束していません。</p></div>
+  <aside class="aim">困ったときの見る場所が分かり、あとは使いながら覚えればいいと思える（Claudeの案）</aside>
+</section>
+
+</main>
+<script src="/_assets/deck.js"></script>
+</body>
+</html>
